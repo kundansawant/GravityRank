@@ -1,0 +1,581 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-in {
+  animation: pageFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Universal Light Theme Styles & Clerk Auth Card Reset ────────────────── */
+.cl-card {
+  background: #ffffff !important;
+  border-radius: 2.25rem !important;
+  border: 1px solid #f1f5f9 !important;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.08), 0 0 1px 1px rgba(0, 0, 0, 0.04) !important;
+  padding: 2.5rem !important;
+  max-width: 460px !important;
+  width: 100% !important;
+}
+
+.cl-headerTitle {
+  font-family: Georgia, Cambria, "Times New Roman", Times, serif !important;
+  font-size: 1.85rem !important;
+  font-weight: 400 !important;
+  color: #1e293b !important;
+  text-align: center !important;
+  letter-spacing: -0.025em !important;
+}
+
+.cl-headerSubtitle {
+  color: #64748b !important;
+  font-size: 0.875rem !important;
+  text-align: center !important;
+  margin-top: 0.375rem !important;
+  font-weight: 400 !important;
+}
+
+.cl-socialButtonsBlockButton {
+  border-radius: 9999px !important;
+  border: 1px solid #e2e8f0 !important;
+  background-color: #ffffff !important;
+  padding: 0.85rem 1rem !important;
+  color: #334155 !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease !important;
+  margin-top: 1.5rem !important;
+}
+
+.cl-socialButtonsBlockButton:hover {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+.cl-dividerRow {
+  margin: 1.5rem 0 !important;
+}
+
+.cl-dividerLine {
+  background-color: #f1f5f9 !important;
+  height: 1px !important;
+}
+
+.cl-dividerText {
+  color: #94a3b8 !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.cl-formFieldLabel {
+  font-size: 0.6875rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: #64748b !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.cl-formFieldInput {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 1rem !important;
+  padding: 0.85rem 1rem !important;
+  font-size: 0.875rem !important;
+  color: #1e293b !important;
+  transition: all 0.2s ease !important;
+  box-shadow: none !important;
+}
+
+.cl-formFieldInput:focus {
+  border-color: #059669 !important;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15) !important;
+}
+
+.cl-formButtonPrimary {
+  background-color: #00875a !important;
+  border-radius: 1rem !important;
+  padding: 0.85rem 1rem !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 135, 90, 0.25) !important;
+  transition: all 0.2s ease !important;
+  margin-top: 1.25rem !important;
+  border: 0 !important;
+}
+
+.cl-formButtonPrimary:hover {
+  background-color: #00754e !important;
+}
+
+.cl-footer {
+  background: transparent !important;
+  border-top: 0 !important;
+  padding-top: 1.25rem !important;
+  margin-top: 0.5rem !important;
+}
+
+.cl-footerActionText {
+  color: #64748b !important;
+  font-size: 0.875rem !important;
+}
+
+.cl-footerActionLink {
+  color: #00875a !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+}
+
+.cl-footerActionLink:hover {
+  color: #00754e !important;
+  text-decoration: underline !important;
+}
+
+/* ── Billing & Plan Design Tokens ────────────────────────────────────────── */
+:root {
+  --bg: #F6F7F5;
+  --surface: #FFFFFF;
+  --ink: #14171A;
+  --muted: #6B7280;
+  --muted-2: #9AA1A9;
+  --border: #E3E6E2;
+  --border-strong: #D3D7D1;
+  --accent: #0F9D53;
+  --accent-dark: #0B7A3F;
+  --accent-tint: #EAF7EF;
+  --locked-stripe-a: #F1F2F0;
+  --locked-stripe-b: #E9EAE7;
+  --radius: 10px;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+:root[data-theme="dark"], html.dark {
+  --bg: #101211;
+  --surface: #171A18;
+  --ink: #EDEFEC;
+  --muted: #9AA3A0;
+  --muted-2: #6B726F;
+  --border: #272B28;
+  --border-strong: #33372F;
+  --accent: #22C572;
+  --accent-dark: #1AA860;
+  --accent-tint: #12241A;
+  --locked-stripe-a: #1B1E1C;
+  --locked-stripe-b: #191C1A;
+  color-scheme: dark;
+}
+
+/* ── Clerk Dark Mode Styles ─────────────────────────────────────────────── */
+html.dark .cl-card {
+  background: #171A18 !important;
+  border-color: #272B28 !important;
+  color: #EDEFEC !important;
+}
+
+html.dark .cl-headerTitle {
+  color: #EDEFEC !important;
+}
+
+html.dark .cl-headerSubtitle {
+  color: #9AA3A0 !important;
+}
+
+html.dark .cl-socialButtonsBlockButton {
+  background-color: #101211 !important;
+  border-color: #272B28 !important;
+  color: #EDEFEC !important;
+}
+
+html.dark .cl-socialButtonsBlockButton:hover {
+  background-color: #1b1f1c !important;
+}
+
+html.dark .cl-formFieldInput {
+  background-color: #101211 !important;
+  border-color: #272B28 !important;
+  color: #EDEFEC !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) {
+    --bg: #101211;
+    --surface: #171A18;
+    --ink: #EDEFEC;
+    --muted: #9AA3A0;
+    --muted-2: #6B726F;
+    --border: #272B28;
+    --border-strong: #33372F;
+    --accent: #22C572;
+    --accent-dark: #1AA860;
+    --accent-tint: #12241A;
+    --locked-stripe-a: #1B1E1C;
+    --locked-stripe-b: #191C1A;
+  }
+}
+
+/* ── Billing Page Dedicated Styles (Exact Mockup Match) ──────────────────── */
+.billing-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+.billing-eyebrow {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 6px;
+  font-weight: 500;
+}
+
+.billing-h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.billing-sub {
+  color: var(--muted);
+  font-size: 14.5px;
+  margin: 0 0 32px;
+  max-width: 60ch;
+  line-height: 1.5;
+}
+
+.billing-usage-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.billing-usage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.billing-plan-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.billing-plan-name {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.billing-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 100px;
+  background: var(--accent-tint);
+  color: var(--accent-dark);
+  border: 1px solid var(--accent);
+}
+
+.billing-price-tag {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.billing-toggle-group {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.billing-toggle-group button {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.billing-toggle-group button.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+
+.billing-save-chip {
+  font-size: 10.5px;
+  color: var(--accent-dark);
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.billing-usage-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.billing-usage-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.billing-usage-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13.5px;
+}
+
+.billing-usage-row-top .label {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.billing-usage-row-top .value {
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.billing-bar-track {
+  height: 7px;
+  border-radius: 100px;
+  background: var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+.billing-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 100px;
+  transition: width 0.4s ease;
+}
+
+.billing-bar-track.locked {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--locked-stripe-a),
+    var(--locked-stripe-a) 5px,
+    var(--locked-stripe-b) 5px,
+    var(--locked-stripe-b) 10px
+  );
+}
+
+.billing-locked-note {
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.billing-locked-note a,
+.billing-locked-note button {
+  color: var(--accent-dark);
+  font-weight: 600;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.billing-compare-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.billing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.billing-table thead th {
+  text-align: left;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.billing-table thead th:first-child {
+  width: 30%;
+}
+
+.billing-table th.plan-col {
+  position: relative;
+}
+
+.billing-table th.plan-col.current {
+  background: var(--accent-tint);
+}
+
+.billing-col-plan-name {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.billing-col-plan-price {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.billing-col-plan-price span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  font-family: var(--font-ui);
+}
+
+.billing-col-plan-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+  min-height: 14px;
+}
+
+.billing-col-cta {
+  margin-top: 14px;
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 9px 0;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.billing-col-cta:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.billing-col-cta.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.billing-col-cta.current {
+  background: transparent;
+  border-style: dashed;
+  color: var(--muted);
+  cursor: default;
+}
+
+.billing-table tbody td {
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.billing-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.billing-table tbody td.feature-label {
+  color: var(--muted);
+}
+
+.billing-table td.plan-col.current {
+  background: var(--accent-tint);
+}
+
+.billing-check {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.billing-dash {
+  color: var(--muted-2);
+}
+
+.billing-cell-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.billing-footer-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 24px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.billing-footer-note svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+@media (max-width: 720px) {
+  .billing-compare-wrap {
+    overflow-x: auto;
+  }
+  .billing-table {
+    min-width: 640px;
+  }
+}
+

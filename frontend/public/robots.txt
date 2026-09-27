@@ -1,0 +1,82 @@
+# ==========================================
+# GravityRank robots.txt
+# Optimized for Search Engines & Generative AI Crawlers
+# ==========================================
+
+# Explicit Permissions for Generative AI Crawlers
+User-agent: GPTBot
+Allow: /
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: CCBot
+Allow: /
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /dashboard/
+Disallow: /api/
+
+# Standard Search Engines
+User-agent: Googlebot
+Allow: /
+Disallow: /dashboard/
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /dashboard/
+Disallow: /api/
+
+# Default Fallback for all other crawlers
+User-agent: *
+Allow: /
+Allow: /blog
+Allow: /blog/*
+Allow: /privacy
+Allow: /terms
+Allow: /security
+Allow: /pricing
+Allow: /compare
+Disallow: /dashboard/
+Disallow: /api/
+
+# Sitemap Location
+Sitemap: https://gravityrank.com/sitemap.xml

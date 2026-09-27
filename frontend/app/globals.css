@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-in {
+  animation: pageFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* ── Universal Light Theme Styles & Clerk Auth Card Styling ────────────────── */
+.cl-card {
+  background: #ffffff !important;
+  border-radius: 2.25rem !important;
+  border: 1px solid #f1f5f9 !important;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.08), 0 0 1px 1px rgba(0, 0, 0, 0.04) !important;
+  padding: 2.5rem !important;
+  max-width: 460px !important;
+  width: 100% !important;
+}
+
+.cl-headerTitle {
+  font-family: Georgia, Cambria, "Times New Roman", Times, serif !important;
+  font-size: 1.85rem !important;
+  font-weight: 400 !important;
+  color: #1e293b !important;
+  text-align: center !important;
+  letter-spacing: -0.025em !important;
+}
+
+.cl-headerSubtitle {
+  color: #64748b !important;
+  font-size: 0.875rem !important;
+  text-align: center !important;
+  margin-top: 0.375rem !important;
+  font-weight: 400 !important;
+}
+
+.cl-socialButtonsBlockButton {
+  border-radius: 9999px !important;
+  border: 1px solid #e2e8f0 !important;
+  background-color: #ffffff !important;
+  padding: 0.85rem 1rem !important;
+  color: #334155 !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease !important;
+  margin-top: 1.5rem !important;
+}
+
+.cl-socialButtonsBlockButton:hover {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+.cl-dividerRow {
+  margin: 1.5rem 0 !important;
+}
+
+.cl-dividerLine {
+  background-color: #f1f5f9 !important;
+  height: 1px !important;
+}
+
+.cl-dividerText {
+  color: #94a3b8 !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.cl-formFieldLabel {
+  font-size: 0.6875rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: #64748b !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.cl-formFieldInput {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 1rem !important;
+  padding: 0.85rem 1rem !important;
+  font-size: 0.875rem !important;
+  color: #1e293b !important;
+  transition: all 0.2s ease !important;
+  box-shadow: none !important;
+}
+
+.cl-formFieldInput:focus {
+  border-color: #059669 !important;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15) !important;
+}
+
+.cl-formButtonPrimary {
+  background-color: #00875a !important;
+  border-radius: 1rem !important;
+  padding: 0.85rem 1rem !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 135, 90, 0.25) !important;
+  transition: all 0.2s ease !important;
+  margin-top: 1.25rem !important;
+  border: 0 !important;
+}
+
+.cl-formButtonPrimary:hover {
+  background-color: #00754e !important;
+}
+
+.cl-footer {
+  background: transparent !important;
+  border-top: 0 !important;
+  padding-top: 1.25rem !important;
+  margin-top: 0.5rem !important;
+}
+
+.cl-footerActionText {
+  color: #64748b !important;
+  font-size: 0.875rem !important;
+}
+
+.cl-footerActionLink {
+  color: #00875a !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+}
+
+.cl-footerActionLink:hover {
+  color: #00754e !important;
+  text-decoration: underline !important;
+}

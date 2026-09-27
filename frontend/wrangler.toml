@@ -1,0 +1,15 @@
+name = "gravityrank"
+compatibility_date = "2024-09-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "dist"
+
+# Cloudflare Environment Variables & Bindings
+[vars]
+NEXT_PUBLIC_API_URL = "http://localhost:8000"
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY = "pk_test_bGFzdGluZy1yb3VnaHktMi5jbGVyay5hY2NvdW50cy5kZXYk"
+NEXT_PUBLIC_CLERK_SIGN_IN_URL = "/sign-in"
+NEXT_PUBLIC_CLERK_SIGN_UP_URL = "/sign-up"
+NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL = "/dashboard"
+NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL = "/dashboard"
+NEXT_PUBLIC_SUPABASE_URL = "https://ujwfmvhbkuupifyjzvrr.supabase.co"
+NEXT_PUBLIC_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVqd2Ztdmhia3V1cGlmeWp6dnJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1NjQ0MzQsImV4cCI6MjA5ODE0MDQzNH0.7FkWndNISC44s0u-qEtACy8CnS_-DuEPKxKUCNTLIIY"
