@@ -1,10 +1,18 @@
 import os
+import sys
 from pathlib import Path
 from datetime import datetime
 from dotenv import load_dotenv
 
+# Ensure backend root and geo_seo_claude/scripts are on Python sys.path
+backend_dir = Path(__file__).resolve().parent
+scripts_dir = backend_dir / "geo_seo_claude" / "scripts"
+for p in [str(backend_dir), str(scripts_dir)]:
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
 # Load .env file explicitly
-env_path = Path(__file__).resolve().parent / ".env"
+env_path = backend_dir / ".env"
 load_dotenv(dotenv_path=env_path)
 
 from fastapi import FastAPI, Request
