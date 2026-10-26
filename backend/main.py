@@ -59,7 +59,6 @@ jwk_client = None
 if CLERK_JWKS_URL:
     jwk_client = jwt.PyJWKClient(
         CLERK_JWKS_URL,
-        headers={"Authorization": f"Bearer {CLERK_SECRET_KEY}"} if CLERK_SECRET_KEY else None,
         cache_keys=True,
         lifespan=3600
     )
@@ -95,8 +94,8 @@ async def clerk_auth_middleware(request: Request, call_next):
                     request.state.audit_count = meta.get("audit_count", 0)
                     request.state.billing_reset_date = meta.get("billing_reset_date", "")
             except Exception as e:
-                # Ignore and treat as guest/unauthenticated (protected routes will enforce)
-                pass
+                import logging
+                logging.getLogger("uvicorn.error").warning(f"Clerk JWT auth failed: {e}")
             
     response = await call_next(request)
     return response

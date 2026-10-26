@@ -1,10 +1,36 @@
 import os
 import time
+import base64
+import logging
 import httpx
 import jwt
 
+logger = logging.getLogger(__name__)
+
 CLERK_SECRET_KEY = os.environ.get("CLERK_SECRET_KEY", "")
-CLERK_JWKS_URL = "https://api.clerk.com/v1/jwks"
+
+def _get_clerk_jwks_url() -> str:
+    if os.environ.get("CLERK_JWKS_URL"):
+        return os.environ.get("CLERK_JWKS_URL")
+    
+    pk = (
+        os.environ.get("CLERK_PUBLISHABLE_KEY") 
+        or os.environ.get("NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY") 
+        or os.environ.get("VITE_CLERK_PUBLISHABLE_KEY")
+        or "pk_test_bGFzdGluZy1yb3VnaHktMi5jbGVyay5hY2NvdW50cy5kZXYk"
+    )
+    if pk.startswith("pk_test_") or pk.startswith("pk_live_"):
+        try:
+            b64_part = pk.split("_", 2)[2]
+            padded = b64_part + "=" * (-len(b64_part) % 4)
+            domain = base64.b64decode(padded).decode("utf-8").rstrip("$")
+            return f"https://{domain}/.well-known/jwks.json"
+        except Exception as e:
+            logger.warning(f"Could not parse Clerk publishable key: {e}")
+            
+    return "https://lasting-roughy-2.clerk.accounts.dev/.well-known/jwks.json"
+
+CLERK_JWKS_URL = _get_clerk_jwks_url()
 
 clerk_jwks_cache = None
 clerk_jwks_expiry = 0
@@ -16,15 +42,14 @@ async def get_clerk_jwks():
     if clerk_jwks_cache and now < clerk_jwks_expiry:
         return clerk_jwks_cache
     
-    async with httpx.AsyncClient() as client:
-        headers = {"Authorization": f"Bearer {CLERK_SECRET_KEY}"}
-        res = await client.get(CLERK_JWKS_URL, headers=headers)
+    async with httpx.AsyncClient(timeout=8.0) as client:
+        res = await client.get(CLERK_JWKS_URL)
         if res.status_code == 200:
             clerk_jwks_cache = res.json()
             clerk_jwks_expiry = now + 3600  # Cache JWKS for 1 hour
             return clerk_jwks_cache
         else:
-            raise Exception("Failed to fetch JWKS from Clerk")
+            raise Exception(f"Failed to fetch JWKS from Clerk ({res.status_code})")
 
 async def get_user_metadata(user_id: str) -> dict:
     now = time.time()
