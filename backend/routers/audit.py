@@ -32,6 +32,7 @@ class AuditRequest(BaseModel):
 # Global In-Memory Store for Background Jobs and Cache
 jobs = {}      # job_id -> {status, url, competitor_url, result, error, created_at}
 cache_db = {}  # domain -> (result, expiry_timestamp)
+rate_limit_tracker = {}  # rate_key -> (timestamp, count)
 
 # Helper function to get rate limit based on plan
 def get_rate_limit(request: Request) -> str:
@@ -253,12 +254,17 @@ async def run_full_audit(request: Request, audit_req: AuditRequest, background_t
         if audit_count >= 3:
             raise HTTPException(status_code=403, detail="Monthly audit limit reached — upgrade to Pro")
 
-    # Apply rate limits manually since request object has been modified dynamically
-    limiter = request.app.state.limiter
     # Rate limit check (Free: 1/min, Pro: 10/min)
-    rate = "1/minute" if plan == "free" else "10/minute"
-    # We let slowapi handle the rate limit registry
-    limiter.check_request_limit(request, rate)
+    now_ts = time.time()
+    rate_key = user_id or "anonymous"
+    last_ts, req_count = rate_limit_tracker.get(rate_key, (0, 0))
+    max_reqs = 1 if plan == "free" else 10
+    if now_ts - last_ts < 60:
+        if req_count >= max_reqs:
+            raise HTTPException(status_code=429, detail="Rate limit exceeded (1 scan/min for Free tier). Please wait a moment.")
+        rate_limit_tracker[rate_key] = (last_ts, req_count + 1)
+    else:
+        rate_limit_tracker[rate_key] = (now_ts, 1)
 
     # 1. Check Caching (1 hour TTL)
     cached_result = await get_cached_audit(domain, comp_domain)
