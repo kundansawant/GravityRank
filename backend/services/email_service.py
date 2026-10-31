@@ -16,7 +16,7 @@ SMTP_HOST = os.environ.get("SMTP_HOST", "")
 SMTP_PORT = int(os.environ.get("SMTP_PORT", "587"))
 SMTP_USER = os.environ.get("SMTP_USER", "")
 SMTP_PASS = os.environ.get("SMTP_PASSWORD", "")
-EMAIL_FROM = os.environ.get("EMAIL_FROM", "GravityRank <reports@gravityrank.com>")
+EMAIL_FROM = os.environ.get("EMAIL_FROM", "GravityRank <onboarding@resend.dev>")
 
 # ==============================================================================
 # HTML EMAIL TEMPLATES (High-Fidelity Responsive SaaS Templates)
