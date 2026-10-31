@@ -17,15 +17,16 @@ export default function BillingPage() {
       // Reload user data to ensure latest metadata from Clerk is active
       user.reload().catch(() => {});
 
-      const API_URL = (import.meta as any).env?.VITE_API_URL || '';
+      const API_URL = (import.meta as any).env?.VITE_API_URL || 'https://gravityrank-backend.onrender.com';
       const emailParam = user.primaryEmailAddress?.emailAddress ? `&email=${encodeURIComponent(user.primaryEmailAddress.emailAddress)}` : '';
+      const returnUrlParam = `&return_url=${encodeURIComponent(`${window.location.origin}/dashboard/billing?payment=success`)}`;
       
-      fetch(`${API_URL}/api/payments/dodo/checkout-url?user_id=${user.id}${emailParam}&plan=pro`)
+      fetch(`${API_URL}/api/payments/dodo/checkout-url?user_id=${user.id}${emailParam}${returnUrlParam}&plan=pro`)
         .then(res => res.json())
         .then(data => { if (data?.checkout_url) setProCheckoutUrl(data.checkout_url); })
         .catch(err => console.error("Failed to load Pro checkout URL", err));
 
-      fetch(`${API_URL}/api/payments/dodo/checkout-url?user_id=${user.id}${emailParam}&plan=agency`)
+      fetch(`${API_URL}/api/payments/dodo/checkout-url?user_id=${user.id}${emailParam}${returnUrlParam}&plan=agency`)
         .then(res => res.json())
         .then(data => { if (data?.checkout_url) setAgencyCheckoutUrl(data.checkout_url); })
         .catch(err => console.error("Failed to load Agency checkout URL", err));

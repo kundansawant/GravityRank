@@ -29,7 +29,8 @@ async def create_dodo_checkout_session(
     product_id = DODO_PRODUCT_ID_AGENCY if plan_clean == "agency" else DODO_PRODUCT_ID_PRO
     
     if not return_url:
-        return_url = "http://localhost:3000/dashboard/billing?payment=success"
+        frontend_base = os.environ.get("FRONTEND_URL", "https://gravityrank.pages.dev")
+        return_url = f"{frontend_base.rstrip('/')}/dashboard/billing?payment=success"
 
     headers = {
         "Authorization": f"Bearer {DODO_PAYMENTS_API_KEY}",

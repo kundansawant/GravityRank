@@ -36,7 +36,7 @@ export default function HistoryPage() {
         try {
           setLoading(true);
           const token = await getToken();
-          const API_URL = (import.meta as any).env?.VITE_API_URL || '';
+          const API_URL = (import.meta as any).env?.VITE_API_URL || 'https://gravityrank-backend.onrender.com';
           const res = await fetch(`${API_URL}/api/audit/history`, {
             headers: {
               ...(token ? { 'Authorization': `Bearer ${token}` } : {})
@@ -96,7 +96,7 @@ export default function HistoryPage() {
     if (user) {
       try {
         const token = await getToken();
-        const API_URL = (import.meta as any).env?.VITE_API_URL || '';
+        const API_URL = (import.meta as any).env?.VITE_API_URL || 'https://gravityrank-backend.onrender.com';
         await fetch(`${API_URL}/api/audit/history/${id}`, {
           method: 'DELETE',
           headers: {

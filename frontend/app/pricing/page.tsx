@@ -14,7 +14,7 @@ export default function PricingPage() {
 
   useEffect(() => {
     if (isLoaded && user) {
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://gravityrank-backend.onrender.com';
       fetch(`${API_URL}/api/payments/checkout-url?user_id=${user.id}`)
         .then(res => res.json())
         .then(data => {

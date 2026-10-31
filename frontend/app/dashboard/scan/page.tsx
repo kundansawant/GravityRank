@@ -107,7 +107,7 @@ export default function ScanPage() {
     
     try {
       const token = await getToken();
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://gravityrank-backend.onrender.com';
       const res = await fetch(`${API_URL}/api/audit/full`, {
         method: 'POST',
         headers: { 

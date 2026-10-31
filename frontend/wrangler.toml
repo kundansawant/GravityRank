@@ -5,7 +5,8 @@ pages_build_output_dir = "dist"
 
 # Cloudflare Environment Variables & Bindings
 [vars]
-NEXT_PUBLIC_API_URL = "http://localhost:8000"
+VITE_API_URL = "https://gravityrank-backend.onrender.com"
+NEXT_PUBLIC_API_URL = "https://gravityrank-backend.onrender.com"
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY = "pk_test_bGFzdGluZy1yb3VnaHktMi5jbGVyay5hY2NvdW50cy5kZXYk"
 NEXT_PUBLIC_CLERK_SIGN_IN_URL = "/sign-in"
 NEXT_PUBLIC_CLERK_SIGN_UP_URL = "/sign-up"

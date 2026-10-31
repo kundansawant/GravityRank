@@ -96,9 +96,10 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
   };
 
   const handleDownload = async () => {
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://gravityrank-backend.onrender.com';
     if (!unlocked) {
       try {
-        const res = await fetch("http://localhost:8000/api/payments/checkout-url?user_id=123");
+        const res = await fetch(`${API_URL}/api/payments/checkout-url?user_id=123`);
         const data = await res.json();
         if (data.url) {
           window.open(data.url, "_blank");
@@ -110,7 +111,6 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
     }
 
     try {
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
       const response = await fetch(`${API_URL}/api/report/pdf`, {
         method: 'POST',
         headers: {
@@ -878,21 +878,17 @@ function ActionRow({ url, title, detail, type, priority }: any) {
         'Content-Type': 'application/json',
         ...(token ? { 'Authorization': `Bearer ${token}` } : {})
       };
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://gravityrank-backend.onrender.com';
       let res;
       try {
-        res = await fetch('/api/generate-fix', {
+        res = await fetch(`${API_URL}/api/generate-fix`, {
           method: 'POST',
           headers: authHeaders,
           body: JSON.stringify({ url, issue_type: type, issue_description: detail })
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
       } catch (proxyErr) {
-        // Fallback to direct backend URL if proxy failed
-        res = await fetch('http://localhost:8000/api/generate-fix', {
-          method: 'POST',
-          headers: authHeaders,
-          body: JSON.stringify({ url, issue_type: type, issue_description: detail })
-        });
+        throw proxyErr;
       }
 
       if (!res.ok) throw new Error("Fix generation request failed");

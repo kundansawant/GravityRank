@@ -29,7 +29,7 @@ export default function LeadCaptureModal({
     setLoading(true);
     const targetWebsite = website.trim().startsWith('http://') || website.trim().startsWith('https://') ? website.trim() : `https://${website.trim()}`;
     try {
-      const API_URL = (import.meta as any).env?.VITE_API_URL || '';
+      const API_URL = (import.meta as any).env?.VITE_API_URL || 'https://gravityrank-backend.onrender.com';
       await fetch(`${API_URL}/api/leads`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

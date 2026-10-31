@@ -2,13 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { 
   Search, Zap, BarChart3, Clock, 
   ArrowRight, Globe, ShieldCheck, Activity,
-  ChevronRight
+  ChevronRight, Sparkles
 } from 'lucide-react';
 import AuditReport from '../components/AuditReport';
 import { useUser, useAuth } from '@clerk/clerk-react';
 import UpgradeModal from '../components/UpgradeModal';
 import { Link } from 'react-router-dom';
 import { saveAuditToDatabase, fetchAuditsFromDatabase } from '../lib/supabaseClient';
+import { detectDomainSuggestion } from '../lib/urlValidator';
 
 export default function DashboardPage() {
   const [url, setUrl] = useState('');
@@ -153,9 +154,18 @@ export default function DashboardPage() {
     localStorage.setItem('gravityrank_global_history', JSON.stringify(updatedHistory));
   };
 
+  const urlSuggestion = detectDomainSuggestion(url);
+
   const handleAudit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!url) return;
+
+    // Check domain format and typos
+    const domainCheck = detectDomainSuggestion(url);
+    if (!domainCheck.isValidFormat && !domainCheck.hasSuggestion) {
+      setError(domainCheck.reason || "Please enter a valid website domain (e.g. claude.ai or google.com).");
+      return;
+    }
 
     const targetUrl = url.trim().startsWith('http://') || url.trim().startsWith('https://') 
       ? url.trim() 
@@ -178,7 +188,7 @@ export default function DashboardPage() {
     
     try {
       const token = await getToken();
-      const API_URL = (import.meta as any).env?.VITE_API_URL || '';
+      const API_URL = (import.meta as any).env?.VITE_API_URL || 'https://gravityrank-backend.onrender.com';
       const res = await fetch(`${API_URL}/api/audit/full`, {
         method: 'POST',
         headers: { 
@@ -189,16 +199,27 @@ export default function DashboardPage() {
       });
 
       if (!res.ok) {
-        if (res.status === 403) {
+        let errMessage = "Audit failed. Check service status.";
+        try {
           const errData = await res.json();
-          if (errData.detail?.includes("limit") || errData.detail?.includes("upgrade")) {
+          if (res.status === 403 && (errData.detail?.includes("limit") || errData.detail?.includes("upgrade"))) {
             setUpgradeFeature("AI Audits Limit");
             setIsUpgradeOpen(true);
             setLoading(false);
             return;
           }
+          if (errData.detail) {
+            errMessage = errData.detail;
+          }
+        } catch {}
+
+        if (domainCheck.hasSuggestion && domainCheck.suggestedDomain) {
+          errMessage = `${errMessage} Did you mean ${domainCheck.suggestedDomain}?`;
         }
-        throw new Error("Audit failed. Check service status.");
+
+        setError(errMessage);
+        setLoading(false);
+        return;
       }
       
       const initiateData = await res.json();
@@ -253,11 +274,12 @@ export default function DashboardPage() {
       }, 2000);
 
     } catch (err: any) {
-      console.warn("Backend API unavailable, executing local sandbox analyzer:", err);
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      const mockResult = generateMockReport(targetUrl);
-      setActiveReport(mockResult);
-      saveToHistory(mockResult, targetUrl);
+      console.error("Audit error:", err);
+      let msg = err.message || "Connection failed. Please check your domain.";
+      if (domainCheck.hasSuggestion && domainCheck.suggestedDomain) {
+        msg = `${msg} Did you mean ${domainCheck.suggestedDomain}?`;
+      }
+      setError(msg);
       setLoading(false);
     }
   };
@@ -334,7 +356,10 @@ export default function DashboardPage() {
                 type="text" 
                 placeholder="Enter website domain or URL (e.g. dodopayments.com)"
                 value={url}
-                onChange={(e) => setUrl(e.target.value)}
+                onChange={(e) => {
+                  setUrl(e.target.value);
+                  if (error) setError('');
+                }}
                 className="w-full relative bg-slate-50 dark:bg-[#101211] border border-slate-200/80 dark:border-[#272B28] p-4 rounded-xl focus:outline-none focus:border-indigo-500 dark:focus:border-emerald-500 focus:bg-white dark:focus:bg-[#101211] transition-all text-slate-800 dark:text-[#EDEFEC] placeholder-slate-400 dark:placeholder-[#6B726F] text-sm font-medium"
                 required
               />
@@ -348,6 +373,26 @@ export default function DashboardPage() {
               {!loading && <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />}
             </button>
           </form>
+
+          {/* Smart URL Recommendation Pill */}
+          {urlSuggestion.hasSuggestion && urlSuggestion.suggestedDomain && (
+            <div className="mt-3 flex items-center justify-between gap-3 px-3.5 py-2.5 bg-indigo-50/90 dark:bg-emerald-950/40 border border-indigo-100 dark:border-emerald-800/40 rounded-xl text-xs text-indigo-700 dark:text-emerald-300 animate-in fade-in slide-in-from-top-1">
+              <div className="flex items-center gap-2">
+                <Sparkles size={14} className="text-indigo-600 dark:text-emerald-400 shrink-0" />
+                <span>Did you mean <strong>{urlSuggestion.suggestedDomain}</strong>?</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setUrl(urlSuggestion.suggestedDomain!);
+                  if (error) setError('');
+                }}
+                className="px-2.5 py-1 bg-white dark:bg-[#101211] hover:bg-indigo-600 hover:text-white dark:hover:bg-emerald-600 text-indigo-600 dark:text-emerald-400 font-bold text-[11px] uppercase tracking-wider rounded-lg shadow-sm border border-indigo-200/60 dark:border-emerald-800/60 transition-all cursor-pointer"
+              >
+                Use {urlSuggestion.suggestedDomain}
+              </button>
+            </div>
+          )}
           {error && <p className="mt-4 text-rose-600 text-xs font-semibold">{error}</p>}
         </div>
       </div>

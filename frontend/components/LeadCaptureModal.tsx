@@ -11,7 +11,8 @@ export default function LeadCaptureModal({ onClose, onUnlock }: { onClose: () =>
     e.preventDefault();
     setLoading(true);
     try {
-      await fetch('http://localhost:8000/api/leads', {
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://gravityrank-backend.onrender.com';
+      await fetch(`${API_URL}/api/leads`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, name, website })

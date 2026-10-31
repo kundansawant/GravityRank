@@ -22,3 +22,4 @@
 - Task completed: fixed syntax error in AuditReport line 673 and resolved Vite build overlay
 - Task completed: hooked Supabase cloud audit history persistence, user audit retrieval/deletion endpoints, and Lemon Squeezy webhook payment logging to Supabase with frontend cross-sync
 - Task completed: integrated Dodo Payments API with Pro (pdt_0NoW4pesKpE50NJCpuq2H) and Agency (pdt_0NoW5Q5nI4l95W34pijyQ) products, live checkout session generation, webhook handling, and transparent vector logo styling
+- Task completed: wired dynamic return_url in Dodo checkout sessions across BillingPage and PricingPage with origin-aware redirect handling and production build validation

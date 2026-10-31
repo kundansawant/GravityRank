@@ -93,12 +93,13 @@ async def create_dodo_checkout(req: DodoCheckoutRequest):
     return session
 
 @router.get("/dodo/checkout-url")
-async def get_dodo_checkout_url(user_id: str, email: str = "", plan: str = "pro"):
+async def get_dodo_checkout_url(user_id: str, email: str = "", plan: str = "pro", return_url: Optional[str] = None):
     """Get Dodo Payments checkout URL for a user."""
     session = await create_dodo_checkout_session(
         user_id=user_id,
         email=email,
-        plan=plan
+        plan=plan,
+        return_url=return_url
     )
     return session
 

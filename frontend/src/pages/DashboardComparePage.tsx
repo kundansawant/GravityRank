@@ -86,7 +86,7 @@ export default function DashboardComparePage() {
     }, 1200);
 
     try {
-      const API_URL = (import.meta as any).env?.VITE_API_URL || '';
+      const API_URL = (import.meta as any).env?.VITE_API_URL || 'https://gravityrank-backend.onrender.com';
       const token = await getToken();
       
       const [res1, res2] = await Promise.all([
@@ -174,7 +174,7 @@ export default function DashboardComparePage() {
         'Content-Type': 'application/json',
         ...(token ? { 'Authorization': `Bearer ${token}` } : {})
       };
-      const API_URL = (import.meta as any).env?.VITE_API_URL || '';
+      const API_URL = (import.meta as any).env?.VITE_API_URL || 'https://gravityrank-backend.onrender.com';
       let res;
       try {
         res = await fetch(`${API_URL}/api/generate-fix`, {
@@ -184,11 +184,7 @@ export default function DashboardComparePage() {
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
       } catch (proxyErr) {
-        res = await fetch('http://localhost:8000/api/generate-fix', {
-          method: 'POST',
-          headers: authHeaders,
-          body: JSON.stringify({ url: domain, issue_type: type, issue_description: desc })
-        });
+        throw proxyErr;
       }
       const data = await res.json();
       setFixContent(data.fix || 'Fix recommendations generated.');

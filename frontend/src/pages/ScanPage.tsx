@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Zap, Globe, Shield } from 'lucide-react';
+import { Search, Zap, Globe, Shield, Sparkles } from 'lucide-react';
 import AuditReport from '../components/AuditReport';
 import { useUser, useAuth } from '@clerk/clerk-react';
 import UpgradeModal from '../components/UpgradeModal';
+import { trackAuditStarted } from '../lib/analytics';
+import { detectDomainSuggestion } from '../lib/urlValidator';
 
 export default function ScanPage() {
   const [url, setUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [report, setReport] = useState<any>(null);
+  const urlSuggestion = detectDomainSuggestion(url);
 
   // Upgrade Modal State
   const [isUpgradeOpen, setIsUpgradeOpen] = useState(false);
@@ -92,6 +95,14 @@ export default function ScanPage() {
     if (e) e.preventDefault();
     const rawUrl = (passedUrl || url).trim();
     if (!rawUrl) return;
+
+    // Check domain format and typos
+    const domainCheck = detectDomainSuggestion(rawUrl);
+    if (!domainCheck.isValidFormat && !domainCheck.hasSuggestion) {
+      setError(domainCheck.reason || "Please enter a valid website domain (e.g. claude.ai or google.com).");
+      return;
+    }
+
     const targetUrl = rawUrl.startsWith('http://') || rawUrl.startsWith('https://')
       ? rawUrl
       : `https://${rawUrl}`;
@@ -110,10 +121,11 @@ export default function ScanPage() {
 
     setLoading(true);
     setError('');
+    trackAuditStarted(targetUrl);
     
     try {
       const token = await getToken();
-      const API_URL = (import.meta as any).env?.VITE_API_URL || '';
+      const API_URL = (import.meta as any).env?.VITE_API_URL || 'https://gravityrank-backend.onrender.com';
       const res = await fetch(`${API_URL}/api/audit/full`, {
         method: 'POST',
         headers: { 
@@ -124,16 +136,27 @@ export default function ScanPage() {
       });
 
       if (!res.ok) {
-        if (res.status === 403) {
+        let errMessage = "Audit engine failed to respond.";
+        try {
           const errData = await res.json();
-          if (errData.detail?.includes("limit") || errData.detail?.includes("upgrade")) {
+          if (res.status === 403 && (errData.detail?.includes("limit") || errData.detail?.includes("upgrade"))) {
             setUpgradeFeature("AI Audits Limit");
             setIsUpgradeOpen(true);
             setLoading(false);
             return;
           }
+          if (errData.detail) {
+            errMessage = errData.detail;
+          }
+        } catch {}
+
+        if (domainCheck.hasSuggestion && domainCheck.suggestedDomain) {
+          errMessage = `${errMessage} Did you mean ${domainCheck.suggestedDomain}?`;
         }
-        throw new Error("Audit engine failed to respond.");
+
+        setError(errMessage);
+        setLoading(false);
+        return;
       }
       
       const initiateData = await res.json();
@@ -232,23 +255,12 @@ export default function ScanPage() {
       }, 2000);
 
     } catch (err: any) {
-      console.warn("Backend API offline, loading simulated scan data:", err);
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      const mockResult = generateMockReport(targetUrl);
-      
-      const saved = localStorage.getItem('gravityrank_global_history');
-      const history = saved ? JSON.parse(saved) : [];
-      
-      const newEntry = {
-        id: Date.now().toString(),
-        url: targetUrl,
-        score: mockResult.results.seo_results.pagespeed.mobile.score,
-        date: new Date().toISOString(),
-        data: mockResult
-      };
-
-      localStorage.setItem('gravityrank_global_history', JSON.stringify([newEntry, ...history].slice(0, 50)));
-      setReport(mockResult);
+      console.error("Audit error:", err);
+      let msg = err.message || "Connection failed. Please check your domain.";
+      if (domainCheck.hasSuggestion && domainCheck.suggestedDomain) {
+        msg = `${msg} Did you mean ${domainCheck.suggestedDomain}?`;
+      }
+      setError(msg);
       setLoading(false);
     }
   };
@@ -308,10 +320,32 @@ export default function ScanPage() {
                    type="text" 
                    placeholder="Enter website domain or URL (e.g. dodopayments.com)"
                    value={url}
-                   onChange={(e) => setUrl(e.target.value)}
+                   onChange={(e) => {
+                     setUrl(e.target.value);
+                     if (error) setError('');
+                   }}
                    className="w-full bg-slate-50 border border-slate-200/80 p-5 rounded-xl focus:outline-none focus:border-indigo-500 focus:bg-white transition-all text-slate-800 placeholder-slate-400 text-lg font-medium"
                    required
                  />
+                 {/* Smart URL Recommendation Pill */}
+                 {urlSuggestion.hasSuggestion && urlSuggestion.suggestedDomain && (
+                   <div className="mt-3 flex items-center justify-between gap-3 px-3.5 py-2.5 bg-indigo-50/90 dark:bg-emerald-950/40 border border-indigo-100 dark:border-emerald-800/40 rounded-xl text-xs text-indigo-700 dark:text-emerald-300 animate-in fade-in slide-in-from-top-1">
+                     <div className="flex items-center gap-2">
+                       <Sparkles size={14} className="text-indigo-600 dark:text-emerald-400 shrink-0" />
+                       <span>Did you mean <strong>{urlSuggestion.suggestedDomain}</strong>?</span>
+                     </div>
+                     <button
+                       type="button"
+                       onClick={() => {
+                         setUrl(urlSuggestion.suggestedDomain!);
+                         if (error) setError('');
+                       }}
+                       className="px-2.5 py-1 bg-white dark:bg-[#101211] hover:bg-indigo-600 hover:text-white dark:hover:bg-emerald-600 text-indigo-600 dark:text-emerald-400 font-bold text-[11px] uppercase tracking-wider rounded-lg shadow-sm border border-indigo-200/60 dark:border-emerald-800/60 transition-all cursor-pointer"
+                     >
+                       Use {urlSuggestion.suggestedDomain}
+                     </button>
+                   </div>
+                 )}
             </div>
 
             <button 

@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import { Link } from 'react-router-dom';
 import { Zap, Check, Globe, X as XIcon, ArrowRight, Building2, Sparkles } from 'lucide-react';
 import { useUser } from '@clerk/clerk-react';
+import { trackCheckoutStarted } from '../lib/analytics';
 
 export default function PricingPage() {
   const { user, isLoaded } = useUser();
@@ -14,11 +15,12 @@ export default function PricingPage() {
 
   useEffect(() => {
     if (isLoaded && user) {
-      const API_URL = (import.meta as any).env?.VITE_API_URL || '';
+      const API_URL = (import.meta as any).env?.VITE_API_URL || 'https://gravityrank-backend.onrender.com';
       const emailParam = user.primaryEmailAddress?.emailAddress ? `&email=${encodeURIComponent(user.primaryEmailAddress.emailAddress)}` : '';
+      const returnUrlParam = `&return_url=${encodeURIComponent(`${window.location.origin}/dashboard/billing?payment=success`)}`;
 
       // Fetch Pro checkout URL
-      fetch(`${API_URL}/api/payments/dodo/checkout-url?user_id=${user.id}${emailParam}&plan=pro`)
+      fetch(`${API_URL}/api/payments/dodo/checkout-url?user_id=${user.id}${emailParam}${returnUrlParam}&plan=pro`)
         .then(res => res.json())
         .then(data => {
           if (data && data.checkout_url) setProCheckoutUrl(data.checkout_url);
@@ -26,7 +28,7 @@ export default function PricingPage() {
         .catch(err => console.error("Failed to fetch Pro checkout URL", err));
 
       // Fetch Agency checkout URL
-      fetch(`${API_URL}/api/payments/dodo/checkout-url?user_id=${user.id}${emailParam}&plan=agency`)
+      fetch(`${API_URL}/api/payments/dodo/checkout-url?user_id=${user.id}${emailParam}${returnUrlParam}&plan=agency`)
         .then(res => res.json())
         .then(data => {
           if (data && data.checkout_url) setAgencyCheckoutUrl(data.checkout_url);
@@ -171,6 +173,7 @@ export default function PricingPage() {
               ) : (
                 <a 
                   href={user ? (proCheckoutUrl || "#") : `/sign-up?redirect_url=/pricing`}
+                  onClick={() => trackCheckoutStarted('pro')}
                   className="w-full py-3.5 text-center text-xs font-bold uppercase tracking-[0.2em] transition-all bg-emerald-600 text-white hover:bg-emerald-700 flex items-center justify-center gap-2 rounded-xl shadow-lg shadow-emerald-600/25 cursor-pointer"
                 >
                   Upgrade to Pro ($18) <Zap size={12} fill="currentColor" />
@@ -229,6 +232,7 @@ export default function PricingPage() {
               ) : (
                 <a 
                   href={user ? (agencyCheckoutUrl || "#") : `/sign-up?redirect_url=/pricing`}
+                  onClick={() => trackCheckoutStarted('agency')}
                   className="w-full py-3.5 text-center text-xs font-bold uppercase tracking-[0.2em] transition-all bg-indigo-600 text-white hover:bg-indigo-700 flex items-center justify-center gap-2 rounded-xl shadow-lg shadow-indigo-600/25 cursor-pointer"
                 >
                   Upgrade to Agency ($71) <ArrowRight size={12} />
