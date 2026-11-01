@@ -22,7 +22,7 @@ def get_supabase_headers(use_service_role: bool = False) -> Optional[Dict[str, s
 
 async def insert_lead_to_supabase(lead_data: Dict[str, Any]) -> bool:
     """Insert a captured lead into the Supabase 'leads' table."""
-    headers = get_supabase_headers(use_service_role=False)
+    headers = get_supabase_headers(use_service_role=True)
     if not headers or not SUPABASE_URL:
         return False
 
