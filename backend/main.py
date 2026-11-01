@@ -136,13 +136,13 @@ app.include_router(payments.router)
 app.include_router(leads.router)
 
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD", "OPTIONS"])
 def read_root() -> dict[str, str]:
     """Root endpoint returning a welcome message."""
     return {"message": "Welcome to GravityRank API"}
 
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD", "OPTIONS"])
 def health_check():
     return {"status": "ok", "timestamp": datetime.now().isoformat()}
 
