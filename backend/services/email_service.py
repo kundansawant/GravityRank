@@ -19,11 +19,11 @@ SMTP_PASS = os.environ.get("SMTP_PASSWORD", "")
 EMAIL_FROM = os.environ.get("EMAIL_FROM", "GravityRank <onboarding@resend.dev>")
 
 # ==============================================================================
-# HTML EMAIL TEMPLATES (Ultra-Aesthetic High-Converting SaaS Templates)
+# HTML EMAIL TEMPLATES (Clean, Natural Text Startup Layout with Logo)
 # ==============================================================================
 
 def get_base_email_wrapper(title: str, content_html: str) -> str:
-    """Standard responsive email wrapper with GravityRank branding (Gmail-compatible)."""
+    """Clean, natural startup email wrapper with GravityRank logo."""
     return f"""<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head>
@@ -31,33 +31,29 @@ def get_base_email_wrapper(title: str, content_html: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
 </head>
-<body style="margin: 0; padding: 0; background-color: #0b0f17; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased;">
-  <!-- Outer Background Table -->
-  <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #0b0f17; min-height: 100vh; padding: 40px 15px;">
+<body style="margin: 0; padding: 0; background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1f2937; -webkit-font-smoothing: antialiased; line-height: 1.6;">
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #ffffff; padding: 30px 15px;">
     <tr>
       <td align="center" valign="top">
-        <!-- Main Card Container -->
-        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 600px; background-color: #111827; border: 1px solid #1f2937; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 580px; text-align: left;">
           
-          <!-- Top Accent Glow Bar -->
+          <!-- Brand Logo Header -->
           <tr>
-            <td height="4" style="background: linear-gradient(90deg, #10b981 0%, #059669 50%, #34d399 100%);"></td>
-          </tr>
-
-          <!-- Header -->
-          <tr>
-            <td style="padding: 28px 36px; border-bottom: 1px solid #1f2937; background-color: #111827;">
-              <table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <td style="padding-bottom: 24px; border-bottom: 1px solid #f3f4f6;">
+              <table border="0" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td align="left">
-                    <span style="font-size: 22px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px; text-decoration: none;">
-                      Gravity<span style="color: #10b981;">Rank</span>
-                    </span>
-                    <span style="display: inline-block; margin-left: 8px; width: 6px; height: 6px; background-color: #10b981; border-radius: 50%;"></span>
+                  <td valign="middle" style="padding-right: 10px;">
+                    <table border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td align="center" valign="middle" style="width: 32px; height: 32px; background-color: #15a350; border-radius: 8px;">
+                          <span style="color: #ffffff; font-weight: 900; font-size: 18px; line-height: 32px; display: block;">G</span>
+                        </td>
+                      </tr>
+                    </table>
                   </td>
-                  <td align="right">
-                    <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #10b981; background-color: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); padding: 5px 12px; border-radius: 9999px;">
-                      GEO & AI Intelligence
+                  <td valign="middle">
+                    <span style="font-size: 20px; font-weight: 800; color: #111827; letter-spacing: -0.4px;">
+                      Gravity<span style="color: #15a350;">Rank</span>
                     </span>
                   </td>
                 </tr>
@@ -65,27 +61,26 @@ def get_base_email_wrapper(title: str, content_html: str) -> str:
             </td>
           </tr>
 
-          <!-- Main Content Area -->
+          <!-- Main Email Body (Clean Text) -->
           <tr>
-            <td style="padding: 36px; background-color: #111827;">
+            <td style="padding-top: 24px; font-size: 15px; color: #374151; line-height: 1.65;">
               {content_html}
             </td>
           </tr>
 
-          <!-- Footer -->
+          <!-- Simple Startup Footer -->
           <tr>
-            <td style="padding: 28px 36px; background-color: #0b0f17; border-top: 1px solid #1f2937; text-align: center;">
-              <p style="margin: 0 0 10px 0; font-size: 13px; font-weight: 600; color: #9ca3af;">
-                GravityRank — Generative Engine Optimization & Autonomous SEO
+            <td style="padding-top: 36px; border-top: 1px solid #f3f4f6; font-size: 12px; color: #9ca3af; line-height: 1.5;">
+              <p style="margin: 0 0 6px 0;">
+                <strong>GravityRank</strong> — AI Search & Generative Engine Optimization Engine
               </p>
-              <p style="margin: 0 0 14px 0; font-size: 12px; color: #6b7280; line-height: 1.5;">
-                Engineered for founders & developers targeting Google Search, ChatGPT, Claude, and Perplexity.
+              <p style="margin: 0 0 10px 0;">
+                <a href="https://gravityrank.pages.dev" style="color: #15a350; text-decoration: none;">gravityrank.pages.dev</a> • 
+                <a href="https://gravityrank.pages.dev/dashboard" style="color: #6b7280; text-decoration: none;">Dashboard</a>
               </p>
-              <div style="font-size: 11px; color: #4b5563;">
-                <a href="https://gravityrank.pages.dev" style="color: #10b981; text-decoration: none; margin: 0 8px;">gravityrank.pages.dev</a> •
-                <a href="https://gravityrank.pages.dev/dashboard" style="color: #9ca3af; text-decoration: none; margin: 0 8px;">Dashboard</a> •
-                <a href="https://gravityrank.pages.dev" style="color: #9ca3af; text-decoration: none; margin: 0 8px;">Documentation</a>
-              </div>
+              <p style="margin: 0; font-size: 11px; color: #d1d5db;">
+                You received this diagnostic email because an audit was initiated on GravityRank.
+              </p>
             </td>
           </tr>
 
@@ -106,139 +101,105 @@ def get_audit_report_email_html(
     top_fixes: Optional[List[str]] = None,
     report_url: str = "https://gravityrank.pages.dev/dashboard"
 ) -> str:
-    """Template for sending Audit Report & Lead Magnet scan results."""
+    """Natural, clean text email report."""
+    name = recipient_name or "there"
     fixes = top_fixes or [
-        "Explicitly allow ClaudeBot, GPTBot, and PerplexityBot in robots.txt for AI knowledge-graph indexing.",
-        "Implement JSON-LD Schema (Organization, WebSite, Article) to unlock direct generative citations.",
-        "Optimize Core Web Vitals (LCP: 0.8s, CLS: 0.01) to maximize search ranking signals."
+        "Robots.txt: Explicitly allow ClaudeBot, GPTBot, and PerplexityBot for AI crawler indexing.",
+        "Schema Data: Add JSON-LD structured data (Organization & SoftwareApplication) for AI citations.",
+        "Page Speed: Add caching headers for static assets to improve sub-second LCP."
     ]
 
-    fixes_rows = ""
-    for idx, fix in enumerate(fixes, 1):
-        fixes_rows += f"""
-        <tr>
-          <td valign="top" style="padding: 10px 0; border-bottom: 1px solid #1f2937;">
-            <table width="100%" border="0" cellspacing="0" cellpadding="0">
-              <tr>
-                <td width="28" valign="top">
-                  <div style="background-color: rgba(16, 185, 129, 0.15); color: #10b981; font-weight: 700; font-size: 11px; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 6px; border: 1px solid rgba(16, 185, 129, 0.3);">
-                    0{idx}
-                  </div>
-                </td>
-                <td valign="middle" style="font-size: 13px; color: #d1d5db; line-height: 1.5; padding-left: 10px;">
-                  {fix}
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-        """
-
-    score_color = "#10b981" if score >= 80 else ("#f59e0b" if score >= 60 else "#ef4444")
-    score_status = "OPTIMAL VISIBILITY" if score >= 80 else ("NEEDS OPTIMIZATION" if score >= 60 else "CRITICAL GAP")
+    fixes_list = "\n".join([
+        f"""<li style="margin-bottom: 8px; color: #374151;">{fix}</li>""" for fix in fixes
+    ])
 
     content = f"""
-    <!-- Hero Title -->
-    <div style="text-align: center; margin-bottom: 28px;">
-      <div style="display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #10b981; margin-bottom: 8px;">
-        ✦ Live Diagnostic Complete
+    <p style="margin: 0 0 16px 0; font-size: 16px; color: #111827;">
+      Hi {name},
+    </p>
+
+    <p style="margin: 0 0 18px 0;">
+      Your SEO and AI visibility audit for <strong>{website_url}</strong> is ready.
+    </p>
+
+    <div style="background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 18px 20px; margin: 20px 0 24px 0;">
+      <div style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7280; margin-bottom: 12px;">
+        Audit Summary
       </div>
-      <h1 style="font-size: 26px; font-weight: 800; color: #ffffff; margin: 0 0 10px 0; letter-spacing: -0.5px;">
-        SEO & AI Citability Audit
-      </h1>
-      <p style="font-size: 14px; color: #9ca3af; margin: 0;">
-        Target: <span style="background-color: #1f2937; color: #6ee7b7; padding: 4px 10px; border-radius: 6px; font-family: monospace; font-size: 13px;">{website_url}</span>
-      </p>
-    </div>
-
-    <!-- Executive Score Showcase Box -->
-    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); border: 1px solid #334155; border-radius: 14px; margin-bottom: 28px; overflow: hidden;">
-      <tr>
-        <td style="padding: 24px; text-align: center;">
-          <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #94a3b8; letter-spacing: 1px; margin-bottom: 6px;">
-            Composite AI & Search Index
-          </div>
-          <div style="font-size: 52px; font-weight: 900; color: {score_color}; line-height: 1; letter-spacing: -1px; margin: 4px 0 8px 0;">
-            {score}<span style="font-size: 22px; font-weight: 500; color: #64748b;">/100</span>
-          </div>
-          <div style="display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; color: {score_color}; background-color: rgba(16, 185, 129, 0.1); border: 1px solid {score_color}44; padding: 3px 10px; border-radius: 9999px;">
-            {score_status}
-          </div>
-
-          <!-- Secondary Metrics Breakdown -->
-          <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top: 20px; border-top: 1px solid #334155; padding-top: 18px;">
-            <tr>
-              <td align="center" width="50%" style="border-right: 1px solid #334155; padding: 0 10px;">
-                <div style="font-size: 11px; color: #94a3b8; font-weight: 600; text-transform: uppercase;">Google Core Web Vitals</div>
-                <div style="font-size: 20px; font-weight: 800; color: #f8fafc; margin-top: 4px;">{pagespeed_score}<span style="font-size: 13px; color: #64748b;">/100</span></div>
-              </td>
-              <td align="center" width="50%" style="padding: 0 10px;">
-                <div style="font-size: 11px; color: #94a3b8; font-weight: 600; text-transform: uppercase;">AI Citability (GEO)</div>
-                <div style="font-size: 20px; font-weight: 800; color: #10b981; margin-top: 4px;">{citability_score}<span style="font-size: 13px; color: #64748b;">/100</span></div>
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
-    </table>
-
-    <!-- Priority Fixes Checklist Card -->
-    <div style="margin-bottom: 28px;">
-      <div style="font-size: 13px; font-weight: 700; color: #f3f4f6; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">
-        High-Priority Recommendations:
-      </div>
-      <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #161f30; border: 1px solid #233149; border-radius: 12px; padding: 14px 18px;">
-        {fixes_rows}
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+          <td style="padding: 4px 0; font-size: 14px; color: #4b5563;">Overall Visibility Score:</td>
+          <td align="right" style="padding: 4px 0; font-size: 15px; font-weight: 700; color: #15a350;">{score} / 100</td>
+        </tr>
+        <tr>
+          <td style="padding: 4px 0; font-size: 14px; color: #4b5563;">Google PageSpeed (Core Web Vitals):</td>
+          <td align="right" style="padding: 4px 0; font-size: 15px; font-weight: 700; color: #111827;">{pagespeed_score} / 100</td>
+        </tr>
+        <tr>
+          <td style="padding: 4px 0; font-size: 14px; color: #4b5563;">AI Citability (GEO Index):</td>
+          <td align="right" style="padding: 4px 0; font-size: 15px; font-weight: 700; color: #111827;">{citability_score} / 100</td>
+        </tr>
       </table>
     </div>
 
-    <!-- CTA Button -->
-    <div style="text-align: center; margin-top: 32px; margin-bottom: 12px;">
-      <a href="{report_url}" style="display: inline-block; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; font-weight: 700; font-size: 15px; padding: 14px 34px; border-radius: 10px; text-decoration: none; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);">
-        Open Interactive Audit Dashboard →
+    <p style="margin: 0 0 10px 0; font-weight: 600; color: #111827;">
+      Top recommendations to improve your rankings:
+    </p>
+    <ol style="margin: 0 0 24px 0; padding-left: 20px;">
+      {fixes_list}
+    </ol>
+
+    <p style="margin: 0 0 24px 0;">
+      You can explore the full interactive breakdown, compare against competitors, and copy instant 1-click code fixes directly in your dashboard:
+    </p>
+
+    <div style="margin: 24px 0;">
+      <a href="{report_url}" style="display: inline-block; background-color: #15a350; color: #ffffff; font-weight: 600; font-size: 14px; padding: 12px 24px; border-radius: 6px; text-decoration: none;">
+        View Full Report in Dashboard →
       </a>
-      <div style="font-size: 12px; color: #6b7280; margin-top: 12px;">
-        Full breakdown, competitor head-to-head comparison, and 1-click AI code patches available.
-      </div>
     </div>
+
+    <p style="margin: 24px 0 0 0; color: #6b7280; font-size: 14px;">
+      Best regards,<br>
+      <strong style="color: #111827;">The GravityRank Team</strong><br>
+      <a href="https://gravityrank.pages.dev" style="color: #15a350; text-decoration: none;">https://gravityrank.pages.dev</a>
+    </p>
     """
     return get_base_email_wrapper("Your GravityRank Audit Report", content)
 
 
 def get_welcome_email_html(recipient_name: str, login_url: str = "https://gravityrank.pages.dev/sign-in") -> str:
-    """Template for welcoming new users after registration."""
+    """Natural text welcome email."""
     name = recipient_name or "there"
     content = f"""
-    <div style="text-align: center; margin-bottom: 28px;">
-      <div style="font-size: 36px; margin-bottom: 8px;">🚀</div>
-      <h1 style="font-size: 26px; font-weight: 800; color: #ffffff; margin: 0 0 10px 0;">
-        Welcome to GravityRank, {name}!
-      </h1>
-      <p style="font-size: 14px; color: #9ca3af; line-height: 1.6; margin: 0;">
-        You now have access to developer-first Generative Engine Optimization (GEO) & Search Intelligence.
-      </p>
-    </div>
+    <p style="margin: 0 0 16px 0; font-size: 16px; color: #111827;">
+      Hi {name},
+    </p>
 
-    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #161f30; border: 1px solid #233149; border-radius: 12px; padding: 20px; margin-bottom: 28px;">
-      <tr>
-        <td>
-          <div style="font-size: 13px; font-weight: 700; color: #10b981; text-transform: uppercase; margin-bottom: 12px;">
-            Quick Start Workflow:
-          </div>
-          <div style="font-size: 13px; color: #d1d5db; line-height: 1.8;">
-            <strong style="color: #ffffff;">1. Run Your First Scan:</strong> Enter your domain in the dashboard to scan rankings.<br>
-            <strong style="color: #ffffff;">2. Verify AI Crawler Access:</strong> Check GPTBot, ClaudeBot, and PerplexityBot status.<br>
-            <strong style="color: #ffffff;">3. Apply 1-Click Fixes:</strong> Copy instant Schema & meta tags generated by the AI engine.
-          </div>
-        </td>
-      </tr>
-    </table>
+    <p style="margin: 0 0 16px 0;">
+      Welcome to GravityRank. Your account is ready to start optimizing your web properties for Google Search and AI engines (ChatGPT, Claude, and Perplexity).
+    </p>
 
-    <div style="text-align: center; margin-top: 28px;">
-      <a href="{login_url}" style="display: inline-block; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; font-weight: 700; font-size: 15px; padding: 14px 34px; border-radius: 10px; text-decoration: none; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);">
+    <p style="margin: 0 0 10px 0; font-weight: 600; color: #111827;">
+      Quick Start:
+    </p>
+    <ul style="margin: 0 0 24px 0; padding-left: 20px; color: #374151;">
+      <li style="margin-bottom: 6px;">Enter your domain to run a live crawl and visibility audit.</li>
+      <li style="margin-bottom: 6px;">Check your robots.txt and schema tags for AI crawler access.</li>
+      <li style="margin-bottom: 6px;">Use 1-click code fixes to resolve critical ranking gaps.</li>
+    </ul>
+
+    <div style="margin: 24px 0;">
+      <a href="{login_url}" style="display: inline-block; background-color: #15a350; color: #ffffff; font-weight: 600; font-size: 14px; padding: 12px 24px; border-radius: 6px; text-decoration: none;">
         Open Your Dashboard →
       </a>
     </div>
+
+    <p style="margin: 24px 0 0 0; color: #6b7280; font-size: 14px;">
+      Best regards,<br>
+      <strong style="color: #111827;">The GravityRank Team</strong><br>
+      <a href="https://gravityrank.pages.dev" style="color: #15a350; text-decoration: none;">https://gravityrank.pages.dev</a>
+    </p>
     """
     return get_base_email_wrapper("Welcome to GravityRank", content)
 
@@ -249,42 +210,32 @@ def get_subscription_confirmed_email_html(
     amount: str = "$18/month",
     dashboard_url: str = "https://gravityrank.pages.dev/dashboard"
 ) -> str:
-    """Template for subscription payment confirmation."""
+    """Natural text subscription confirmation email."""
+    name = recipient_name or "there"
     content = f"""
-    <div style="text-align: center; margin-bottom: 28px;">
-      <div style="font-size: 36px; margin-bottom: 8px;">🎉</div>
-      <h1 style="font-size: 26px; font-weight: 800; color: #ffffff; margin: 0 0 10px 0;">
-        Subscription Upgraded!
-      </h1>
-      <p style="font-size: 14px; color: #9ca3af; margin: 0;">
-        Your GravityRank account is now active on the <strong style="color: #10b981;">{plan_name}</strong>.
-      </p>
-    </div>
+    <p style="margin: 0 0 16px 0; font-size: 16px; color: #111827;">
+      Hi {name},
+    </p>
 
-    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #161f30; border: 1px solid #233149; border-radius: 12px; padding: 18px 24px; margin-bottom: 24px;">
-      <tr>
-        <td style="font-size: 13px; color: #9ca3af; padding: 8px 0; border-bottom: 1px solid #1f2937;">Plan:</td>
-        <td align="right" style="font-size: 13px; font-weight: 700; color: #ffffff; padding: 8px 0; border-bottom: 1px solid #1f2937;">{plan_name}</td>
-      </tr>
-      <tr>
-        <td style="font-size: 13px; color: #9ca3af; padding: 8px 0; border-bottom: 1px solid #1f2937;">Amount:</td>
-        <td align="right" style="font-size: 13px; font-weight: 700; color: #10b981; padding: 8px 0; border-bottom: 1px solid #1f2937;">{amount}</td>
-      </tr>
-      <tr>
-        <td style="font-size: 13px; color: #9ca3af; padding: 8px 0;">Status:</td>
-        <td align="right" style="font-size: 13px; font-weight: 700; color: #10b981; padding: 8px 0;">Active</td>
-      </tr>
-    </table>
+    <p style="margin: 0 0 16px 0;">
+      Thank you for subscribing to GravityRank. Your account has been upgraded to the <strong>{plan_name}</strong> ({amount}).
+    </p>
 
-    <div style="font-size: 13px; color: #d1d5db; line-height: 1.6; margin-bottom: 28px; text-align: center;">
-      All features unlocked: Full Unblurred Action Plan, Competitor Duels, and Automated AI Fix Generation.
-    </div>
+    <p style="margin: 0 0 16px 0;">
+      All features are now unlocked on your account, including unlimited unblurred action plans, competitor comparisons, and automated AI code fixes.
+    </p>
 
-    <div style="text-align: center;">
-      <a href="{dashboard_url}" style="display: inline-block; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; font-weight: 700; font-size: 15px; padding: 14px 34px; border-radius: 10px; text-decoration: none; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);">
+    <div style="margin: 24px 0;">
+      <a href="{dashboard_url}" style="display: inline-block; background-color: #15a350; color: #ffffff; font-weight: 600; font-size: 14px; padding: 12px 24px; border-radius: 6px; text-decoration: none;">
         Access Pro Console →
       </a>
     </div>
+
+    <p style="margin: 24px 0 0 0; color: #6b7280; font-size: 14px;">
+      Best regards,<br>
+      <strong style="color: #111827;">The GravityRank Team</strong><br>
+      <a href="https://gravityrank.pages.dev" style="color: #15a350; text-decoration: none;">https://gravityrank.pages.dev</a>
+    </p>
     """
     return get_base_email_wrapper("GravityRank Upgrade Confirmation", content)
 
