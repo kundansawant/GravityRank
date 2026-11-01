@@ -91,7 +91,7 @@ async def submit_lead(lead: LeadSubmitExtended, background_tasks: BackgroundTask
             pagespeed_score=lead.pagespeed_score or 85,
             citability_score=lead.citability_score or 74,
             top_fixes=lead.top_fixes,
-            report_url=f"https://gravityrank.com/dashboard/scan"
+            report_url="https://gravityrank.pages.dev/dashboard"
         )
         
         background_tasks.add_task(
