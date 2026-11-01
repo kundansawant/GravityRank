@@ -259,7 +259,37 @@ async def send_email(
     if not to_email:
         return False
 
-    # 1. Option A: Resend API (Recommended SaaS Email Provider)
+    # 1. Option A: Standard SMTP (Gmail, Custom Server)
+    if SMTP_HOST and SMTP_USER and SMTP_PASS:
+        try:
+            msg = MIMEMultipart("alternative")
+            msg["Subject"] = subject
+            msg["From"] = EMAIL_FROM
+            msg["To"] = to_email
+
+            if text_content:
+                msg.attach(MIMEText(text_content, "plain"))
+            msg.attach(MIMEText(html_content, "html"))
+
+            if attachment_pdf_bytes:
+                part = MIMEApplication(attachment_pdf_bytes, Name=attachment_filename)
+                part['Content-Disposition'] = f'attachment; filename="{attachment_filename}"'
+                msg.attach(part)
+
+            import asyncio
+            def _dispatch_smtp():
+                with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=12) as server:
+                    server.starttls()
+                    server.login(SMTP_USER, SMTP_PASS)
+                    server.sendmail(EMAIL_FROM, [to_email], msg.as_string())
+
+            await asyncio.to_thread(_dispatch_smtp)
+            logger.info(f"Email successfully sent via SMTP ({SMTP_USER}) to {to_email}")
+            return True
+        except Exception as e:
+            logger.error(f"Failed to send email via SMTP: {e}")
+
+    # 2. Option B: Resend API (Fallback SaaS Email Provider)
     if RESEND_API_KEY:
         try:
             url = "https://api.resend.com/emails"
@@ -286,7 +316,7 @@ async def send_email(
         except Exception as e:
             logger.error(f"Failed to send email via Resend: {e}")
 
-    # 2. Option B: SendGrid API
+    # 3. Option C: SendGrid API
     if SENDGRID_API_KEY:
         try:
             url = "https://api.sendgrid.com/v3/mail/send"
@@ -307,33 +337,6 @@ async def send_email(
                     return True
         except Exception as e:
             logger.error(f"Failed to send email via SendGrid: {e}")
-
-    # 3. Option C: Standard SMTP (Gmail, Amazon SES, Custom Server)
-    if SMTP_HOST and SMTP_USER and SMTP_PASS:
-        try:
-            msg = MIMEMultipart("alternative")
-            msg["Subject"] = subject
-            msg["From"] = EMAIL_FROM
-            msg["To"] = to_email
-
-            if text_content:
-                msg.attach(MIMEText(text_content, "plain"))
-            msg.attach(MIMEText(html_content, "html"))
-
-            if attachment_pdf_bytes:
-                part = MIMEApplication(attachment_pdf_bytes, Name=attachment_filename)
-                part['Content-Disposition'] = f'attachment; filename="{attachment_filename}"'
-                msg.attach(part)
-
-            server = smtplib.SMTP(SMTP_HOST, SMTP_PORT)
-            server.starttls()
-            server.login(SMTP_USER, SMTP_PASS)
-            server.sendmail(EMAIL_FROM, [to_email], msg.as_string())
-            server.quit()
-            logger.info(f"Email successfully sent via SMTP to {to_email}")
-            return True
-        except Exception as e:
-            logger.error(f"Failed to send email via SMTP: {e}")
 
     # 4. Fallback (Development Mode): Log email contents cleanly
     logger.info(f"[DEV EMAIL PREVIEW] To: {to_email} | Subject: '{subject}' | HTML Size: {len(html_content)} bytes")
