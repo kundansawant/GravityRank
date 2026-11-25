@@ -1,1 +1,0 @@
-Receive Prompt -> Retrieve Context -> Planning -> Execution -> Review -> Sync

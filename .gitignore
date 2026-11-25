@@ -6,6 +6,7 @@
 .env.production
 backend/.env
 frontend/.env
+frontend/.env.local
 
 # Sensitive data files
 leads.json
@@ -78,3 +79,33 @@ desktop.ini
 # Audit runs & caches
 .audit/
 run-*/
+.kilo/
+
+# Media & Video Renders
+*.mp4
+*.mov
+*.avi
+*.mkv
+gravityrank_landscape_showcase.mp4
+showcase_template_landscape.png
+
+# Internal Content Automation & Marketing Generation Scripts
+render_landscape_video.py
+render_real_ui_video.py
+generate_tiktok_slides.py
+create_showcase_template.py
+generate_style_samples.py
+generate_reddit_visuals.py
+enhance_real_screenshots.py
+test_keyframes.py
+REDDIT_MARKETING_PLAN.md
+reddit_marketing_assets/
+
+# Scratch & Backup Files
+test.html
+test_curl.bat
+stitch_design.html
+backups-styling/
+project-brain/
+setup_brain.py
+brain_runner.py
