@@ -68,12 +68,13 @@ Disallow: /api/
 # Default Fallback for all other crawlers
 User-agent: *
 Allow: /
+Allow: /scan
+Allow: /pricing
 Allow: /blog
 Allow: /blog/*
 Allow: /privacy
 Allow: /terms
 Allow: /security
-Allow: /pricing
 Allow: /compare
 Disallow: /dashboard/
 Disallow: /api/

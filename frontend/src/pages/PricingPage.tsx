@@ -47,81 +47,71 @@ export default function PricingPage() {
           {/* Header */}
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 border border-emerald-200/60 rounded-full text-emerald-700 text-[11px] font-bold uppercase tracking-widest mb-4 shadow-sm">
-              <Sparkles size={12} /> Transparent Subscription Tiers
+              <Sparkles size={12} /> High-Impact Agency Sprints & Retainers
             </div>
             <h1 className="text-4xl md:text-6xl font-bold text-slate-800 tracking-tight mb-4">
-              Invest in <span className="inline-flex items-center gap-2 align-middle bg-emerald-100 text-emerald-700 rounded-2xl px-4 py-1 font-serif italic">Search Dominance</span>
+              Modern Search <span className="inline-flex items-center gap-2 align-middle bg-emerald-100 text-emerald-700 rounded-2xl px-4 py-1 font-serif italic">Done For You</span>
             </h1>
-            <p className="text-slate-500 text-base md:text-lg max-w-xl mx-auto font-normal">
-              Scale from individual technical checks to unmetered agency-level GEO & search visibility intelligence.
+            <p className="text-slate-500 text-base md:text-lg max-w-2xl mx-auto font-normal">
+              We engineer your site to rank on Google and become the default brand recommended by ChatGPT, Perplexity, and Claude. Fixed scope, zero fluff.
             </p>
           </div>
 
           {/* 3-Column Pricing Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch max-w-[1150px] mx-auto">
             
-            {/* 1. Free Plan — "Discover" */}
+            {/* 1. Package 1: The Quick Fix */}
             <div className="relative p-7 border border-slate-200/80 bg-white/85 backdrop-blur-md shadow-lg shadow-slate-900/5 transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between rounded-2xl">
               <div>
                 <div className="mb-6">
-                  <div className="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center mb-5 border border-slate-200/60 text-slate-500">
+                  <div className="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center mb-5 border border-slate-200/60 text-slate-600">
                     <Globe size={22} />
                   </div>
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400">Entry Tier</span>
-                  <h3 className="text-2xl font-bold text-slate-800 mt-1 mb-2">Discover</h3>
-                  <p className="text-slate-500 text-xs leading-relaxed">Perfect for discovering initial SEO gaps and testing domain health.</p>
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400">3-5 Day Sprint</span>
+                  <h3 className="text-2xl font-bold text-slate-800 mt-1 mb-2">Technical AI & SEO Setup</h3>
+                  <p className="text-slate-500 text-xs leading-relaxed">Fix crawler blockers and structured data so AI models and Google can index your site cleanly.</p>
                 </div>
 
                 <div className="mb-6 pb-6 border-b border-slate-100">
                   <div className="flex items-baseline gap-1">
                     <span className="text-slate-400 text-lg font-medium">$</span>
-                    <span className="text-4xl font-extrabold text-slate-800">0</span>
-                    <span className="text-slate-400 text-xs font-normal">/month</span>
+                    <span className="text-4xl font-extrabold text-slate-800">750</span>
+                    <span className="text-slate-400 text-xs font-normal">/one-time</span>
                   </div>
                 </div>
 
                 <ul className="space-y-3.5 mb-8">
                   <li className="flex items-start gap-2.5 text-xs text-slate-600 font-medium">
                     <Check size={14} className="text-emerald-600 mt-0.5 shrink-0" />
-                    <span><strong>4 domain audits</strong> per month</span>
+                    <span><strong>AI Crawler Permissions:</strong> Configure robots.txt & headers for GPTBot, PerplexityBot, ClaudeBot</span>
                   </li>
                   <li className="flex items-start gap-2.5 text-xs text-slate-600 font-medium">
                     <Check size={14} className="text-emerald-600 mt-0.5 shrink-0" />
-                    <span>Priority Action Queue: <strong>Top 3 issues</strong> (rest locked)</span>
+                    <span><strong>Complete JSON-LD Schema:</strong> Organization, Software/Product & Founder entity graphs</span>
                   </li>
                   <li className="flex items-start gap-2.5 text-xs text-slate-600 font-medium">
                     <Check size={14} className="text-emerald-600 mt-0.5 shrink-0" />
-                    <span>Full-spectrum technical & robots audit</span>
+                    <span><strong>Google Technical Audit:</strong> Sitemap validation, 404 cleanup, and mobile indexing</span>
                   </li>
-                  <li className="flex items-start gap-2.5 text-xs text-slate-400 line-through">
-                    <XIcon size={14} className="text-slate-300 mt-0.5 shrink-0" />
-                    <span>AI Fix Generator (Locked)</span>
-                  </li>
-                  <li className="flex items-start gap-2.5 text-xs text-slate-400 line-through">
-                    <XIcon size={14} className="text-slate-300 mt-0.5 shrink-0" />
-                    <span>Competitor Comparison Duels (Locked)</span>
+                  <li className="flex items-start gap-2.5 text-xs text-slate-600 font-medium">
+                    <Check size={14} className="text-emerald-600 mt-0.5 shrink-0" />
+                    <span><strong>GravityRank Verification:</strong> Complete before & after citability diagnostic score</span>
                   </li>
                 </ul>
               </div>
 
-              {isLoaded && user && plan === 'free' ? (
-                <div className="w-full py-3.5 bg-slate-100 text-slate-400 text-xs font-bold uppercase tracking-[0.2em] border border-slate-200 text-center rounded-xl select-none">
-                  Current Plan
-                </div>
-              ) : (
-                <Link 
-                  to={user ? "/dashboard" : "/sign-up"}
-                  className="w-full py-3.5 text-center text-xs font-bold uppercase tracking-[0.2em] transition-all bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 flex items-center justify-center gap-2 rounded-xl"
-                >
-                  {user ? "Go to Dashboard" : "Get Started Free"} <ArrowRight size={12} />
-                </Link>
-              )}
+              <a 
+                href="mailto:partnerships@gravityrank.com?subject=Inquiry%20for%20Technical%20Setup%20Sprint%20($750)"
+                className="w-full py-3.5 text-center text-xs font-bold uppercase tracking-[0.2em] transition-all bg-slate-900 text-white hover:bg-slate-800 flex items-center justify-center gap-2 rounded-xl shadow-md"
+              >
+                Claim Technical Sprint <ArrowRight size={12} />
+              </a>
             </div>
 
-            {/* 2. Paid Plan 1 — "Pro" ($18/mo) */}
+            {/* 2. Package 2: The Full 30-Day Sprint (⭐ Most Popular) */}
             <div className="relative p-7 border-2 border-emerald-500 bg-white/95 backdrop-blur-md shadow-xl shadow-emerald-600/10 transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between rounded-2xl ring-4 ring-emerald-500/10">
               <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 bg-emerald-600 text-white text-[9px] font-bold uppercase tracking-widest rounded-full shadow-md flex items-center gap-1.5">
-                <Sparkles size={11} /> Most Popular
+                <Sparkles size={11} /> Flagship Offer
               </div>
 
               <div>
@@ -129,74 +119,67 @@ export default function PricingPage() {
                   <div className="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center mb-5 border border-emerald-100 text-emerald-600">
                     <Zap size={22} />
                   </div>
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-emerald-600 font-mono">Professional Tier</span>
-                  <h3 className="text-2xl font-bold text-slate-800 mt-1 mb-2">Pro</h3>
-                  <p className="text-slate-500 text-xs leading-relaxed">For growing startups and creators looking to dominate AI search results.</p>
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-emerald-600 font-mono">30-Day Intensive</span>
+                  <h3 className="text-2xl font-bold text-slate-800 mt-1 mb-2">360° Google & AI Sprint</h3>
+                  <p className="text-slate-500 text-xs leading-relaxed">End-to-end overhaul: Rank on Google's top pages and become the default AI recommendation.</p>
                 </div>
 
                 <div className="mb-6 pb-6 border-b border-slate-100">
                   <div className="flex items-baseline gap-1">
                     <span className="text-slate-400 text-lg font-medium">$</span>
-                    <span className="text-4xl font-extrabold text-slate-800">18</span>
-                    <span className="text-slate-400 text-xs font-normal">/month</span>
+                    <span className="text-4xl font-extrabold text-slate-800">2,500</span>
+                    <span className="text-slate-400 text-xs font-normal">/one-time</span>
                   </div>
                 </div>
 
                 <ul className="space-y-3.5 mb-8">
                   <li className="flex items-start gap-2.5 text-xs text-slate-700 font-semibold">
                     <Check size={14} className="text-emerald-600 mt-0.5 shrink-0" />
-                    <span><strong>10 domains</strong> tracked per month</span>
+                    <span><strong>Everything in Technical Setup:</strong> Full bot unblocking & Schema suite</span>
                   </li>
                   <li className="flex items-start gap-2.5 text-xs text-slate-700 font-semibold">
                     <Check size={14} className="text-emerald-600 mt-0.5 shrink-0" />
-                    <span><strong>Full Priority Action Queue</strong> (all issues unlocked)</span>
+                    <span><strong>Content Rewrite (Top 5 Pages):</strong> Answer-first copy with data tables that LLMs quote directly</span>
                   </li>
                   <li className="flex items-start gap-2.5 text-xs text-slate-700 font-semibold">
                     <Check size={14} className="text-emerald-600 mt-0.5 shrink-0" />
-                    <span><strong>AI Fix Generator</strong>: 15 fixes / month</span>
+                    <span><strong>Knowledge Graph Setup:</strong> Official entity creation on Wikidata, Crunchbase & authority hubs</span>
                   </li>
                   <li className="flex items-start gap-2.5 text-xs text-slate-700 font-semibold">
                     <Check size={14} className="text-emerald-600 mt-0.5 shrink-0" />
-                    <span>Competitor Duels: <strong>Up to 2 competitors</strong></span>
+                    <span><strong>Community Authority Seeding:</strong> Organic brand mentions in relevant Reddit/Quora threads</span>
                   </li>
                   <li className="flex items-start gap-2.5 text-xs text-slate-700 font-semibold">
                     <Check size={14} className="text-emerald-600 mt-0.5 shrink-0" />
-                    <span>Permanent scan history & exportable reports</span>
+                    <span><strong>25-Prompt Before/After Proof:</strong> Documented tests on ChatGPT, Perplexity & Gemini</span>
                   </li>
                 </ul>
               </div>
 
-              {isLoaded && user && plan === 'pro' ? (
-                <div className="w-full py-3.5 bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-[0.2em] border border-emerald-100 text-center rounded-xl select-none">
-                  Active Plan
-                </div>
-              ) : (
-                <a 
-                  href={user ? (proCheckoutUrl || "#") : `/sign-up?redirect_url=/pricing`}
-                  onClick={() => trackCheckoutStarted('pro')}
-                  className="w-full py-3.5 text-center text-xs font-bold uppercase tracking-[0.2em] transition-all bg-emerald-600 text-white hover:bg-emerald-700 flex items-center justify-center gap-2 rounded-xl shadow-lg shadow-emerald-600/25 cursor-pointer"
-                >
-                  Upgrade to Pro ($18) <Zap size={12} fill="currentColor" />
-                </a>
-              )}
+              <a 
+                href="mailto:partnerships@gravityrank.com?subject=Application%20for%20360%20Google%20%26%20AI%20Sprint%20($2500)"
+                className="w-full py-3.5 text-center text-xs font-bold uppercase tracking-[0.2em] transition-all bg-emerald-600 text-white hover:bg-emerald-700 flex items-center justify-center gap-2 rounded-xl shadow-lg shadow-emerald-600/25 cursor-pointer"
+              >
+                Apply for 30-Day Sprint <Zap size={12} fill="currentColor" />
+              </a>
             </div>
 
-            {/* 3. Paid Plan 2 — "Agency / Business" ($71/mo) */}
+            {/* 3. Package 3: Monthly Growth Retainer */}
             <div className="relative p-7 border border-indigo-200/80 bg-white/90 backdrop-blur-md shadow-xl shadow-indigo-900/5 transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between rounded-2xl">
               <div>
                 <div className="mb-6">
                   <div className="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center mb-5 border border-indigo-100 text-indigo-600">
                     <Building2 size={22} />
                   </div>
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-indigo-600 font-mono">Enterprise & Agency</span>
-                  <h3 className="text-2xl font-bold text-slate-800 mt-1 mb-2">Agency / Business</h3>
-                  <p className="text-slate-500 text-xs leading-relaxed">Unmetered power for agencies, consultancies, and multi-brand enterprises.</p>
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-indigo-600 font-mono">Monthly Partnership</span>
+                  <h3 className="text-2xl font-bold text-slate-800 mt-1 mb-2">Search Dominance Retainer</h3>
+                  <p className="text-slate-500 text-xs leading-relaxed">Continuous Google keyword ranking, ongoing AI citation growth, and defensive competitor monitoring.</p>
                 </div>
 
                 <div className="mb-6 pb-6 border-b border-slate-100">
                   <div className="flex items-baseline gap-1">
                     <span className="text-slate-400 text-lg font-medium">$</span>
-                    <span className="text-4xl font-extrabold text-slate-800">71</span>
+                    <span className="text-4xl font-extrabold text-slate-800">1,500</span>
                     <span className="text-slate-400 text-xs font-normal">/month</span>
                   </div>
                 </div>
@@ -204,40 +187,33 @@ export default function PricingPage() {
                 <ul className="space-y-3.5 mb-8">
                   <li className="flex items-start gap-2.5 text-xs text-slate-700 font-semibold">
                     <Check size={14} className="text-indigo-600 mt-0.5 shrink-0" />
-                    <span><strong>Unlimited 15+ domains</strong> tracking</span>
+                    <span><strong>2x High-Extractability Articles/mo:</strong> Dual-optimized for Google search volume & LLM extraction</span>
                   </li>
                   <li className="flex items-start gap-2.5 text-xs text-slate-700 font-semibold">
                     <Check size={14} className="text-indigo-600 mt-0.5 shrink-0" />
-                    <span><strong>Unlimited AI Fix Generator</strong> (unmetered quota)</span>
+                    <span><strong>Monthly Authority Backlinks:</strong> High-DA placements that boost domain authority and AI citations</span>
                   </li>
                   <li className="flex items-start gap-2.5 text-xs text-slate-700 font-semibold">
                     <Check size={14} className="text-indigo-600 mt-0.5 shrink-0" />
-                    <span><strong>Unlimited Competitor Tracking</strong> & duel reports</span>
+                    <span><strong>Ongoing Reddit & Forum Placements:</strong> Targeted discussions where AI engines pull sources</span>
                   </li>
                   <li className="flex items-start gap-2.5 text-xs text-slate-700 font-semibold">
                     <Check size={14} className="text-indigo-600 mt-0.5 shrink-0" />
-                    <span>White-label branded PDF client downloads</span>
+                    <span><strong>Competitor Share-of-Voice Tracking:</strong> Monthly prompt duel reports against your top 3 rivals</span>
                   </li>
                   <li className="flex items-start gap-2.5 text-xs text-slate-700 font-semibold">
                     <Check size={14} className="text-indigo-600 mt-0.5 shrink-0" />
-                    <span><strong>Priority 24/7 dedicated support</strong></span>
+                    <span><strong>Dedicated Slack / WhatsApp Channel:</strong> Direct direct access to our team</span>
                   </li>
                 </ul>
               </div>
 
-              {isLoaded && user && plan === 'agency' ? (
-                <div className="w-full py-3.5 bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-[0.2em] border border-indigo-100 text-center rounded-xl select-none">
-                  Active Plan
-                </div>
-              ) : (
-                <a 
-                  href={user ? (agencyCheckoutUrl || "#") : `/sign-up?redirect_url=/pricing`}
-                  onClick={() => trackCheckoutStarted('agency')}
-                  className="w-full py-3.5 text-center text-xs font-bold uppercase tracking-[0.2em] transition-all bg-indigo-600 text-white hover:bg-indigo-700 flex items-center justify-center gap-2 rounded-xl shadow-lg shadow-indigo-600/25 cursor-pointer"
-                >
-                  Upgrade to Agency ($71) <ArrowRight size={12} />
-                </a>
-              )}
+              <a 
+                href="mailto:partnerships@gravityrank.com?subject=Inquiry%20for%20Monthly%20Retainer%20($1500/mo)"
+                className="w-full py-3.5 text-center text-xs font-bold uppercase tracking-[0.2em] transition-all bg-indigo-600 text-white hover:bg-indigo-700 flex items-center justify-center gap-2 rounded-xl shadow-lg shadow-indigo-600/25 cursor-pointer"
+              >
+                Inquire for Retainer <ArrowRight size={12} />
+              </a>
             </div>
 
           </div>

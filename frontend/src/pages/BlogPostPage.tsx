@@ -216,12 +216,17 @@ export default function BlogPostPage() {
                 </div>
               </div>
 
-              <Link to="/sign-in" className="block">
-                <span className="w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-lg transition-all active:scale-95 cursor-pointer">
-                  Start Free Audit
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </Link>
+              <div className="flex flex-col gap-2.5">
+                <Link to="/scan" className="block">
+                  <span className="w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl shadow-lg transition-all active:scale-95 cursor-pointer">
+                    Run Free Audit
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
+                <Link to="/pricing" className="block text-center text-[11px] text-slate-400 hover:text-white transition-colors underline py-1">
+                  Or apply for our $2,500 360° Sprint →
+                </Link>
+              </div>
             </div>
 
             {/* AI Bot Crawler Assurance Box */}
