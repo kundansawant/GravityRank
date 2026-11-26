@@ -177,18 +177,17 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <h2 className="text-2xl font-serif text-slate-800 font-bold">Dashboard</h2>
+              <h2 className="text-2xl font-serif text-slate-800 font-bold">Client Intelligence Portal</h2>
               <p className="text-sm text-slate-500 mb-6">
-                Track your AI visibility, mentions, and ranking growth in one
-                place.
+                Real-time tracking of your Google positions, ChatGPT recommendations, and Perplexity citation health.
               </p>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
                 {[
-                  { label: "Pages Audited", value: "1,284", delta: "+8.4%", up: true },
-                  { label: "AI Mentions", value: "3,927", delta: "+15.9%", up: true },
-                  { label: "Visibility Score", value: "72", delta: "-1.2%", up: false },
-                  { label: "Ranking Keywords", value: "512", delta: "+4.1%", up: true },
+                  { label: "Google Top-10 Ranks", value: "512", delta: "+8.4%", up: true },
+                  { label: "AI Brand Citations", value: "3,927", delta: "+15.9%", up: true },
+                  { label: "Citability Health", value: "94/100", delta: "+18.2%", up: true },
+                  { label: "AI Bot Crawler Status", value: "100% Active", delta: "GPTBot / Claude", up: true },
                 ].map((stat) => (
                   <div
                     key={stat.label}
@@ -211,23 +210,23 @@ export default function HomePage() {
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="border border-slate-100 rounded-xl p-4 bg-slate-50/50">
-                  <div className="text-xs text-slate-400">AI Visibility Growth</div>
+                  <div className="text-xs text-slate-400">AI Citations Growth</div>
                   <div className="text-lg font-semibold text-slate-800">
-                    1,842 Weekly Mentions
+                    1,842 Weekly Citations
                   </div>
                   <div className="text-xs text-emerald-600 mb-3 font-medium">
-                    +9% vs last week
+                    +24% vs last sprint cycle
                   </div>
                   <div className="h-16 rounded-lg bg-gradient-to-t from-emerald-100/50 to-transparent" />
                 </div>
                 <div className="border border-slate-100 rounded-xl p-4 bg-slate-50/50">
-                  <div className="text-xs text-slate-400">Fix Queue</div>
+                  <div className="text-xs text-slate-400">Active Sprint Progress</div>
                   <div className="text-lg font-semibold text-slate-800">
-                    6 Fixes Ready
+                    Week 2 / 4 Completed
                   </div>
-                  <div className="mt-2 flex items-center gap-2 text-xs text-slate-500 border border-slate-100 bg-white rounded-lg px-3 py-2">
-                    <span className="w-2 h-2 rounded-full bg-orange-400" />
-                    schema.org markup missing on /pricing
+                  <div className="mt-2 flex items-center gap-2 text-xs text-slate-600 border border-slate-100 bg-white rounded-lg px-3 py-2">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    Wikidata entity graph linked & 5 core pages rewritten
                   </div>
                 </div>
               </div>
