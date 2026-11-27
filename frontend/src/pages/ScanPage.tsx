@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import AuditReport from '../components/AuditReport';
 import { useUser, useAuth } from '@clerk/clerk-react';
 import UpgradeModal from '../components/UpgradeModal';
@@ -16,6 +17,7 @@ export default function ScanPage() {
   const [url, setUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [authRequired, setAuthRequired] = useState(false);
   const [report, setReport] = useState<any>(null);
   const urlSuggestion = detectDomainSuggestion(url);
 
@@ -127,6 +129,7 @@ export default function ScanPage() {
 
     setLoading(true);
     setError('');
+    setAuthRequired(false);
     trackAuditStarted(targetUrl);
     
     try {
@@ -155,6 +158,14 @@ export default function ScanPage() {
             errMessage = errData.detail;
           }
         } catch {}
+
+        if (res.status === 401 || errMessage.toLowerCase().includes('auth')) {
+          sessionStorage.setItem('gravityrank_pending_scan_url', targetUrl);
+          setAuthRequired(true);
+          setError('');
+          setLoading(false);
+          return;
+        }
 
         if (domainCheck.hasSuggestion && domainCheck.suggestedDomain) {
           errMessage = `${errMessage} Did you mean ${domainCheck.suggestedDomain}?`;
@@ -340,13 +351,13 @@ export default function ScanPage() {
           font-family:var(--font-sans);
         }
         .scan-input::placeholder{color:#8e8e8e}
-        .scan-submit{
+        .gr-root .scan-submit{
           flex-shrink:0;
           height:42px;
           padding:0 22px;
           border-radius:999px;
           background:#ffffff;
-          color:#000000!important;
+          color:#000000;
           font-size:13.5px;
           font-weight:600;
           transition:transform 0.2s ease,box-shadow 0.2s ease;
@@ -435,6 +446,25 @@ export default function ScanPage() {
               Use it
             </button>
           </div>
+        )}
+
+        {authRequired && (
+          <Link
+            to="/sign-up?redirect_url=/scan"
+            className="scan-err"
+            style={{
+              background: '#ffffff',
+              color: '#000000',
+              borderColor: '#ffffff',
+              fontWeight: 600,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+            }}
+          >
+            Sign up free to run this audit →
+          </Link>
         )}
 
         {error && <p className="scan-err">{error}</p>}
