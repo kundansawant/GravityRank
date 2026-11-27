@@ -264,16 +264,16 @@ export default function SignInPage() {
   };
 
   return (
-    <StudioShell>
-      <div className="hero">
-        <div className="relative z-10 w-full max-w-[420px] text-left">
-          <div className="bg-black/45 backdrop-blur-xl rounded-[28px] shadow-2xl border border-white/20 p-7 sm:p-8 text-white">
+    <StudioShell allowScroll={true}>
+      <div className="hero" style={{ paddingTop: "16px", paddingBottom: "16px" }}>
+        <div className="relative z-10 w-full max-w-[400px] text-left">
+          <div className="bg-black/45 backdrop-blur-xl rounded-[24px] shadow-2xl border border-white/20 p-5 sm:p-6 text-white">
           
           {/* Header */}
-          <h1 className="text-[26px] sm:text-[28px] font-semibold text-white text-center tracking-tight">
+          <h1 className="text-[22px] sm:text-[24px] font-semibold text-white text-center tracking-tight">
             {stage === "reset_password" ? "Reset Password" : "Sign in to GravityRank"}
           </h1>
-          <p className="text-sm text-zinc-300 text-center mt-1.5 font-normal">
+          <p className="text-xs text-zinc-300 text-center mt-1 font-normal">
             {stage === "reset_password"
               ? "Set a new password to access your account"
               : stage === "code"
