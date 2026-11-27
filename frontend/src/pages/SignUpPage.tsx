@@ -105,13 +105,13 @@ export default function SignUpPage() {
     <StudioShell>
       <div className="hero">
         <div className="relative z-10 w-full max-w-[420px] text-left">
-          <div className="bg-white/95 rounded-[28px] shadow-2xl border border-white/20 p-7 sm:p-8 text-slate-800">
+          <div className="bg-black/45 backdrop-blur-xl rounded-[28px] shadow-2xl border border-white/20 p-7 sm:p-8 text-white">
           
           {/* Header */}
-          <h1 className="text-[28px] sm:text-[30px] font-serif font-normal text-slate-800 text-center tracking-tight">
+          <h1 className="text-[26px] sm:text-[28px] font-semibold text-white text-center tracking-tight">
             Create an Account
           </h1>
-          <p className="text-sm text-slate-500 text-center mt-1.5 font-normal">
+          <p className="text-sm text-zinc-300 text-center mt-1.5 font-normal">
             Start tracking and growing your AI visibility
           </p>
 
@@ -122,7 +122,7 @@ export default function SignUpPage() {
                 type="button"
                 onClick={signUpWithGoogle}
                 disabled={loading}
-                className="mt-7 w-full flex items-center justify-center gap-3 border border-slate-200/90 rounded-full py-3.5 px-4 text-sm font-medium text-slate-700 hover:bg-slate-50/90 hover:border-slate-300 transition-all bg-white shadow-none active:scale-[0.99] disabled:opacity-50"
+                className="mt-6 w-full flex items-center justify-center gap-3 rounded-full py-3 px-4 text-sm font-semibold text-black hover:bg-zinc-200 transition-all bg-white active:scale-[0.99] disabled:opacity-50"
               >
                 <svg width="18" height="18" viewBox="0 0 18 18">
                   <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.9c1.7-1.57 2.7-3.88 2.7-6.62z" />
@@ -134,21 +134,21 @@ export default function SignUpPage() {
               </button>
 
               {/* Divider */}
-              <div className="flex items-center gap-3 my-6">
-                <div className="h-px bg-slate-100 flex-1" />
-                <span className="text-[11px] font-medium tracking-wider text-slate-400 uppercase">or</span>
-                <div className="h-px bg-slate-100 flex-1" />
+              <div className="flex items-center gap-3 my-5">
+                <div className="h-px bg-white/15 flex-1" />
+                <span className="text-[11px] font-medium tracking-wider text-zinc-400 uppercase">or</span>
+                <div className="h-px bg-white/15 flex-1" />
               </div>
 
               {/* Sign Up Form */}
               <form onSubmit={handleSignUpSubmit} className="space-y-4">
                 {/* Username Input */}
                 <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <label className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase flex items-center gap-1">
-                      <User size={12} className="text-slate-400" /> USERNAME
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase flex items-center gap-1">
+                      <User size={12} className="text-zinc-400" /> USERNAME
                     </label>
-                    <span className="text-[10px] text-slate-400 font-normal">
+                    <span className="text-[10px] text-zinc-400 font-normal">
                       Can be shared by anyone
                     </span>
                   </div>
@@ -158,12 +158,12 @@ export default function SignUpPage() {
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="Enter your display name (e.g. Alex)"
                     disabled={loading}
-                    className="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
+                    className="w-full border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-zinc-400 bg-white/10 focus:outline-none focus:border-white/50 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase mb-2 block">
+                  <label className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase mb-1.5 block">
                     EMAIL ADDRESS
                   </label>
                   <input
@@ -173,12 +173,12 @@ export default function SignUpPage() {
                     placeholder="Enter your email address"
                     required
                     disabled={loading}
-                    className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
+                    className="w-full border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-zinc-400 bg-white/10 focus:outline-none focus:border-white/50 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase mb-2 block">
+                  <label className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase mb-1.5 block">
                     PASSWORD
                   </label>
                   <input
@@ -188,18 +188,18 @@ export default function SignUpPage() {
                     placeholder="Create a strong password (min 8 chars)"
                     required
                     disabled={loading}
-                    className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
+                    className="w-full border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-zinc-400 bg-white/10 focus:outline-none focus:border-white/50 transition-all"
                   />
                 </div>
 
                 {error && (
-                  <p className="text-rose-500 text-xs font-medium">{error}</p>
+                  <p className="text-rose-400 text-xs font-medium">{error}</p>
                 )}
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="mt-2 w-full flex items-center justify-center gap-1.5 bg-[#00875a] hover:bg-[#00754e] active:scale-[0.99] transition-all text-white font-medium rounded-2xl py-3.5 shadow-lg shadow-emerald-700/20 text-sm disabled:opacity-50"
+                  className="mt-2 w-full flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-200 active:scale-[0.99] transition-all text-black font-semibold rounded-full py-3.5 text-sm disabled:opacity-50"
                 >
                   {loading ? (
                     <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -260,11 +260,11 @@ export default function SignUpPage() {
           )}
 
           {/* Card Footer Link */}
-          <p className="text-center text-sm text-slate-500 mt-7">
+          <p className="text-center text-sm text-zinc-300 mt-6">
             Already have an account?{" "}
             <Link
               to="/sign-in"
-              className="text-zinc-900 font-medium hover:text-zinc-900 transition-colors"
+              className="text-white font-semibold hover:underline transition-colors"
             >
               Log in
             </Link>

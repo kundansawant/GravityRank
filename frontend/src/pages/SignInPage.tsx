@@ -267,13 +267,13 @@ export default function SignInPage() {
     <StudioShell>
       <div className="hero">
         <div className="relative z-10 w-full max-w-[420px] text-left">
-          <div className="bg-white/95 rounded-[28px] shadow-2xl border border-white/20 p-7 sm:p-8 text-slate-800">
+          <div className="bg-black/45 backdrop-blur-xl rounded-[28px] shadow-2xl border border-white/20 p-7 sm:p-8 text-white">
           
           {/* Header */}
-          <h1 className="text-[28px] sm:text-[30px] font-serif font-normal text-slate-800 text-center tracking-tight">
+          <h1 className="text-[26px] sm:text-[28px] font-semibold text-white text-center tracking-tight">
             {stage === "reset_password" ? "Reset Password" : "Sign in to GravityRank"}
           </h1>
-          <p className="text-sm text-slate-500 text-center mt-1.5 font-normal">
+          <p className="text-sm text-zinc-300 text-center mt-1.5 font-normal">
             {stage === "reset_password"
               ? "Set a new password to access your account"
               : stage === "code"
@@ -295,7 +295,7 @@ export default function SignInPage() {
                 type="button"
                 onClick={signInWithGoogle}
                 disabled={loading}
-                className="mt-7 w-full flex items-center justify-center gap-3 border border-slate-200/90 rounded-full py-3.5 px-4 text-sm font-medium text-slate-700 hover:bg-slate-50/90 hover:border-slate-300 transition-all bg-white shadow-none active:scale-[0.99] disabled:opacity-50"
+                className="mt-7 w-full flex items-center justify-center gap-3 rounded-full py-3 px-4 text-sm font-semibold text-black hover:bg-zinc-200 transition-all bg-white active:scale-[0.99] disabled:opacity-50"
               >
                 <svg width="18" height="18" viewBox="0 0 18 18">
                   <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.9c1.7-1.57 2.7-3.88 2.7-6.62z" />
@@ -308,19 +308,19 @@ export default function SignInPage() {
 
               {/* Divider */}
               <div className="flex items-center gap-3 my-6">
-                <div className="h-px bg-slate-100 flex-1" />
-                <span className="text-[11px] font-medium tracking-wider text-slate-400 uppercase">or</span>
-                <div className="h-px bg-slate-100 flex-1" />
+                <div className="h-px bg-white/15 flex-1" />
+                <span className="text-[11px] font-medium tracking-wider text-zinc-400 uppercase">or</span>
+                <div className="h-px bg-white/15 flex-1" />
               </div>
 
               <form onSubmit={handleEmailSubmit} className="space-y-4">
                 {/* Username Input */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <label className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase flex items-center gap-1">
-                      <User size={12} className="text-slate-400" /> USERNAME
+                    <label className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase flex items-center gap-1">
+                      <User size={12} className="text-zinc-400" /> USERNAME
                     </label>
-                    <span className="text-[10px] text-slate-400 font-normal">
+                    <span className="text-[10px] text-zinc-400 font-normal">
                       Can be shared by anyone
                     </span>
                   </div>
@@ -330,17 +330,17 @@ export default function SignInPage() {
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="Enter your display name (e.g. Alex)"
                     disabled={loading}
-                    className="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
+                    className="w-full border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-zinc-400 bg-white/10 focus:outline-none focus:border-white/50 transition-all"
                   />
                 </div>
 
                 {/* Email Address Input */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <label className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+                    <label className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase">
                       EMAIL ADDRESS
                     </label>
-                    <span className="bg-slate-100 text-slate-500 rounded-full px-2.5 py-0.5 text-[10px] font-normal">
+                    <span className="bg-white/10 text-zinc-300 rounded-full px-2.5 py-0.5 text-[10px] font-normal">
                       Last used
                     </span>
                   </div>
@@ -351,7 +351,7 @@ export default function SignInPage() {
                     placeholder="Enter your email address"
                     required
                     disabled={loading}
-                    className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
+                    className="w-full border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-zinc-400 bg-white/10 focus:outline-none focus:border-white/50 transition-all"
                   />
                 </div>
 
@@ -364,7 +364,7 @@ export default function SignInPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="mt-2 w-full flex items-center justify-center gap-1.5 bg-[#00875a] hover:bg-[#00754e] active:scale-[0.99] transition-all text-white font-medium rounded-2xl py-3.5 shadow-lg shadow-emerald-700/20 text-sm disabled:opacity-50"
+                  className="mt-2 w-full flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-200 active:scale-[0.99] transition-all text-black font-semibold rounded-full py-3.5 text-sm disabled:opacity-50"
                 >
                   {loading ? (
                     <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -383,13 +383,13 @@ export default function SignInPage() {
           {stage === "password" && (
             <form onSubmit={handlePasswordSubmit} className="mt-6">
               <div className="flex items-center justify-between mb-2">
-                <label className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+                <label className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase">
                   PASSWORD
                 </label>
                 <button
                   type="button"
                   onClick={() => { setStage("email"); setError(""); }}
-                  className="text-[11px] text-slate-400 hover:text-slate-600 transition-colors"
+                  className="text-[11px] text-zinc-400 hover:text-zinc-300 transition-colors"
                 >
                   {email} (Change)
                 </button>
@@ -404,12 +404,12 @@ export default function SignInPage() {
                   required
                   autoFocus
                   disabled={loading}
-                  className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 pr-12 text-sm text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
+                  className="w-full border border-white/15 rounded-2xl px-4 py-3.5 pr-12 text-sm text-white placeholder:text-zinc-400 bg-white/10 focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-300 p-1"
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -419,14 +419,14 @@ export default function SignInPage() {
                 <button
                   type="button"
                   onClick={handleForgotPassword}
-                  className="text-xs text-zinc-900 font-medium hover:text-zinc-900 hover:underline"
+                  className="text-xs text-white font-semibold hover:underline hover:underline"
                 >
                   Forgot password?
                 </button>
                 <button
                   type="button"
                   onClick={handleSendEmailCode}
-                  className="text-xs text-slate-500 hover:text-slate-800 font-medium"
+                  className="text-xs text-zinc-300 hover:text-white font-medium"
                 >
                   Email me a login code
                 </button>
@@ -441,7 +441,7 @@ export default function SignInPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-6 w-full flex items-center justify-center gap-1.5 bg-[#00875a] hover:bg-[#00754e] active:scale-[0.99] transition-all text-white font-medium rounded-2xl py-3.5 shadow-lg shadow-emerald-700/20 text-sm disabled:opacity-50"
+                className="mt-6 w-full flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-200 active:scale-[0.99] transition-all text-black font-semibold rounded-full py-3.5 text-sm disabled:opacity-50"
               >
                 {loading ? (
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -460,13 +460,13 @@ export default function SignInPage() {
             <form onSubmit={handleResetPasswordSubmit} className="mt-6 space-y-4">
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+                  <label className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase">
                     6-DIGIT CODE
                   </label>
                   <button
                     type="button"
                     onClick={() => { setStage("password"); setError(""); }}
-                    className="text-[11px] text-slate-400 hover:text-slate-600 transition-colors"
+                    className="text-[11px] text-zinc-400 hover:text-zinc-300 transition-colors"
                   >
                     Back
                   </button>
@@ -479,12 +479,12 @@ export default function SignInPage() {
                   required
                   autoFocus
                   disabled={loading}
-                  className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-center text-sm font-mono tracking-widest text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
+                  className="w-full border border-white/15 rounded-2xl px-4 py-3.5 text-center text-sm font-mono tracking-widest text-white placeholder:text-zinc-400 bg-white/10 focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase mb-2 block">
+                <label className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase mb-2 block">
                   NEW PASSWORD
                 </label>
                 <input
@@ -494,7 +494,7 @@ export default function SignInPage() {
                   placeholder="Enter new password (min 8 chars)"
                   required
                   disabled={loading}
-                  className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
+                  className="w-full border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder:text-zinc-400 bg-white/10 focus:outline-none focus:border-white/50 transition-all"
                 />
               </div>
 
@@ -505,7 +505,7 @@ export default function SignInPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-2 w-full flex items-center justify-center gap-1.5 bg-[#00875a] hover:bg-[#00754e] active:scale-[0.99] transition-all text-white font-medium rounded-2xl py-3.5 shadow-lg shadow-emerald-700/20 text-sm disabled:opacity-50"
+                className="mt-2 w-full flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-200 active:scale-[0.99] transition-all text-black font-semibold rounded-full py-3.5 text-sm disabled:opacity-50"
               >
                 {loading ? (
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -523,7 +523,7 @@ export default function SignInPage() {
           {stage === "code" && (
             <form onSubmit={handleCodeSubmit} className="mt-6">
               <div className="flex items-center justify-between mb-2">
-                <label className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+                <label className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase">
                   ENTER VERIFICATION CODE
                 </label>
                 <button
@@ -542,7 +542,7 @@ export default function SignInPage() {
                 required
                 autoFocus
                 disabled={loading}
-                className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-center text-sm font-mono tracking-widest text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
+                className="w-full border border-white/15 rounded-2xl px-4 py-3.5 text-center text-sm font-mono tracking-widest text-white placeholder:text-zinc-400 bg-white/10 focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
               />
               {error && (
                 <p className="mt-2 text-rose-500 text-xs font-medium">{error}</p>
@@ -550,7 +550,7 @@ export default function SignInPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-6 w-full flex items-center justify-center gap-1.5 bg-[#00875a] hover:bg-[#00754e] active:scale-[0.99] transition-all text-white font-medium rounded-2xl py-3.5 shadow-lg shadow-emerald-700/20 text-sm disabled:opacity-50"
+                className="mt-6 w-full flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-200 active:scale-[0.99] transition-all text-black font-semibold rounded-full py-3.5 text-sm disabled:opacity-50"
               >
                 {loading ? (
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -565,11 +565,11 @@ export default function SignInPage() {
           )}
 
           {/* Card Footer Link */}
-          <p className="text-center text-sm text-slate-500 mt-7">
+          <p className="text-center text-sm text-zinc-300 mt-7">
             Don&apos;t have an account?{" "}
             <Link
               to="/sign-up"
-              className="text-zinc-900 font-medium hover:text-zinc-900 transition-colors"
+              className="text-white font-semibold hover:underline transition-colors"
             >
               Sign up
             </Link>

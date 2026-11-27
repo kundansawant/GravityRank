@@ -90,9 +90,7 @@ export default function StudioShell({
           overflow-y:auto;
           overflow-x:hidden;
         }
-        .gr-root *,.gr-root *::before,.gr-root *::after{box-sizing:border-box;margin:0;padding:0}
         .gr-root a{color:inherit;text-decoration:none}
-        .gr-root button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
         .bg{position:fixed;inset:0;background:#000;overflow:hidden;z-index:0;pointer-events:none}
         .bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0;transform:translateZ(0);will-change:transform}
@@ -209,6 +207,9 @@ export default function StudioShell({
           display:none;
           width:48px;
           height:48px;
+          padding:0;
+          border:0;
+          cursor:pointer;
           border-radius:50%;
           background:var(--pill-dark);
           box-shadow:var(--nav-shadow);
