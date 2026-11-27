@@ -10,6 +10,86 @@ const STATS = [
   { glyph: "#", target: 2.4, suffix: "M", decimals: 1, label: "Citations Analyzed" },
 ];
 
+const PILLARS = [
+  {
+    num: "01",
+    title: "Traditional SEO",
+    desc: "Keyword targeting, on-page title and meta optimization, internal linking, sitemap indexing, and Google PageSpeed readiness.",
+  },
+  {
+    num: "02",
+    title: "GEO (AI Engine Optimization)",
+    desc: "Explicit permissions for GPTBot, PerplexityBot, and ClaudeBot, nested JSON-LD entity schema, /llms.txt, and extractable content.",
+  },
+  {
+    num: "03",
+    title: "AEO & Entity Authority",
+    desc: "Knowledge Graph registration across Wikidata, Crunchbase, and G2, plus authentic community citations on Reddit and Quora.",
+  },
+];
+
+const PACKAGES = [
+  {
+    tier: "3-5 Day Sprint",
+    name: "Technical Setup",
+    price: "$750",
+    period: "one-time",
+    features: [
+      "robots.txt for GPTBot, PerplexityBot & ClaudeBot",
+      "Organization & Product JSON-LD schema",
+      "Google indexing, sitemap & 404 cleanup",
+    ],
+    featured: false,
+    subject: "Inquiry%20for%20Technical%20Setup%20($750)",
+  },
+  {
+    tier: "30-Day Intensive",
+    name: "360° AI Sprint",
+    price: "$2,500",
+    period: "one-time",
+    features: [
+      "Everything in Technical Setup",
+      "Top 5 pages rewritten for Google & LLMs",
+      "Crunchbase, Wikidata & Reddit citations",
+      "25-prompt before/after proof report",
+    ],
+    featured: true,
+    subject: "Application%20for%20360%20AI%20Sprint%20($2500)",
+  },
+  {
+    tier: "Monthly Partnership",
+    name: "Growth Retainer",
+    price: "$1,500",
+    period: "/month",
+    features: [
+      "2x dual SEO + GEO articles per month",
+      "Monthly authority backlinks & Reddit seeding",
+      "Competitor share-of-voice tracking",
+    ],
+    featured: false,
+    subject: "Inquiry%20for%20Growth%20Retainer%20($1500/mo)",
+  },
+];
+
+const FAQS = [
+  {
+    q: "What is GravityRank?",
+    a: "GravityRank is a next-generation search agency and diagnostic platform. We engineer websites to rank on Google while securing brand recommendations across ChatGPT Search, Perplexity, and Claude.",
+  },
+  {
+    q: "How does GEO differ from traditional SEO?",
+    a: "Traditional SEO targets Google's blue links. Generative Engine Optimization (GEO) structures your crawler access, JSON-LD entity schema, and factual content density so AI engines synthesize and cite your brand directly.",
+  },
+  {
+    q: "What is included in the 30-Day 360° AI Sprint?",
+    a: "Full AI bot configuration, complete JSON-LD schema, rewriting your top 5 conversion pages into answer-first formats, Knowledge Graph setup on Crunchbase and Wikidata, Reddit citation seeding, and 25-prompt before/after verification.",
+  },
+  {
+    q: "How do we get started?",
+    a: "Run an instant scan on your domain using our free audit tool, or email gravityrank.team@gmail.com to apply for our next sprint.",
+  },
+];
+
 export default function HomePage() {
   const [statValues, setStatValues] = useState<string[]>(
     STATS.map((s) => `${(0).toFixed(s.decimals)}${s.suffix}`)
@@ -76,25 +156,19 @@ export default function HomePage() {
     return () => observer.disconnect();
   }, []);
 
-  const footer = (
-    <footer className="stats" ref={statsRef}>
-      {STATS.map((stat, idx) => (
-        <div
-          key={stat.label}
-          className="stat-item anim"
-          style={{ ["--d" as string]: `${0.5 + idx * 0.08}s` }}
-        >
-          <span className="stat-icon" aria-hidden="true">{stat.glyph}</span>
-          <span className="stat-val">{statValues[idx]}</span>
-          <span className="stat-label">{stat.label}</span>
-        </div>
-      ))}
-    </footer>
-  );
-
   return (
-    <StudioShell footer={footer}>
+    <StudioShell allowScroll={true}>
       <style>{`
+        .fold-viewport{
+          min-height:calc(100dvh - 108px);
+          width:100%;
+          display:flex;
+          flex-direction:column;
+          align-items:center;
+          justify-content:space-between;
+          padding-top:clamp(12px,3vh,36px);
+          padding-bottom:clamp(10px,2vh,22px);
+        }
         .trust-row{
           display:inline-flex;
           align-items:center;
@@ -199,62 +273,285 @@ export default function HomePage() {
           grid-template-columns:repeat(4,1fr);
           gap:clamp(12px,2vw,24px);
           text-align:center;
-          padding-bottom:clamp(4px,1vh,10px);
+          padding-top:24px;
         }
         .stat-item{display:flex;flex-direction:column;align-items:center;gap:4px}
         .stat-icon{font-family:var(--font-display);font-size:clamp(22px,3vw,33px);color:#ffffff;line-height:1}
         .stat-val{font-family:var(--font-sans);font-weight:500;color:#ffffff;font-size:clamp(18px,2.2vw,26px);letter-spacing:-0.025em;font-variant-numeric:tabular-nums;line-height:1.15}
         .stat-label{color:var(--muted);font-size:clamp(11px,1.2vw,12.5px);font-weight:400}
+
+        /* Below-the-fold monochrome agency sections */
+        .below-fold{
+          width:100%;
+          max-width:980px;
+          padding:64px 0 48px;
+          display:flex;
+          flex-direction:column;
+          gap:72px;
+        }
+        .sec-head{
+          text-align:center;
+          margin-bottom:28px;
+        }
+        .sec-title{
+          font-family:var(--font-display);
+          font-weight:400;
+          color:#ffffff;
+          font-size:clamp(28px,4vw,48px);
+          letter-spacing:-0.03em;
+          line-height:1.1;
+        }
+        .sec-sub{
+          color:#8e8e8e;
+          font-size:15px;
+          margin-top:8px;
+        }
+        .card-grid{
+          display:grid;
+          grid-template-columns:repeat(3,1fr);
+          gap:18px;
+        }
+        .mono-card{
+          background:rgba(16,16,18,0.88);
+          border:1px solid rgba(255,255,255,0.14);
+          border-radius:24px;
+          padding:24px 22px;
+          display:flex;
+          flex-direction:column;
+          justify-content:space-between;
+          gap:14px;
+          text-align:left;
+        }
+        .mono-card.featured{
+          background:rgba(28,28,32,0.94);
+          border-color:rgba(255,255,255,0.48);
+        }
+        .pillar-num{
+          font-size:11px;
+          font-weight:600;
+          letter-spacing:0.12em;
+          color:#8e8e8e;
+        }
+        .card-h3{
+          font-size:18px;
+          font-weight:600;
+          color:#ffffff;
+          margin-top:6px;
+        }
+        .card-p{
+          font-size:13.5px;
+          color:#b5b5b5;
+          line-height:1.55;
+          margin-top:8px;
+        }
+        .pkg-price-row{
+          display:flex;
+          align-items:baseline;
+          gap:6px;
+          margin-top:10px;
+          padding-bottom:12px;
+          border-bottom:1px solid rgba(255,255,255,0.1);
+        }
+        .pkg-price{font-size:32px;font-weight:600;color:#ffffff;letter-spacing:-0.03em}
+        .pkg-period{font-size:12px;color:#8e8e8e}
+        .pkg-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px}
+        .pkg-list li{font-size:13px;color:#d0d0d0;display:flex;align-items:flex-start;gap:8px;line-height:1.4}
+        .pkg-dot{width:4px;height:4px;border-radius:50%;background:#ffffff;margin-top:6px;flex-shrink:0}
+        .pkg-btn{
+          width:100%;
+          height:40px;
+          border-radius:999px;
+          display:inline-flex;
+          align-items:center;
+          justify-content:center;
+          font-size:13px;
+          font-weight:600;
+          background:#28282a;
+          color:#ffffff!important;
+          border:1px solid rgba(255,255,255,0.2);
+          transition:background 0.2s ease,color 0.2s ease;
+        }
+        .pkg-btn:hover,.mono-card.featured .pkg-btn{
+          background:#ffffff;
+          color:#000000!important;
+        }
+        .faq-list{
+          display:flex;
+          flex-direction:column;
+          gap:12px;
+          max-width:760px;
+          margin:0 auto;
+          width:100%;
+        }
+        .faq-item{
+          background:rgba(16,16,18,0.88);
+          border:1px solid rgba(255,255,255,0.12);
+          border-radius:20px;
+          padding:20px 22px;
+          text-align:left;
+        }
+        .faq-q{font-size:15.5px;font-weight:600;color:#ffffff;margin-bottom:6px}
+        .faq-a{font-size:13.5px;color:#b5b5b5;line-height:1.55}
+
+        .mini-footer{
+          border-top:1px solid rgba(255,255,255,0.12);
+          padding-top:28px;
+          display:flex;
+          flex-wrap:wrap;
+          align-items:center;
+          justify-content:space-between;
+          gap:16px;
+          font-size:13px;
+          color:#8e8e8e;
+        }
+        .mini-links{display:flex;flex-wrap:wrap;gap:20px}
+        .mini-links a:hover{color:#ffffff}
+
         @media (max-width:720px){
           .trust-pill{font-size:12px}
           .headline{letter-spacing:-0.08em;line-height:1.05}
           .stats{grid-template-columns:repeat(2,1fr);gap:14px 12px}
+          .card-grid{grid-template-columns:1fr}
         }
         @media (max-width:420px){
           .trust-row{--trust-size:34px}
           .headline{letter-spacing:-0.09em;line-height:1.04}
-        }
-        @media (max-height:700px){
-          .trust-row{margin-bottom:12px}
-          .headline{margin-bottom:10px}
-          .subhead{margin-bottom:16px}
         }
         @media (prefers-reduced-motion:reduce){
           .headline span{animation:none!important;opacity:1!important;transform:none!important}
         }
       `}</style>
 
-      <main className="hero">
-        <div className="trust-row anim" style={{ ["--d" as string]: "0.05s" }}>
-          <div className="trust-avatar a1">
-            <div className="trust-inner"><i className="fa-brands fa-microsoft" aria-hidden="true"></i></div>
+      {/* First Screen: Exact 100dvh Hero + Stats */}
+      <div className="fold-viewport">
+        <main className="hero">
+          <div className="trust-row anim" style={{ ["--d" as string]: "0.05s" }}>
+            <div className="trust-avatar a1">
+              <div className="trust-inner"><i className="fa-brands fa-microsoft" aria-hidden="true"></i></div>
+            </div>
+            <div className="trust-avatar a2">
+              <div className="trust-inner"><i className="fa-brands fa-amazon" aria-hidden="true"></i></div>
+            </div>
+            <div className="trust-avatar a3">
+              <div className="trust-inner"><i className="fa-brands fa-google" aria-hidden="true"></i></div>
+            </div>
+            <div className="trust-pill">Trusted by 2000+ Audits</div>
           </div>
-          <div className="trust-avatar a2">
-            <div className="trust-inner"><i className="fa-brands fa-amazon" aria-hidden="true"></i></div>
+
+          <h1 className="headline">
+            <span className="l1">Rankings</span>
+            <span className="l2">Designed To Evolve</span>
+          </h1>
+
+          <p className="subhead anim" style={{ ["--d" as string]: "0.28s" }}>
+            Rank on Google and get recommended by ChatGPT, Perplexity, and Claude using a modular SEO &amp; GEO platform built for growth.
+          </p>
+
+          <Link
+            to="/scan"
+            className="cta-btn anim-pulse"
+            style={{ ["--d" as string]: "0.4s" }}
+          >
+            Get Started
+          </Link>
+        </main>
+
+        <footer className="stats" ref={statsRef}>
+          {STATS.map((stat, idx) => (
+            <div
+              key={stat.label}
+              className="stat-item anim"
+              style={{ ["--d" as string]: `${0.5 + idx * 0.08}s` }}
+            >
+              <span className="stat-icon" aria-hidden="true">{stat.glyph}</span>
+              <span className="stat-val">{statValues[idx]}</span>
+              <span className="stat-label">{stat.label}</span>
+            </div>
+          ))}
+        </footer>
+      </div>
+
+      {/* Scrollable Sections Below */}
+      <div className="below-fold">
+        <section>
+          <div className="sec-head">
+            <h2 className="sec-title">What We Do</h2>
+            <p className="sec-sub">Modern search across Google and generative AI engines.</p>
           </div>
-          <div className="trust-avatar a3">
-            <div className="trust-inner"><i className="fa-brands fa-google" aria-hidden="true"></i></div>
+          <div className="card-grid">
+            {PILLARS.map((p) => (
+              <div key={p.num} className="mono-card">
+                <div>
+                  <div className="pillar-num">{p.num}</div>
+                  <h3 className="card-h3">{p.title}</h3>
+                  <p className="card-p">{p.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
-          <div className="trust-pill">Trusted by 2000+ Audits</div>
-        </div>
+        </section>
 
-        <h1 className="headline">
-          <span className="l1">Rankings</span>
-          <span className="l2">Designed To Evolve</span>
-        </h1>
+        <section>
+          <div className="sec-head">
+            <h2 className="sec-title">Packages</h2>
+            <p className="sec-sub">Fixed-scope SEO, GEO &amp; AEO execution.</p>
+          </div>
+          <div className="card-grid">
+            {PACKAGES.map((pkg) => (
+              <div key={pkg.name} className={`mono-card${pkg.featured ? " featured" : ""}`}>
+                <div>
+                  <div className="pillar-num">{pkg.tier}</div>
+                  <h3 className="card-h3">{pkg.name}</h3>
+                  <div className="pkg-price-row">
+                    <span className="pkg-price">{pkg.price}</span>
+                    <span className="pkg-period">{pkg.period}</span>
+                  </div>
+                  <ul className="pkg-list">
+                    {pkg.features.map((f) => (
+                      <li key={f}>
+                        <span className="pkg-dot" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <a
+                  href={`mailto:gravityrank.team@gmail.com?subject=${pkg.subject}`}
+                  className="pkg-btn"
+                >
+                  Get Started
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        <p className="subhead anim" style={{ ["--d" as string]: "0.28s" }}>
-          Rank on Google and get recommended by ChatGPT, Perplexity, and Claude using a modular SEO &amp; GEO platform built for growth.
-        </p>
+        <section>
+          <div className="sec-head">
+            <h2 className="sec-title">FAQ</h2>
+            <p className="sec-sub">Clear answers on SEO, GEO, and our 30-day sprint.</p>
+          </div>
+          <div className="faq-list">
+            {FAQS.map((item) => (
+              <div key={item.q} className="faq-item">
+                <h3 className="faq-q">{item.q}</h3>
+                <p className="faq-a">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        <Link
-          to="/scan"
-          className="cta-btn anim-pulse"
-          style={{ ["--d" as string]: "0.4s" }}
-        >
-          Get Started
-        </Link>
-      </main>
+        <footer className="mini-footer">
+          <span>GravityRank © {new Date().getFullYear()}</span>
+          <div className="mini-links">
+            <Link to="/scan">Audit Tool</Link>
+            <Link to="/pricing">Packages</Link>
+            <Link to="/blog">Journal</Link>
+            <Link to="/compare">Compare</Link>
+            <a href="mailto:gravityrank.team@gmail.com">gravityrank.team@gmail.com</a>
+          </div>
+        </footer>
+      </div>
     </StudioShell>
   );
 }
