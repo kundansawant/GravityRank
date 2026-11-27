@@ -68,6 +68,7 @@ Disallow: /api/
 # Default Fallback for all other crawlers
 User-agent: *
 Allow: /
+Allow: /llms.txt
 Allow: /scan
 Allow: /pricing
 Allow: /blog
@@ -80,4 +81,4 @@ Disallow: /dashboard/
 Disallow: /api/
 
 # Sitemap Location
-Sitemap: https://gravityrank.com/sitemap.xml
+Sitemap: https://gravityrank.pages.dev/sitemap.xml

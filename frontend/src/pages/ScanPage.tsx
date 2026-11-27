@@ -5,8 +5,14 @@ import { useUser, useAuth } from '@clerk/clerk-react';
 import UpgradeModal from '../components/UpgradeModal';
 import { trackAuditStarted } from '../lib/analytics';
 import { detectDomainSuggestion } from '../lib/urlValidator';
+import { usePageMeta } from '../lib/usePageMeta';
 
 export default function ScanPage() {
+  usePageMeta(
+    'Free AI Visibility & Technical SEO Audit Tool | GravityRank',
+    'Run a free instant GEO & SEO audit on any domain. Check GPTBot/PerplexityBot access, JSON-LD schema, PageSpeed, and AI citability score.',
+    '/scan'
+  );
   const [url, setUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');

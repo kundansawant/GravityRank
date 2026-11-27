@@ -6,8 +6,14 @@ import { Link } from 'react-router-dom';
 import { Zap, Check, Globe, X as XIcon, ArrowRight, Building2, Sparkles } from 'lucide-react';
 import { useUser } from '@clerk/clerk-react';
 import { trackCheckoutStarted } from '../lib/analytics';
+import { usePageMeta } from '../lib/usePageMeta';
 
 export default function PricingPage() {
+  usePageMeta(
+    'GEO & AI SEO Agency Pricing | Fixed Sprints & Retainers — GravityRank',
+    "Explore GravityRank's transparent agency packages: Technical AI & SEO Setup ($750), 360° Google & AI Search Sprint ($2,500), and Monthly Dominance Retainer ($1,500/mo).",
+    '/pricing'
+  );
   const { user, isLoaded } = useUser();
   const plan = isLoaded && user ? (user.publicMetadata?.plan as string || 'free') : 'free';
   const [proCheckoutUrl, setProCheckoutUrl] = useState('');

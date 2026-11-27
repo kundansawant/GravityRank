@@ -22,10 +22,17 @@ import {
   Bot,
 } from "lucide-react";
 import Footer from "../components/Footer";
+import { usePageMeta } from "../lib/usePageMeta";
 
 export default function HomePage() {
   const { isSignedIn } = useAuth();
   const { setTheme } = useTheme();
+
+  usePageMeta(
+    "GravityRank | GEO, AEO & AI SEO Agency — Rank on Google & ChatGPT",
+    "GravityRank is a next-gen GEO & AI SEO agency. We rank your brand #1 on Google and get you recommended by ChatGPT, Perplexity, and Claude.",
+    "/"
+  );
 
   useEffect(() => {
     // Ensure landing page is strictly in pristine White Mode as designed

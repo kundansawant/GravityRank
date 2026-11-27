@@ -12,6 +12,7 @@ import InteractiveBackground from '../components/InteractiveBackground';
 import ReactMarkdown from 'react-markdown';
 import { useUser, useAuth } from '@clerk/clerk-react';
 import UpgradeModal from '../components/UpgradeModal';
+import { usePageMeta } from '../lib/usePageMeta';
 
 const PRESET_MATCHUPS = [
   { name: 'Linear vs Jira', url1: 'https://linear.app', url2: 'https://jira.atlassian.com' },
@@ -21,6 +22,11 @@ const PRESET_MATCHUPS = [
 ];
 
 export default function ComparePage() {
+  usePageMeta(
+    'Competitor AI Search & SEO Comparison Tool | GravityRank',
+    'Compare two domains side-by-side across AI crawler readiness, JSON-LD schema depth, PageSpeed, and LLM citability score.',
+    '/compare'
+  );
   const { user, isLoaded } = useUser();
   const { getToken } = useAuth();
   const plan = isLoaded && user ? ((user.publicMetadata as any)?.plan as string || 'free') : 'free';

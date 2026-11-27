@@ -5,8 +5,14 @@ import Footer from '../components/Footer';
 import InteractiveBackground from '../components/InteractiveBackground';
 import { BLOG_ARTICLES, BlogArticle } from '../data/blogArticles';
 import { Search, ArrowRight, Clock, Calendar, Sparkles, BookOpen, Tag } from 'lucide-react';
+import { usePageMeta } from '../lib/usePageMeta';
 
 export default function BlogPage() {
+  usePageMeta(
+    'GEO, AEO & AI Search Guides | GravityRank Research Journal',
+    'Actionable guides on Generative Engine Optimization (GEO), ranking on ChatGPT Search, Perplexity citations, robots.txt for AI crawlers, and JSON-LD schema.',
+    '/blog'
+  );
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
