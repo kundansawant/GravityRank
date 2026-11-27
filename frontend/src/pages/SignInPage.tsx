@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import Logo from "../components/Logo";
+import StudioShell from "../components/StudioShell";
 import { useSignIn, useAuth } from "@clerk/clerk-react";
 import { Eye, EyeOff, User } from "lucide-react";
 
@@ -264,32 +264,10 @@ export default function SignInPage() {
   };
 
   return (
-    <div className="relative w-full min-h-screen overflow-hidden bg-gradient-to-b from-sky-100 via-sky-50 to-white text-slate-800 flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-emerald-200">
-      {/* Geometric Dotted Grid Background */}
-      <div
-        className="absolute inset-0 opacity-[0.15] pointer-events-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, #1e293b 1.2px, transparent 1.2px)",
-          backgroundSize: "22px 22px",
-        }}
-      />
-
-      {/* Ambient Atmospheric Glow Orbs from Hero */}
-      <div className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-indigo-300/30 blur-3xl pointer-events-none" />
-      <div className="absolute top-40 right-0 w-[380px] h-[380px] rounded-full bg-emerald-300/30 blur-3xl pointer-events-none" />
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[500px] h-[300px] rounded-full bg-orange-200/30 blur-3xl pointer-events-none" />
-
-      {/* Top Brand Logo */}
-      <div className="relative z-10 mb-6">
-        <Link to="/" className="hover:opacity-90 transition-opacity">
-          <Logo size={20} />
-        </Link>
-      </div>
-
-      {/* Single Pristine White Card */}
-      <div className="relative z-10 w-full max-w-[440px]">
-        <div className="bg-white rounded-[2rem] sm:rounded-[2.25rem] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.08),0_0_1px_1px_rgba(0,0,0,0.03)] border border-slate-100 p-8 sm:p-10">
+    <StudioShell>
+      <div className="hero">
+        <div className="relative z-10 w-full max-w-[420px] text-left">
+          <div className="bg-white/95 rounded-[28px] shadow-2xl border border-white/20 p-7 sm:p-8 text-slate-800">
           
           {/* Header */}
           <h1 className="text-[28px] sm:text-[30px] font-serif font-normal text-slate-800 text-center tracking-tight">
@@ -304,7 +282,7 @@ export default function SignInPage() {
           </p>
 
           {successMessage && (
-            <div className="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium text-center">
+            <div className="mt-4 p-3 rounded-xl bg-zinc-100 border border-zinc-200 text-zinc-900 text-xs font-medium text-center">
               {successMessage}
             </div>
           )}
@@ -352,7 +330,7 @@ export default function SignInPage() {
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="Enter your display name (e.g. Alex)"
                     disabled={loading}
-                    className="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-none"
+                    className="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
                   />
                 </div>
 
@@ -373,7 +351,7 @@ export default function SignInPage() {
                     placeholder="Enter your email address"
                     required
                     disabled={loading}
-                    className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-none"
+                    className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
                   />
                 </div>
 
@@ -426,7 +404,7 @@ export default function SignInPage() {
                   required
                   autoFocus
                   disabled={loading}
-                  className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 pr-12 text-sm text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-none"
+                  className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 pr-12 text-sm text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
                 />
                 <button
                   type="button"
@@ -441,7 +419,7 @@ export default function SignInPage() {
                 <button
                   type="button"
                   onClick={handleForgotPassword}
-                  className="text-xs text-emerald-600 font-medium hover:text-emerald-700 hover:underline"
+                  className="text-xs text-zinc-900 font-medium hover:text-zinc-900 hover:underline"
                 >
                   Forgot password?
                 </button>
@@ -501,7 +479,7 @@ export default function SignInPage() {
                   required
                   autoFocus
                   disabled={loading}
-                  className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-center text-sm font-mono tracking-widest text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-none"
+                  className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-center text-sm font-mono tracking-widest text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
                 />
               </div>
 
@@ -516,7 +494,7 @@ export default function SignInPage() {
                   placeholder="Enter new password (min 8 chars)"
                   required
                   disabled={loading}
-                  className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-none"
+                  className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-sm text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
                 />
               </div>
 
@@ -551,7 +529,7 @@ export default function SignInPage() {
                 <button
                   type="button"
                   onClick={() => { setStage("password"); setError(""); }}
-                  className="text-[11px] text-emerald-600 font-medium hover:underline"
+                  className="text-[11px] text-zinc-900 font-medium hover:underline"
                 >
                   Use password instead
                 </button>
@@ -564,7 +542,7 @@ export default function SignInPage() {
                 required
                 autoFocus
                 disabled={loading}
-                className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-center text-sm font-mono tracking-widest text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-none"
+                className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-center text-sm font-mono tracking-widest text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
               />
               {error && (
                 <p className="mt-2 text-rose-500 text-xs font-medium">{error}</p>
@@ -591,7 +569,7 @@ export default function SignInPage() {
             Don&apos;t have an account?{" "}
             <Link
               to="/sign-up"
-              className="text-emerald-600 font-medium hover:text-emerald-700 transition-colors"
+              className="text-zinc-900 font-medium hover:text-zinc-900 transition-colors"
             >
               Sign up
             </Link>
@@ -599,10 +577,11 @@ export default function SignInPage() {
         </div>
 
         {/* Secured by Clerk below card */}
-        <p className="text-center text-xs text-slate-400 mt-5">
-          Secured by <span className="font-semibold text-slate-600">Clerk</span>
+        <p className="text-center text-xs text-zinc-400 mt-4">
+          Secured by <span className="font-semibold text-white">Clerk</span>
         </p>
+        </div>
       </div>
-    </div>
+    </StudioShell>
   );
 }

@@ -30,7 +30,7 @@ export default function UpgradeModal({ isOpen, onClose, featureName }: UpgradeMo
         </button>
 
         {/* Icon & Title */}
-        <div className="w-14 h-14 mx-auto mb-6 bg-emerald-50 border border-emerald-100 rounded-full flex items-center justify-center text-emerald-600">
+        <div className="w-14 h-14 mx-auto mb-6 bg-zinc-100 border border-zinc-200 rounded-full flex items-center justify-center text-zinc-900">
           <Sparkles size={24} className="animate-pulse" />
         </div>
 
@@ -44,19 +44,19 @@ export default function UpgradeModal({ isOpen, onClose, featureName }: UpgradeMo
         {/* Benefits Checklist */}
         <div className="bg-slate-50 border border-slate-200/50 rounded-xl p-4 mb-6 text-left space-y-3">
           <div className="flex items-center gap-2.5 text-xs text-slate-700">
-            <Check size={14} className="text-emerald-600" />
+            <Check size={14} className="text-zinc-900" />
             <span><strong>10 to 15+ domain audits</strong> tracked per month</span>
           </div>
           <div className="flex items-center gap-2.5 text-xs text-slate-700">
-            <Check size={14} className="text-emerald-600" />
+            <Check size={14} className="text-zinc-900" />
             <span><strong>15 AI Fixes/month</strong> (Pro) or <strong>Unlimited</strong> (Agency)</span>
           </div>
           <div className="flex items-center gap-2.5 text-xs text-slate-700">
-            <Check size={14} className="text-emerald-600" />
+            <Check size={14} className="text-zinc-900" />
             <span><strong>Full Action Queue unlocked</strong> (no blurred items)</span>
           </div>
           <div className="flex items-center gap-2.5 text-xs text-slate-700">
-            <Check size={14} className="text-emerald-600" />
+            <Check size={14} className="text-zinc-900" />
             <span><strong>Competitor Duel comparisons</strong> enabled</span>
           </div>
         </div>
@@ -66,7 +66,7 @@ export default function UpgradeModal({ isOpen, onClose, featureName }: UpgradeMo
           <Link 
             to="/pricing"
             onClick={onClose}
-            className="w-full py-3.5 bg-emerald-600 text-white font-bold uppercase tracking-widest text-[10px] hover:bg-emerald-700 transition-all flex items-center justify-center gap-2 rounded-xl shadow-lg shadow-emerald-600/25"
+            className="w-full py-3.5 bg-zinc-900 text-white font-bold uppercase tracking-widest text-[10px] hover:bg-zinc-800 transition-all flex items-center justify-center gap-2 rounded-xl shadow-lg shadow-black/25"
           >
             View Plans & Upgrade <ArrowRight size={14} />
           </Link>

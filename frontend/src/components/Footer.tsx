@@ -19,12 +19,12 @@ export default function Footer() {
             </p>
 
             {/* AI Bot Permitted Live Badge */}
-            <div className="mt-2 inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/60 text-emerald-800 text-xs font-medium w-fit">
+            <div className="mt-2 inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-zinc-100 border border-zinc-200/60 text-zinc-900 text-xs font-medium w-fit">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-zinc-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-zinc-900"></span>
               </span>
-              <Bot className="w-3.5 h-3.5 text-emerald-600" />
+              <Bot className="w-3.5 h-3.5 text-zinc-900" />
               <span>AI Bots Permitted & Verified (GPTBot, ClaudeBot, PerplexityBot)</span>
             </div>
           </div>
@@ -32,14 +32,14 @@ export default function Footer() {
           {/* Product Links */}
           <div className="flex flex-col gap-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-900">Product</h4>
-            <Link to="/pricing" className="text-sm hover:text-emerald-600 transition-colors">Pricing & Plans</Link>
-            <Link to="/compare" className="text-sm hover:text-emerald-600 transition-colors">Competitor Duel</Link>
-            <Link to="/dashboard" className="text-sm hover:text-emerald-600 transition-colors">Console Dashboard</Link>
+            <Link to="/pricing" className="text-sm hover:text-zinc-900 transition-colors">Pricing & Plans</Link>
+            <Link to="/compare" className="text-sm hover:text-zinc-900 transition-colors">Competitor Duel</Link>
+            <Link to="/dashboard" className="text-sm hover:text-zinc-900 transition-colors">Console Dashboard</Link>
             <a 
               href="/robots.txt" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="text-sm hover:text-emerald-600 transition-colors inline-flex items-center gap-1 text-slate-500"
+              className="text-sm hover:text-zinc-900 transition-colors inline-flex items-center gap-1 text-slate-500"
             >
               robots.txt Verification <ExternalLink className="w-3 h-3" />
             </a>
@@ -47,7 +47,7 @@ export default function Footer() {
               href="/sitemap.xml" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="text-sm hover:text-emerald-600 transition-colors inline-flex items-center gap-1 text-slate-500"
+              className="text-sm hover:text-zinc-900 transition-colors inline-flex items-center gap-1 text-slate-500"
             >
               XML Sitemap <ExternalLink className="w-3 h-3" />
             </a>
@@ -56,30 +56,30 @@ export default function Footer() {
           {/* Resources & Blog */}
           <div className="flex flex-col gap-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-900">Articles & Guides</h4>
-            <Link to="/blog" className="text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-colors inline-flex items-center gap-1">
+            <Link to="/blog" className="text-sm font-semibold text-zinc-900 hover:text-zinc-900 transition-colors inline-flex items-center gap-1">
               Explore All Articles <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
             <Link 
               to="/blog/complete-guide-to-generative-engine-optimization-geo" 
-              className="text-sm hover:text-emerald-600 transition-colors line-clamp-1"
+              className="text-sm hover:text-zinc-900 transition-colors line-clamp-1"
             >
               GEO Guide 2026
             </Link>
             <Link 
               to="/blog/how-to-optimize-website-for-chatgpt-claude-search" 
-              className="text-sm hover:text-emerald-600 transition-colors line-clamp-1"
+              className="text-sm hover:text-zinc-900 transition-colors line-clamp-1"
             >
               ChatGPT & ClaudeBot Setup
             </Link>
             <Link 
               to="/blog/technical-seo-checklist-for-ai-era" 
-              className="text-sm hover:text-emerald-600 transition-colors line-clamp-1"
+              className="text-sm hover:text-zinc-900 transition-colors line-clamp-1"
             >
               Technical SEO Checklist
             </Link>
             <Link 
               to="/blog/json-ld-schema-markup-for-llm-citations" 
-              className="text-sm hover:text-emerald-600 transition-colors line-clamp-1"
+              className="text-sm hover:text-zinc-900 transition-colors line-clamp-1"
             >
               JSON-LD Schema Blueprint
             </Link>
@@ -88,10 +88,10 @@ export default function Footer() {
           {/* Legal & Security */}
           <div className="flex flex-col gap-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-900">Legal & Security</h4>
-            <Link to="/privacy" className="text-sm hover:text-emerald-600 transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="text-sm hover:text-emerald-600 transition-colors">Terms of Service</Link>
-            <Link to="/security" className="text-sm hover:text-emerald-600 transition-colors inline-flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <Link to="/privacy" className="text-sm hover:text-zinc-900 transition-colors">Privacy Policy</Link>
+            <Link to="/terms" className="text-sm hover:text-zinc-900 transition-colors">Terms of Service</Link>
+            <Link to="/security" className="text-sm hover:text-zinc-900 transition-colors inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-zinc-900" />
               Security Architecture
             </Link>
           </div>

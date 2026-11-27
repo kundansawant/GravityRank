@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 selection:bg-emerald-200 text-slate-800 relative">
+    <div className="min-h-screen bg-slate-50 selection:bg-zinc-200 text-slate-800 relative">
       <InteractiveBackground />
       <Navbar />
 
@@ -19,8 +19,8 @@ export default function PrivacyPage() {
         
         {/* Header */}
         <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/70 border border-emerald-200 text-emerald-800 text-xs font-semibold uppercase tracking-wider mb-4">
-            <Lock className="w-3.5 h-3.5 text-emerald-600" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100/70 border border-zinc-200 text-zinc-900 text-xs font-semibold uppercase tracking-wider mb-4">
+            <Lock className="w-3.5 h-3.5 text-zinc-900" />
             Legal Documentation
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
           
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-              <Eye className="w-5 h-5 text-emerald-600" />
+              <Eye className="w-5 h-5 text-zinc-900" />
               1. Introduction & Overview
             </h2>
             <p>
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-              <FileText className="w-5 h-5 text-emerald-600" />
+              <FileText className="w-5 h-5 text-zinc-900" />
               2. Information We Collect
             </h2>
             <div className="space-y-3">
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-              <Shield className="w-5 h-5 text-emerald-600" />
+              <Shield className="w-5 h-5 text-zinc-900" />
               3. How We Process Target Websites (Passive Scanning Policy)
             </h2>
             <p>
@@ -75,15 +75,15 @@ export default function PrivacyPage() {
             </p>
             <div className="mt-3 p-4 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-2 text-xs sm:text-sm">
               <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-zinc-900 mt-0.5 flex-shrink-0" />
                 <span>Our automated engine issues standard, polite HTTP \`GET\` and \`HEAD\` requests mimicking standard modern browsers.</span>
               </div>
               <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-zinc-900 mt-0.5 flex-shrink-0" />
                 <span>We respect rate limits and terminate request hops to prevent origin server strain.</span>
               </div>
               <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-zinc-900 mt-0.5 flex-shrink-0" />
                 <span>Private internal subnets (localhost, 127.0.0.1, 10.x, 192.168.x) and link-local cloud metadata endpoints are strictly blocked by our SSRF security guard.</span>
               </div>
             </div>
@@ -110,7 +110,7 @@ export default function PrivacyPage() {
               5. AI Bots & Crawler Access Policy
             </h2>
             <p>
-              GravityRank champions an open, indexable web for generative discovery. All public documentation, blog guides, and marketing materials on GravityRank are publicly crawlable by verified AI crawlers including GPTBot, ClaudeBot, and PerplexityBot under our explicit <a href="/robots.txt" className="text-emerald-600 underline font-medium">robots.txt</a> policy.
+              GravityRank champions an open, indexable web for generative discovery. All public documentation, blog guides, and marketing materials on GravityRank are publicly crawlable by verified AI crawlers including GPTBot, ClaudeBot, and PerplexityBot under our explicit <a href="/robots.txt" className="text-zinc-900 underline font-medium">robots.txt</a> policy.
             </p>
           </section>
 
@@ -137,7 +137,7 @@ export default function PrivacyPage() {
               7. Contact Us
             </h2>
             <p className="text-sm text-slate-500">
-              For questions regarding this policy or our data practices, reach our security and privacy officers at <span className="text-emerald-700 font-semibold">legal@gravityrank.com</span>.
+              For questions regarding this policy or our data practices, reach our security and privacy officers at <span className="text-zinc-900 font-semibold">legal@gravityrank.com</span>.
             </p>
           </section>
 

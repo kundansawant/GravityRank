@@ -90,7 +90,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
     if (myMetrics.schema === 0 && myMetrics.cit < 60) {
       return { status: "Needs Work", color: "text-amber-700 bg-amber-50 border-amber-200", reason: "Missing structured data" };
     }
-    return { status: "Optimized", color: "text-emerald-700 bg-emerald-50 border-emerald-200", reason: "Fully optimized for LLM extraction" };
+    return { status: "Optimized", color: "text-zinc-900 bg-zinc-100 border-zinc-200", reason: "Fully optimized for LLM extraction" };
   };
 
   const handleDownload = async () => {
@@ -166,7 +166,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                   <div className="text-xl text-slate-800 font-medium">{lostCount > 0 ? (
                     <span className="text-rose-600">You are behind in {lostCount} core areas.</span>
                   ) : (
-                    <span className="text-emerald-600">You are outperforming the competitor!</span>
+                    <span className="text-zinc-900">You are outperforming the competitor!</span>
                   )}</div>
               </div>
            )}
@@ -185,7 +185,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                    <div className="text-sm text-slate-800 truncate max-w-[250px]">{url}</div>
                  </div>
                  <div className="ml-auto flex items-end gap-1">
-                   <span className={`text-4xl font-black ${compRes && myScore >= compScore ? 'text-emerald-600' : 'text-slate-800'}`}>{myScore}</span>
+                   <span className={`text-4xl font-black ${compRes && myScore >= compScore ? 'text-zinc-900' : 'text-slate-800'}`}>{myScore}</span>
                    <span className="text-slate-400 font-mono text-xs mb-1">/100</span>
                  </div>
                </div>
@@ -247,7 +247,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                      <div className="text-sm text-slate-550 truncate max-w-[250px]">{data.competitor_url}</div>
                    </div>
                    <div className="ml-auto flex items-end gap-1">
-                     <span className={`text-4xl font-black ${compScore > myScore ? 'text-emerald-600' : 'text-slate-400'}`}>{compScore}</span>
+                     <span className={`text-4xl font-black ${compScore > myScore ? 'text-zinc-900' : 'text-slate-400'}`}>{compScore}</span>
                      <span className="text-slate-400 font-mono text-xs mb-1">/100</span>
                    </div>
                  </div>
@@ -281,7 +281,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                    <div className="flex items-center gap-3">
                      <div className={`text-xl font-bold ${
                        info.status === 'Optimized' || info.status === 'Likely' 
-                         ? 'text-emerald-600 dark:text-emerald-400' 
+                         ? 'text-zinc-900 dark:text-zinc-300' 
                          : info.status === 'Needs Work' || info.status === 'Maybe' 
                          ? 'text-amber-600 dark:text-amber-400' 
                          : 'text-rose-600 dark:text-rose-400'
@@ -309,11 +309,11 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
             {(() => {
               const titleLen = seo_res.title?.length || 0;
               const titleStatus = !seo_res.title ? 'Missing' : (titleLen >= 40 && titleLen <= 65) ? 'Optimal' : 'Suboptimal';
-              const titleColor = titleStatus === 'Optimal' ? 'text-emerald-600 border-green-500/20 bg-green-500/10' : titleStatus === 'Missing' ? 'text-rose-600 border-red-500/20 bg-red-500/10' : 'text-amber-600 border-yellow-500/20 bg-yellow-500/10';
+              const titleColor = titleStatus === 'Optimal' ? 'text-zinc-900 border-green-500/20 bg-green-500/10' : titleStatus === 'Missing' ? 'text-rose-600 border-red-500/20 bg-red-500/10' : 'text-amber-600 border-yellow-500/20 bg-yellow-500/10';
 
               const descLen = seo_res.description?.length || 0;
               const descStatus = !seo_res.description ? 'Missing' : (descLen >= 120 && descLen <= 170) ? 'Optimal' : 'Suboptimal';
-              const descColor = descStatus === 'Optimal' ? 'text-emerald-600 border-green-500/20 bg-green-500/10' : descStatus === 'Missing' ? 'text-rose-600 border-red-500/20 bg-red-500/10' : 'text-amber-600 border-yellow-500/20 bg-yellow-500/10';
+              const descColor = descStatus === 'Optimal' ? 'text-zinc-900 border-green-500/20 bg-green-500/10' : descStatus === 'Missing' ? 'text-rose-600 border-red-500/20 bg-red-500/10' : 'text-amber-600 border-yellow-500/20 bg-yellow-500/10';
 
               return (
                 <div className="bg-white border border-slate-100 shadow-sm rounded-xl border border-slate-100 p-6 space-y-6 rounded-lg">
@@ -374,10 +374,10 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                 {/* SSL Check */}
                 <div className="flex items-center justify-between text-xs bg-slate-50/50 p-3.5 border border-slate-100 rounded">
                   <div className="flex items-center gap-2">
-                    <Shield size={14} className={url.startsWith('https') ? 'text-emerald-600' : 'text-amber-600'} />
+                    <Shield size={14} className={url.startsWith('https') ? 'text-zinc-900' : 'text-amber-600'} />
                     <span className="text-slate-550">SSL Security</span>
                   </div>
-                  <span className={`px-2 py-0.5 text-[9px] font-black uppercase rounded border ${url.startsWith('https') ? 'text-emerald-600 border-green-500/20 bg-green-500/10' : 'text-amber-600 border-yellow-500/20 bg-yellow-500/10'}`}>
+                  <span className={`px-2 py-0.5 text-[9px] font-black uppercase rounded border ${url.startsWith('https') ? 'text-zinc-900 border-green-500/20 bg-green-500/10' : 'text-amber-600 border-yellow-500/20 bg-yellow-500/10'}`}>
                     {url.startsWith('https') ? 'HTTPS Active' : 'No HTTPS'}
                   </span>
                 </div>
@@ -385,10 +385,10 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                 {/* Viewport Check */}
                 <div className="flex items-center justify-between text-xs bg-slate-50/50 p-3.5 border border-slate-100 rounded">
                   <div className="flex items-center gap-2">
-                    <Activity size={14} className={seo_res.meta_tags?.viewport ? 'text-emerald-600' : 'text-rose-600'} />
+                    <Activity size={14} className={seo_res.meta_tags?.viewport ? 'text-zinc-900' : 'text-rose-600'} />
                     <span className="text-slate-550">Mobile Viewport</span>
                   </div>
-                  <span className={`px-2 py-0.5 text-[9px] font-black uppercase rounded border ${seo_res.meta_tags?.viewport ? 'text-emerald-600 border-green-500/20 bg-green-500/10' : 'text-rose-600 border-red-500/20 bg-red-500/10'}`}>
+                  <span className={`px-2 py-0.5 text-[9px] font-black uppercase rounded border ${seo_res.meta_tags?.viewport ? 'text-zinc-900 border-green-500/20 bg-green-500/10' : 'text-rose-600 border-red-500/20 bg-red-500/10'}`}>
                     {seo_res.meta_tags?.viewport ? 'Responsive' : 'Missing Tag'}
                   </span>
                 </div>
@@ -407,10 +407,10 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                 {/* H1 Tag Check */}
                 <div className="flex items-center justify-between text-xs bg-slate-50/50 p-3.5 border border-slate-100 rounded">
                   <div className="flex items-center gap-2">
-                    <Code size={14} className={seo_res.h1_tags?.length === 1 ? 'text-emerald-600' : 'text-amber-600'} />
+                    <Code size={14} className={seo_res.h1_tags?.length === 1 ? 'text-zinc-900' : 'text-amber-600'} />
                     <span className="text-slate-550">H1 Headings</span>
                   </div>
-                  <span className={`px-2.5 py-0.5 text-[10px] font-bold rounded border ${seo_res.h1_tags?.length === 1 ? 'text-emerald-600 border-green-500/20 bg-green-500/10' : 'text-amber-600 border-yellow-500/20 bg-yellow-500/10'}`}>
+                  <span className={`px-2.5 py-0.5 text-[10px] font-bold rounded border ${seo_res.h1_tags?.length === 1 ? 'text-zinc-900 border-green-500/20 bg-green-500/10' : 'text-amber-600 border-yellow-500/20 bg-yellow-500/10'}`}>
                     {seo_res.h1_tags?.length || 0} tag(s)
                   </span>
                 </div>
@@ -477,7 +477,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                     <div className="space-y-1">
                       <div className="flex justify-between items-center text-xs text-slate-550">
                         <span>Semantic Sectioning</span>
-                        <span className={hasCleanHeaders ? 'text-emerald-600 font-bold' : 'text-amber-600'}>
+                        <span className={hasCleanHeaders ? 'text-zinc-900 font-bold' : 'text-amber-600'}>
                           {hasCleanHeaders ? 'Structured' : 'Unstructured'}
                         </span>
                       </div>
@@ -499,7 +499,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                     <div className="space-y-1 border-t border-slate-100 pt-3">
                       <div className="flex justify-between items-center text-xs text-slate-550">
                         <span>Meta Retrieval Tags</span>
-                        <span className={seo_res.description ? 'text-emerald-600 font-bold' : 'text-rose-600'}>
+                        <span className={seo_res.description ? 'text-zinc-900 font-bold' : 'text-rose-600'}>
                           {seo_res.description ? 'Found' : 'Missing'}
                         </span>
                       </div>
@@ -527,7 +527,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                     {/* Positive */}
                     <div className="space-y-1">
                       <div className="flex justify-between items-center text-xs">
-                        <span className="text-emerald-600 font-bold">Positive Mention</span>
+                        <span className="text-zinc-900 font-bold">Positive Mention</span>
                         <span className="font-mono text-slate-550 font-bold">{posSentiment}%</span>
                       </div>
                       <div className="h-1 bg-slate-50 rounded-full overflow-hidden w-full">
@@ -573,7 +573,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                   <div className="space-y-3 pt-1">
                     <div className="bg-slate-50/50 p-3 border border-slate-100 rounded flex justify-between items-center text-xs">
                       <span className="text-slate-550">Primary Domain Rank</span>
-                      <span className={`px-2 py-0.5 text-xs font-black rounded border font-mono ${mySOVRank === 1 ? 'text-emerald-600 border-green-500/20 bg-green-500/10' : 'text-indigo-600 border-blue-500/20 bg-indigo-50/50'}`}>
+                      <span className={`px-2 py-0.5 text-xs font-black rounded border font-mono ${mySOVRank === 1 ? 'text-zinc-900 border-green-500/20 bg-green-500/10' : 'text-indigo-600 border-blue-500/20 bg-indigo-50/50'}`}>
                         #{mySOVRank} Recommendation
                       </span>
                     </div>
@@ -735,7 +735,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
 
                               {/* Locked Paywall Overlay */}
                               <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 bg-gradient-to-b from-white/70 via-white/95 to-white rounded-2xl border border-slate-200/80 shadow-lg text-center backdrop-blur-[2px]">
-                                <div className="w-10 h-10 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mb-2 shadow-sm">
+                                <div className="w-10 h-10 rounded-full bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-900 mb-2 shadow-sm">
                                   <span className="text-lg">🔒</span>
                                 </div>
                                 <h4 className="text-slate-800 font-bold text-base tracking-tight mb-1">
@@ -746,7 +746,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                                 </p>
                                 <button
                                   onClick={() => setShowUpgradeModal(true)}
-                                  className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md shadow-emerald-600/20 cursor-pointer flex items-center gap-2"
+                                  className="px-6 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md shadow-black/20 cursor-pointer flex items-center gap-2"
                                 >
                                   Unlock All Issues on Pro ($18) →
                                 </button>
@@ -786,7 +786,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
            
            <div className="bg-white border border-slate-100 shadow-sm rounded-xl border border-slate-100 p-8">
               <h3 className="text-xl font-medium mb-6 flex items-center gap-2"><FileJson size={20} className="text-indigo-600"/> Robots.txt</h3>
-              <pre className="font-mono text-[10px] text-emerald-600/80 bg-black p-4 border border-slate-100 overflow-auto h-[250px]">
+              <pre className="font-mono text-[10px] text-zinc-900/80 bg-black p-4 border border-slate-100 overflow-auto h-[250px]">
 {myRes.geo_results?.robots_analysis?.content || 'User-agent: *\nDisallow: /admin\nAllow: /'}
               </pre>
            </div>
@@ -871,9 +871,9 @@ function DonutChart({ score, data, metrics }: any) {
 
 function SplitMetricCard({ title, value, isWinner }: any) {
   return (
-    <div className={`bg-white border border-slate-100 shadow-sm rounded-xl border ${isWinner ? 'border-emerald-250 bg-emerald-50/50' : 'border-slate-100'} p-4`}>
+    <div className={`bg-white border border-slate-100 shadow-sm rounded-xl border ${isWinner ? 'border-emerald-250 bg-zinc-100/50' : 'border-slate-100'} p-4`}>
       <div className="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-2">{title}</div>
-      <div className={`text-2xl font-bold ${isWinner ? 'text-emerald-600' : 'text-slate-800'}`}>{value}</div>
+      <div className={`text-2xl font-bold ${isWinner ? 'text-zinc-900' : 'text-slate-800'}`}>{value}</div>
     </div>
   );
 }
@@ -964,23 +964,23 @@ function ActionRow({ url, title, detail, type, priority }: any) {
             fixState === 'loading' 
               ? 'bg-slate-50 text-slate-400 border-slate-200 cursor-wait' 
               : fixState === 'done'
-              ? 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100'
-              : 'bg-white border-emerald-200 text-emerald-700 hover:bg-emerald-50 hover:border-emerald-300 active:scale-95'
+              ? 'bg-zinc-100 text-zinc-900 border-zinc-400 hover:bg-zinc-100'
+              : 'bg-white border-zinc-200 text-zinc-900 hover:bg-zinc-100 hover:border-zinc-400 active:scale-95'
           }`}
         >
           {fixState === 'loading' ? (
             <>
-              <div className="animate-[spin_2s_linear_infinite]"><Hourglass size={12} className="text-emerald-600" /></div>
+              <div className="animate-[spin_2s_linear_infinite]"><Hourglass size={12} className="text-zinc-900" /></div>
               <span>Thinking...</span>
             </>
           ) : fixState === 'done' ? (
             <>
-              <Check size={12} className="text-emerald-600" />
+              <Check size={12} className="text-zinc-900" />
               <span>Fix Generated (Toggle)</span>
             </>
           ) : (
             <>
-              <Zap size={11} className="text-emerald-600" />
+              <Zap size={11} className="text-zinc-900" />
               <span>Fix Now</span>
             </>
           )}
@@ -990,8 +990,8 @@ function ActionRow({ url, title, detail, type, priority }: any) {
       {fixState === 'done' && (
         <div className="mt-6 bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl relative group/fix animate-in fade-in slide-in-from-top-2 duration-300">
           <div className="px-5 py-3 border-b border-slate-800 bg-slate-950 flex items-center justify-between">
-             <span className="text-[10px] uppercase tracking-widest font-bold text-emerald-400 font-mono flex items-center gap-2">
-               <Zap size={13} className="text-emerald-400" /> AI Implementation Guide
+             <span className="text-[10px] uppercase tracking-widest font-bold text-zinc-300 font-mono flex items-center gap-2">
+               <Zap size={13} className="text-zinc-300" /> AI Implementation Guide
              </span>
              <span className="text-[9px] uppercase tracking-wider text-slate-400 font-mono">Tailored for {url}</span>
           </div>
@@ -1017,7 +1017,7 @@ function ActionRow({ url, title, detail, type, priority }: any) {
                           className="absolute right-3 top-3 z-10 p-2 bg-slate-50 hover:bg-slate-100/80 border border-slate-250 rounded-md transition-all opacity-0 group-hover/code:opacity-100 flex items-center gap-2"
                         >
                           {isCodeCopied ? (
-                            <Check size={12} className="text-emerald-600" />
+                            <Check size={12} className="text-zinc-900" />
                           ) : (
                             <Copy size={12} className="text-indigo-600" />
                           )}

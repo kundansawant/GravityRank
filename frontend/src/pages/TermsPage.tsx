@@ -11,7 +11,7 @@ export default function TermsPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 selection:bg-emerald-200 text-slate-800 relative">
+    <div className="min-h-screen bg-slate-50 selection:bg-zinc-200 text-slate-800 relative">
       <InteractiveBackground />
       <Navbar />
 
@@ -19,8 +19,8 @@ export default function TermsPage() {
         
         {/* Header */}
         <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/70 border border-emerald-200 text-emerald-800 text-xs font-semibold uppercase tracking-wider mb-4">
-            <Scale className="w-3.5 h-3.5 text-emerald-600" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100/70 border border-zinc-200 text-zinc-900 text-xs font-semibold uppercase tracking-wider mb-4">
+            <Scale className="w-3.5 h-3.5 text-zinc-900" />
             Binding Agreement
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
@@ -36,7 +36,7 @@ export default function TermsPage() {
           
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-              <FileCheck className="w-5 h-5 text-emerald-600" />
+              <FileCheck className="w-5 h-5 text-zinc-900" />
               1. Acceptance of Terms
             </h2>
             <p>
@@ -55,7 +55,7 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-emerald-600" />
+              <ShieldCheck className="w-5 h-5 text-zinc-900" />
               3. Permitted & Acceptable Use
             </h2>
             <p className="mb-3">
@@ -113,7 +113,7 @@ export default function TermsPage() {
               7. Governing Law
             </h2>
             <p className="text-sm text-slate-500">
-              These terms shall be governed by and construed in accordance with standard corporate commercial law. For contractual queries, email <span className="text-emerald-700 font-semibold">legal@gravityrank.com</span>.
+              These terms shall be governed by and construed in accordance with standard corporate commercial law. For contractual queries, email <span className="text-zinc-900 font-semibold">legal@gravityrank.com</span>.
             </p>
           </section>
 

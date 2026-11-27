@@ -208,8 +208,8 @@ export default function ProfilePage() {
             </div>
             <div className="bg-slate-50 border border-slate-100 p-4 rounded-xl">
               <div className="text-[10px] uppercase tracking-wider font-bold text-slate-400">API Status</div>
-              <div className="text-xl font-bold text-emerald-600 mt-1 flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span> Active
+              <div className="text-xl font-bold text-zinc-900 mt-1 flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-zinc-900 animate-pulse"></span> Active
               </div>
             </div>
             <div className="bg-slate-50 border border-slate-100 p-4 rounded-xl">
@@ -218,7 +218,7 @@ export default function ProfilePage() {
                 isLoaded && user && (user.publicMetadata as any)?.plan === 'agency'
                   ? 'text-indigo-600 dark:text-indigo-400'
                   : isLoaded && user && (user.publicMetadata as any)?.plan === 'pro'
-                  ? 'text-emerald-600 dark:text-emerald-400'
+                  ? 'text-zinc-900 dark:text-zinc-300'
                   : 'text-slate-600 dark:text-[#9AA3A0]'
               }`}>
                 {isLoaded && user && (user.publicMetadata as any)?.plan === 'agency' 
@@ -281,7 +281,7 @@ export default function ProfilePage() {
             {saveStatus && (
               <div className={`flex items-center gap-2 font-bold px-3 py-1.5 rounded ${
                 saveStatus.includes('successfully') || saveStatus.includes('validation')
-                  ? 'text-emerald-700 bg-emerald-50 border border-emerald-200' 
+                  ? 'text-zinc-900 bg-zinc-100 border border-zinc-200' 
                   : 'text-rose-700 bg-rose-50 border border-rose-200'
               }`}>
                 <ShieldAlert size={14} />

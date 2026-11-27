@@ -76,11 +76,11 @@ export default function DashboardSidebar() {
               to={item.href}
               className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all group ${
                 isActive 
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 font-semibold border-l-4 border-emerald-500 rounded-l-none' 
+                ? 'bg-zinc-100 dark:bg-zinc-900/40 text-zinc-900 dark:text-zinc-300 font-semibold border-l-4 border-zinc-800 rounded-l-none' 
                 : 'text-slate-500 dark:text-[#9AA3A0] hover:bg-slate-50 dark:hover:bg-[#202421] hover:text-slate-900 dark:hover:text-[#EDEFEC]'
               }`}
             >
-              <span className={`${isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-[#6B726F] group-hover:text-slate-600 dark:group-hover:text-[#EDEFEC]'}`}>
+              <span className={`${isActive ? 'text-zinc-900 dark:text-zinc-300' : 'text-slate-400 dark:text-[#6B726F] group-hover:text-slate-600 dark:group-hover:text-[#EDEFEC]'}`}>
                 {item.icon}
               </span>
               <span className="text-xs font-semibold uppercase tracking-wider text-[11px]">
@@ -116,7 +116,7 @@ export default function DashboardSidebar() {
                     (user.publicMetadata?.plan as string) === 'agency'
                       ? 'bg-indigo-100 text-indigo-800 border border-indigo-200 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800'
                       : (user.publicMetadata?.plan as string) === 'pro'
-                      ? 'bg-emerald-100 text-emerald-800 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800'
+                      ? 'bg-zinc-100 text-zinc-900 border border-zinc-200 dark:bg-zinc-900 dark:text-zinc-200 dark:border-zinc-700'
                       : 'bg-slate-100 text-slate-500 border border-slate-200 dark:bg-[#272B28] dark:text-[#9AA3A0] dark:border-[#33372F]'
                   }`}>
                     {(user.publicMetadata?.plan as string) === 'agency' ? 'Agency' : (user.publicMetadata?.plan as string) === 'pro' ? 'Pro' : 'Free'}
@@ -130,7 +130,7 @@ export default function DashboardSidebar() {
           </div>
           <Link 
             to="/dashboard/profile"
-            className="text-[9.5px] uppercase tracking-wider font-bold text-indigo-600 dark:text-emerald-400 hover:text-indigo-800 dark:hover:text-emerald-300 transition-colors cursor-pointer shrink-0 ml-2"
+            className="text-[9.5px] uppercase tracking-wider font-bold text-indigo-600 dark:text-zinc-300 hover:text-indigo-800 dark:hover:text-zinc-200 transition-colors cursor-pointer shrink-0 ml-2"
           >
             Edit
           </Link>

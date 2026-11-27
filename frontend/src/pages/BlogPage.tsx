@@ -32,7 +32,7 @@ export default function BlogPage() {
   const featuredArticle = BLOG_ARTICLES[0];
 
   return (
-    <div className="min-h-screen bg-slate-50 selection:bg-emerald-200 text-slate-800 relative">
+    <div className="min-h-screen bg-slate-50 selection:bg-zinc-200 text-slate-800 relative">
       <InteractiveBackground />
       <Navbar />
 
@@ -40,12 +40,12 @@ export default function BlogPage() {
         
         {/* Header Hero */}
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/70 border border-emerald-200 text-emerald-800 text-xs font-semibold uppercase tracking-wider mb-6">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100/70 border border-zinc-200 text-zinc-900 text-xs font-semibold uppercase tracking-wider mb-6">
+            <Sparkles className="w-3.5 h-3.5 text-zinc-900" />
             Search Intelligence & GEO Research
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.15]">
-            The <span className="font-serif italic text-emerald-700 bg-emerald-50 px-3 py-0.5 rounded-xl border border-emerald-200/50">GEO & AI Search</span> Journal
+            The <span className="font-serif italic text-zinc-900 bg-zinc-100 px-3 py-0.5 rounded-xl border border-zinc-200/50">GEO & AI Search</span> Journal
           </h1>
           <p className="mt-5 text-slate-600 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto">
             Deep technical insights, robots.txt crawler architectures, and operational frameworks for getting your product discovered and cited by LLMs.
@@ -55,11 +55,11 @@ export default function BlogPage() {
         {/* Featured Article Card */}
         {selectedCategory === 'All' && !searchQuery && (
           <div className="mb-20">
-            <div className="bg-white/80 backdrop-blur-md rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-900/5 p-8 sm:p-12 hover:border-emerald-300 transition-all group">
+            <div className="bg-white/80 backdrop-blur-md rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-900/5 p-8 sm:p-12 hover:border-zinc-400 transition-all group">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-8 flex flex-col justify-center">
                   <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full border border-emerald-200">
+                    <span className="px-3 py-1 bg-zinc-100 text-zinc-900 text-xs font-semibold rounded-full border border-zinc-200">
                       Featured Masterclass
                     </span>
                     <span className="text-xs text-slate-400 flex items-center gap-1.5">
@@ -73,7 +73,7 @@ export default function BlogPage() {
                   </div>
 
                   <Link to={`/blog/${featuredArticle.slug}`}>
-                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors leading-tight mb-4">
+                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 group-hover:text-zinc-900 transition-colors leading-tight mb-4">
                       {featuredArticle.title}
                     </h2>
                   </Link>
@@ -97,27 +97,27 @@ export default function BlogPage() {
 
                     <Link 
                       to={`/blog/${featuredArticle.slug}`}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 hover:text-emerald-800 group-hover:translate-x-1 transition-all"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 hover:text-zinc-900 group-hover:translate-x-1 transition-all"
                     >
                       Read Guide <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
                 </div>
 
-                <div className="lg:col-span-4 bg-gradient-to-br from-emerald-500/10 via-sky-500/5 to-indigo-500/10 rounded-2xl p-6 sm:p-8 border border-emerald-100 flex flex-col justify-between h-full min-h-[260px]">
+                <div className="lg:col-span-4 bg-gradient-to-br from-emerald-500/10 via-sky-500/5 to-indigo-500/10 rounded-2xl p-6 sm:p-8 border border-zinc-200 flex flex-col justify-between h-full min-h-[260px]">
                   <div>
-                    <div className="text-xs font-mono text-emerald-700 uppercase tracking-widest mb-2 font-semibold">Key Topics Included</div>
+                    <div className="text-xs font-mono text-zinc-900 uppercase tracking-widest mb-2 font-semibold">Key Topics Included</div>
                     <ul className="space-y-2.5 text-sm text-slate-700">
                       <li className="flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 flex-shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-zinc-900 mt-2 flex-shrink-0" />
                         <span>Why traditional 10 blue links are being replaced by synthetic answers</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 flex-shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-zinc-900 mt-2 flex-shrink-0" />
                         <span>Factual density & semantic entity grounding</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 flex-shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-zinc-900 mt-2 flex-shrink-0" />
                         <span>Calibrating your site for ChatGPT & Perplexity</span>
                       </li>
                     </ul>
@@ -163,7 +163,7 @@ export default function BlogPage() {
               placeholder="Search articles & guides..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs bg-white border border-slate-200/90 rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+              className="w-full pl-9 pr-4 py-2 text-xs bg-white border border-slate-200/90 rounded-full focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all"
             />
           </div>
         </div>
@@ -175,7 +175,7 @@ export default function BlogPage() {
             <p className="text-slate-600 font-medium">No articles found matching your query.</p>
             <button
               onClick={() => { setSelectedCategory('All'); setSearchQuery(''); }}
-              className="mt-3 text-xs text-emerald-600 hover:underline font-semibold"
+              className="mt-3 text-xs text-zinc-900 hover:underline font-semibold"
             >
               Clear filters and view all articles
             </button>
@@ -185,7 +185,7 @@ export default function BlogPage() {
             {filteredArticles.map((article) => (
               <article 
                 key={article.slug}
-                className="bg-white/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 shadow-md shadow-slate-900/5 p-6 flex flex-col justify-between hover:shadow-xl hover:border-emerald-300 transition-all duration-300 group"
+                className="bg-white/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 shadow-md shadow-slate-900/5 p-6 flex flex-col justify-between hover:shadow-xl hover:border-zinc-400 transition-all duration-300 group"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
@@ -199,7 +199,7 @@ export default function BlogPage() {
                   </div>
 
                   <Link to={`/blog/${article.slug}`}>
-                    <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug mb-3">
+                    <h3 className="text-xl font-bold text-slate-900 group-hover:text-zinc-900 transition-colors leading-snug mb-3">
                       {article.title}
                     </h3>
                   </Link>
@@ -230,7 +230,7 @@ export default function BlogPage() {
 
                     <Link 
                       to={`/blog/${article.slug}`}
-                      className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1 group-hover:translate-x-1 transition-all"
+                      className="text-xs font-semibold text-zinc-900 hover:text-zinc-900 inline-flex items-center gap-1 group-hover:translate-x-1 transition-all"
                     >
                       Read <ArrowRight className="w-3 h-3" />
                     </Link>
@@ -244,7 +244,7 @@ export default function BlogPage() {
         {/* Bottom CTA Banner */}
         <div className="mt-20 bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 rounded-3xl p-8 sm:p-12 text-white shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
-            <span className="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs font-semibold rounded-full border border-emerald-500/30 uppercase tracking-wider">
+            <span className="px-3 py-1 bg-zinc-900/20 text-zinc-200 text-xs font-semibold rounded-full border border-zinc-800/30 uppercase tracking-wider">
               Live GEO Diagnostic
             </span>
             <h3 className="text-2xl sm:text-3xl font-bold mt-3 text-white">
@@ -255,7 +255,7 @@ export default function BlogPage() {
             </p>
           </div>
           <Link to="/sign-in">
-            <span className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-full px-6 py-3.5 shadow-lg shadow-emerald-500/30 transition-all whitespace-nowrap active:scale-95 cursor-pointer">
+            <span className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-200 text-slate-950 font-bold rounded-full px-6 py-3.5 shadow-lg shadow-emerald-500/30 transition-all whitespace-nowrap active:scale-95 cursor-pointer">
               Run Free Audit Now
               <ArrowRight className="w-4 h-4" />
             </span>

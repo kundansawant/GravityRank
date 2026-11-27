@@ -303,7 +303,7 @@ export default function DashboardPage() {
       <div className="flex justify-between items-end pb-4 border-b border-slate-200/50 dark:border-[#272B28]">
         <div>
           <h1 className="text-4xl font-bold tracking-tight text-slate-800 dark:text-[#EDEFEC] mb-2">
-            Welcome back, <span className="text-emerald-700 dark:text-emerald-400 font-serif italic">{userName}</span>
+            Welcome back, <span className="text-zinc-900 dark:text-zinc-300 font-serif italic">{userName}</span>
           </h1>
           <div className="flex items-center gap-3">
             <p className="text-slate-500 dark:text-[#9AA3A0] text-sm font-normal">Your SEO Command Center is ready for analysis.</p>
@@ -312,7 +312,7 @@ export default function DashboardPage() {
                 plan === 'agency' 
                   ? 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-800/60 dark:bg-indigo-950/40 dark:text-indigo-300'
                   : plan === 'pro'
-                  ? 'border-emerald-250 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-400'
+                  ? 'border-emerald-250 bg-zinc-100 text-zinc-900 dark:border-zinc-700/60 dark:bg-zinc-900/40 dark:text-zinc-300'
                   : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-[#272B28] dark:bg-[#171A18] dark:text-[#9AA3A0]'
               }`}>
                 {plan === 'agency' 
@@ -327,8 +327,8 @@ export default function DashboardPage() {
         <div className="hidden md:flex gap-4">
            <div className="text-right">
               <div className="text-[10px] uppercase tracking-widest text-slate-400 dark:text-[#6B726F] font-bold mb-1">Status</div>
-              <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 border border-emerald-100 dark:border-emerald-800/60 rounded-full">
-                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
+              <div className="flex items-center gap-2 text-xs font-bold text-zinc-900 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-900/40 px-3 py-1 border border-zinc-200 dark:border-zinc-700/60 rounded-full">
+                 <div className="w-1.5 h-1.5 rounded-full bg-zinc-900 animate-pulse"></div>
                  Nodes Online
               </div>
            </div>
@@ -348,7 +348,7 @@ export default function DashboardPage() {
         <div className="absolute top-0 right-0 p-8 opacity-[0.02] dark:opacity-[0.04] group-hover:scale-110 transition-transform text-slate-900 dark:text-white"><Search size={120} /></div>
         <div className="relative z-10 max-w-2xl">
           <h2 className="text-xl font-bold text-slate-800 dark:text-[#EDEFEC] mb-6 flex items-center gap-2">
-            <Search size={20} className="text-indigo-600 dark:text-emerald-400" /> Start New AI Audit
+            <Search size={20} className="text-indigo-600 dark:text-zinc-300" /> Start New AI Audit
           </h2>
           <form onSubmit={handleAudit} className="flex gap-3">
             <div className="flex-1 relative group/input">
@@ -360,14 +360,14 @@ export default function DashboardPage() {
                   setUrl(e.target.value);
                   if (error) setError('');
                 }}
-                className="w-full relative bg-slate-50 dark:bg-[#101211] border border-slate-200/80 dark:border-[#272B28] p-4 rounded-xl focus:outline-none focus:border-indigo-500 dark:focus:border-emerald-500 focus:bg-white dark:focus:bg-[#101211] transition-all text-slate-800 dark:text-[#EDEFEC] placeholder-slate-400 dark:placeholder-[#6B726F] text-sm font-medium"
+                className="w-full relative bg-slate-50 dark:bg-[#101211] border border-slate-200/80 dark:border-[#272B28] p-4 rounded-xl focus:outline-none focus:border-indigo-500 dark:focus:border-zinc-800 focus:bg-white dark:focus:bg-[#101211] transition-all text-slate-800 dark:text-[#EDEFEC] placeholder-slate-400 dark:placeholder-[#6B726F] text-sm font-medium"
                 required
               />
             </div>
             <button 
               type="submit"
               disabled={loading}
-              className="px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-bold uppercase tracking-wider text-xs rounded-xl transition-all disabled:opacity-50 flex items-center gap-2 group/btn shadow-md shadow-emerald-600/10 cursor-pointer"
+              className="px-6 bg-zinc-900 hover:bg-zinc-800 text-white font-bold uppercase tracking-wider text-xs rounded-xl transition-all disabled:opacity-50 flex items-center gap-2 group/btn shadow-md shadow-black/10 cursor-pointer"
             >
               {loading ? 'Scanning...' : 'Analyze Nodes'}
               {!loading && <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />}
@@ -376,9 +376,9 @@ export default function DashboardPage() {
 
           {/* Smart URL Recommendation Pill */}
           {urlSuggestion.hasSuggestion && urlSuggestion.suggestedDomain && (
-            <div className="mt-3 flex items-center justify-between gap-3 px-3.5 py-2.5 bg-indigo-50/90 dark:bg-emerald-950/40 border border-indigo-100 dark:border-emerald-800/40 rounded-xl text-xs text-indigo-700 dark:text-emerald-300 animate-in fade-in slide-in-from-top-1">
+            <div className="mt-3 flex items-center justify-between gap-3 px-3.5 py-2.5 bg-indigo-50/90 dark:bg-zinc-900/40 border border-indigo-100 dark:border-zinc-700/40 rounded-xl text-xs text-indigo-700 dark:text-zinc-200 animate-in fade-in slide-in-from-top-1">
               <div className="flex items-center gap-2">
-                <Sparkles size={14} className="text-indigo-600 dark:text-emerald-400 shrink-0" />
+                <Sparkles size={14} className="text-indigo-600 dark:text-zinc-300 shrink-0" />
                 <span>Did you mean <strong>{urlSuggestion.suggestedDomain}</strong>?</span>
               </div>
               <button
@@ -387,7 +387,7 @@ export default function DashboardPage() {
                   setUrl(urlSuggestion.suggestedDomain!);
                   if (error) setError('');
                 }}
-                className="px-2.5 py-1 bg-white dark:bg-[#101211] hover:bg-indigo-600 hover:text-white dark:hover:bg-emerald-600 text-indigo-600 dark:text-emerald-400 font-bold text-[11px] uppercase tracking-wider rounded-lg shadow-sm border border-indigo-200/60 dark:border-emerald-800/60 transition-all cursor-pointer"
+                className="px-2.5 py-1 bg-white dark:bg-[#101211] hover:bg-indigo-600 hover:text-white dark:hover:bg-zinc-900 text-indigo-600 dark:text-zinc-300 font-bold text-[11px] uppercase tracking-wider rounded-lg shadow-sm border border-indigo-200/60 dark:border-zinc-700/60 transition-all cursor-pointer"
               >
                 Use {urlSuggestion.suggestedDomain}
               </button>
@@ -420,7 +420,7 @@ export default function DashboardPage() {
                   <tr key={item.id} className="hover:bg-slate-50/40 dark:hover:bg-[#202421]/60 transition-colors group">
                     <td className="p-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded bg-slate-100 dark:bg-[#272B28] border border-slate-200/50 dark:border-[#33372F] flex items-center justify-center text-slate-400 dark:text-[#9AA3A0] group-hover:text-indigo-600 dark:group-hover:text-emerald-400 transition-colors">
+                        <div className="w-8 h-8 rounded bg-slate-100 dark:bg-[#272B28] border border-slate-200/50 dark:border-[#33372F] flex items-center justify-center text-slate-400 dark:text-[#9AA3A0] group-hover:text-indigo-600 dark:group-hover:text-zinc-300 transition-colors">
                           <Globe size={14} />
                         </div>
                         <span className="text-sm font-semibold text-slate-700 dark:text-[#EDEFEC] truncate max-w-xs">{item.url}</span>
@@ -430,13 +430,13 @@ export default function DashboardPage() {
                       <div className="flex items-center gap-2">
                         <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold border ${
                           item.score > 80 
-                            ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400' 
+                            ? 'border-zinc-200 bg-zinc-100 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900/60 dark:text-zinc-300' 
                             : 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-400'
                         }`}>
                           {item.score}
                         </div>
                         <div className="h-1.5 w-12 bg-slate-100 dark:bg-[#272B28] rounded-full overflow-hidden">
-                           <div className={`h-full ${item.score > 80 ? 'bg-emerald-600 dark:bg-emerald-500' : 'bg-amber-500'}`} style={{ width: `${item.score}%` }}></div>
+                           <div className={`h-full ${item.score > 80 ? 'bg-zinc-900 dark:bg-zinc-900' : 'bg-amber-500'}`} style={{ width: `${item.score}%` }}></div>
                         </div>
                       </div>
                     </td>
@@ -479,7 +479,7 @@ export default function DashboardPage() {
 function StatCard({ icon, label, value, color }: { icon: any, label: string, value: any, color: 'blue' | 'green' | 'purple' | 'yellow' }) {
   const colors = {
     blue: 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/60',
-    green: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60',
+    green: 'text-zinc-900 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-900/40 border-zinc-200 dark:border-zinc-700/60',
     purple: 'text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 border-purple-200 dark:border-purple-800/60',
     yellow: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/60',
   };

@@ -71,7 +71,7 @@ export default function LeadCaptureModal({
                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-1.5 block">Website</label>
                  <input required type="text" value={website} onChange={e=>setWebsite(e.target.value)} className="w-full bg-slate-50 border border-slate-250 rounded-xl px-4 py-3.5 text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:bg-white outline-none transition-all text-sm font-medium" placeholder="company.com or https://..." />
                </div>
-               <button type="submit" disabled={loading} className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl mt-6 transition-all shadow-lg shadow-emerald-600/25 disabled:opacity-50">
+               <button type="submit" disabled={loading} className="w-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-3.5 rounded-xl mt-6 transition-all shadow-lg shadow-black/25 disabled:opacity-50">
                  {loading ? "Saving..." : "Unlock Full Report"}
                </button>
             </form>

@@ -54,7 +54,7 @@ export default function DashboardComparePage() {
   };
 
   const getScoreMeta = (score: number) => {
-    if (score >= 80) return { label: 'Optimal', tier: 'Tier A', color: 'text-emerald-600', barBg: 'bg-emerald-600', badgeBg: 'bg-emerald-50 border-emerald-200' };
+    if (score >= 80) return { label: 'Optimal', tier: 'Tier A', color: 'text-zinc-900', barBg: 'bg-zinc-900', badgeBg: 'bg-zinc-100 border-zinc-200' };
     if (score >= 60) return { label: 'Good', tier: 'Tier B', color: 'text-blue-600', barBg: 'bg-blue-600', badgeBg: 'bg-blue-50 border-blue-200' };
     if (score >= 40) return { label: 'Needs Improvement', tier: 'Tier C', color: 'text-amber-600', barBg: 'bg-amber-600', badgeBg: 'bg-amber-50 border-amber-200' };
     return { label: 'Critical / Low', tier: 'Tier F', color: 'text-rose-600', barBg: 'bg-rose-600', badgeBg: 'bg-rose-50 border-rose-200' };
@@ -294,7 +294,7 @@ export default function DashboardComparePage() {
   if (isLoaded && plan === 'free') {
     return (
       <div className="p-10 max-w-[800px] mx-auto min-h-[70vh] flex flex-col justify-center items-center text-center space-y-6 text-slate-800">
-        <div className="w-16 h-16 bg-emerald-50 border border-emerald-100 rounded-2xl flex items-center justify-center text-emerald-600 mb-2">
+        <div className="w-16 h-16 bg-zinc-100 border border-zinc-200 rounded-2xl flex items-center justify-center text-zinc-900 mb-2">
           <Zap size={32} fill="currentColor" />
         </div>
         <h1 className="text-3xl font-bold text-slate-800 tracking-tight">Competitor Duel is a Pro Feature</h1>
@@ -304,7 +304,7 @@ export default function DashboardComparePage() {
         <div className="flex gap-4 pt-2">
           <Link 
             to="/pricing"
-            className="px-6 py-3 bg-emerald-600 text-white font-bold uppercase tracking-wider text-xs hover:bg-emerald-700 transition-all flex items-center gap-2 shadow-lg shadow-emerald-600/10 rounded-xl cursor-pointer"
+            className="px-6 py-3 bg-zinc-900 text-white font-bold uppercase tracking-wider text-xs hover:bg-zinc-800 transition-all flex items-center gap-2 shadow-lg shadow-black/10 rounded-xl cursor-pointer"
           >
             Upgrade to Pro <ArrowRight size={14} />
           </Link>
@@ -339,7 +339,7 @@ export default function DashboardComparePage() {
 
         {/* Status Indicator */}
         <div className="hidden lg:flex items-center gap-3 px-3.5 py-2 bg-white border border-slate-200 rounded-lg text-[11px] font-mono text-slate-500 shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span className="w-2 h-2 rounded-full bg-zinc-900 animate-pulse"></span>
           <span>PARALLEL CRAWL RUNTIME READY</span>
         </div>
       </div>
@@ -375,7 +375,7 @@ export default function DashboardComparePage() {
             <div className="hidden lg:flex items-center justify-center px-1">
               <div className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-all ${
                 url1 && url2 
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-600 shadow-sm' 
+                  ? 'bg-zinc-100 border-zinc-200 text-zinc-900 shadow-sm' 
                   : 'bg-slate-50 border-slate-100 text-slate-300'
               }`}>
                 <Zap size={14} fill={url1 && url2 ? "currentColor" : "none"} />
@@ -383,12 +383,12 @@ export default function DashboardComparePage() {
             </div>
 
             {/* Input Domain B (Competitor) */}
-            <div className="relative flex items-center bg-slate-50 border border-slate-100 rounded-xl px-4 py-3 group focus-within:border-emerald-500/50 transition-colors">
+            <div className="relative flex items-center bg-slate-50 border border-slate-100 rounded-xl px-4 py-3 group focus-within:border-zinc-800/50 transition-colors">
               <div className="w-6 h-6 rounded bg-slate-200 flex items-center justify-center mr-3 shrink-0 overflow-hidden">
                 {favicon2 ? (
                   <img src={favicon2} alt="Favicon" className="w-4 h-4 object-contain animate-in fade-in" />
                 ) : (
-                  <span className="text-[10px] font-bold font-mono text-emerald-600">B</span>
+                  <span className="text-[10px] font-bold font-mono text-zinc-900">B</span>
                 )}
               </div>
               <div className="flex-1 min-w-0">
@@ -503,7 +503,7 @@ export default function DashboardComparePage() {
             </div>
 
             <div className="bg-white border border-slate-100 p-6 rounded-xl space-y-3 shadow-md">
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
+              <div className="w-8 h-8 rounded-lg bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-900">
                 <Cpu size={16} />
               </div>
               <h3 className="text-xs font-bold uppercase tracking-widest text-slate-700">2. AI Citability Index</h3>
@@ -539,17 +539,17 @@ export default function DashboardComparePage() {
               <div className="divide-y divide-slate-100 font-mono text-xs text-slate-600 bg-white">
                 <div className="grid grid-cols-3 p-4 items-center">
                   <div className="text-slate-800 font-medium">GEO Visibility Score</div>
-                  <div className="text-center text-emerald-600 font-semibold">94% · WIN</div>
+                  <div className="text-center text-zinc-900 font-semibold">94% · WIN</div>
                   <div className="text-center text-rose-500 font-semibold">62% · BEHIND</div>
                 </div>
                 <div className="grid grid-cols-3 p-4 items-center">
                   <div className="text-slate-800 font-medium">GPTBot AI Permissions</div>
-                  <div className="text-center text-emerald-600 font-semibold">Allowed</div>
+                  <div className="text-center text-zinc-900 font-semibold">Allowed</div>
                   <div className="text-center text-rose-500 font-semibold">Blocked (robots.txt)</div>
                 </div>
                 <div className="grid grid-cols-3 p-4 items-center">
                   <div className="text-slate-800 font-medium">JSON-LD Entity Graph</div>
-                  <div className="text-center text-emerald-600 font-semibold">4 Schemas Detected</div>
+                  <div className="text-center text-zinc-900 font-semibold">4 Schemas Detected</div>
                   <div className="text-center text-slate-300">Missing</div>
                 </div>
               </div>
@@ -589,7 +589,7 @@ export default function DashboardComparePage() {
               <div className="flex flex-col items-center justify-center px-4 text-center">
                 <div className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border shadow-sm ${
                   userWins && scoreDiff > 0 
-                    ? 'bg-emerald-50 text-emerald-600 border-emerald-200' 
+                    ? 'bg-zinc-100 text-zinc-900 border-zinc-200' 
                     : scoreDiff === 0 
                     ? 'bg-slate-100 text-slate-600 border-slate-200'
                     : 'bg-rose-50 text-rose-600 border-rose-200'
@@ -602,7 +602,7 @@ export default function DashboardComparePage() {
               </div>
 
               <div className="bg-slate-50 border border-slate-100 p-6 rounded-xl relative overflow-hidden">
-                <div className="text-[10px] uppercase tracking-widest font-bold text-emerald-600 mb-1">Competitor Domain</div>
+                <div className="text-[10px] uppercase tracking-widest font-bold text-zinc-900 mb-1">Competitor Domain</div>
                 <div className="text-base font-bold text-slate-800 truncate mb-4 font-mono">{new URL(results.url2).hostname}</div>
                 
                 <div className="flex items-baseline gap-3">
@@ -638,7 +638,7 @@ export default function DashboardComparePage() {
                 <div className="text-xs font-bold font-mono text-slate-800 truncate mt-0.5">{new URL(results.url1).hostname}</div>
               </div>
               <div className="p-5 text-center border-l border-slate-200">
-                <div className="text-[9px] uppercase font-bold text-emerald-600 tracking-widest">Site B (Competitor)</div>
+                <div className="text-[9px] uppercase font-bold text-zinc-900 tracking-widest">Site B (Competitor)</div>
                 <div className="text-xs font-bold font-mono text-slate-800 truncate mt-0.5">{new URL(results.url2).hostname}</div>
               </div>
             </div>
@@ -673,7 +673,7 @@ export default function DashboardComparePage() {
                       
                       <div className="mt-1">
                         {res === 'win' ? (
-                          <span className="bg-emerald-100 text-emerald-800 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded shadow-sm inline-flex items-center gap-1">
+                          <span className="bg-zinc-100 text-zinc-900 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded shadow-sm inline-flex items-center gap-1">
                             <CheckCircle2 size={10} /> WIN
                           </span>
                         ) : res === 'loss' ? (
@@ -690,7 +690,7 @@ export default function DashboardComparePage() {
                       {(res === 'loss' || m.display1 === 'Missing' || m.val1 === 0) && (
                         <button
                           onClick={() => handleOpenFix(m.fixType, m.fixDesc, results.url1)}
-                          className="mt-1.5 inline-flex items-center gap-1 text-[9px] uppercase tracking-widest font-bold text-indigo-600 hover:text-emerald-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2 py-0.5 rounded transition-all cursor-pointer"
+                          className="mt-1.5 inline-flex items-center gap-1 text-[9px] uppercase tracking-widest font-bold text-indigo-600 hover:text-zinc-900 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2 py-0.5 rounded transition-all cursor-pointer"
                         >
                           <Zap size={10} /> Fix with AI
                         </button>
@@ -703,7 +703,7 @@ export default function DashboardComparePage() {
                       
                       <div className="mt-1">
                         {res === 'loss' ? (
-                          <span className="bg-emerald-100 text-emerald-800 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded shadow-sm inline-flex items-center gap-1">
+                          <span className="bg-zinc-100 text-zinc-900 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded shadow-sm inline-flex items-center gap-1">
                             <CheckCircle2 size={10} /> WIN
                           </span>
                         ) : res === 'win' ? (
@@ -772,7 +772,7 @@ export default function DashboardComparePage() {
                 disabled={fixLoading || !fixContent}
                 className="px-4 py-2 bg-slate-800 text-white font-bold uppercase tracking-widest text-[9px] rounded hover:bg-slate-700 transition-all flex items-center gap-1.5 disabled:opacity-40 cursor-pointer"
               >
-                {copiedCode ? <Check size={12} className="text-emerald-500" /> : <Copy size={12} />}
+                {copiedCode ? <Check size={12} className="text-zinc-700" /> : <Copy size={12} />}
                 <span>{copiedCode ? 'Copied to Clipboard' : 'Copy Code'}</span>
               </button>
             </div>

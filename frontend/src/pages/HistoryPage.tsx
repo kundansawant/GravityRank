@@ -158,7 +158,7 @@ export default function HistoryPage() {
               className="bg-white border border-slate-100 p-6 hover:shadow-md transition-all group relative overflow-hidden flex flex-col md:flex-row justify-between items-center gap-6 rounded-2xl shadow-sm"
             >
               <div className="flex items-center gap-4 flex-1">
-                <div className="w-12 h-12 bg-slate-50 border border-slate-150 rounded-xl flex items-center justify-center text-slate-400 group-hover:text-emerald-600 transition-colors">
+                <div className="w-12 h-12 bg-slate-50 border border-slate-150 rounded-xl flex items-center justify-center text-slate-400 group-hover:text-zinc-900 transition-colors">
                   <Globe size={20} />
                 </div>
                 <div className="truncate max-w-sm">
@@ -166,7 +166,7 @@ export default function HistoryPage() {
                   <div className="flex items-center gap-3 mt-1.5 font-mono text-[9px] uppercase tracking-widest text-slate-400">
                     <span className="flex items-center gap-1.5"><Calendar size={10} /> {new Date(item.date).toLocaleDateString()}</span>
                     <span className="w-1 h-1 rounded-full bg-slate-200"></span>
-                    <span className={`${item.score > 80 ? 'text-emerald-600' : 'text-amber-600'}`}>Score: {item.score}</span>
+                    <span className={`${item.score > 80 ? 'text-zinc-900' : 'text-amber-600'}`}>Score: {item.score}</span>
                   </div>
                 </div>
               </div>
@@ -174,11 +174,11 @@ export default function HistoryPage() {
               <div className="flex items-center gap-6 w-full md:w-auto justify-between md:justify-end">
                 {/* Score bar */}
                 <div className="flex items-center gap-2">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold border ${item.score > 80 ? 'border-emerald-250 text-emerald-700 bg-emerald-50' : 'border-amber-250 text-amber-700 bg-amber-50'}`}>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold border ${item.score > 80 ? 'border-emerald-250 text-zinc-900 bg-zinc-100' : 'border-amber-250 text-amber-700 bg-amber-50'}`}>
                     {item.score}
                   </div>
                   <div className="h-1.5 w-16 bg-slate-100 rounded-full overflow-hidden">
-                     <div className={`h-full ${item.score > 80 ? 'bg-emerald-600' : 'bg-amber-500'}`} style={{ width: `${item.score}%` }}></div>
+                     <div className={`h-full ${item.score > 80 ? 'bg-zinc-900' : 'bg-amber-500'}`} style={{ width: `${item.score}%` }}></div>
                   </div>
                 </div>
 

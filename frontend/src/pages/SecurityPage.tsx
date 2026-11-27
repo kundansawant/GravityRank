@@ -21,7 +21,7 @@ export default function SecurityPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 selection:bg-emerald-200 text-slate-800 relative">
+    <div className="min-h-screen bg-slate-50 selection:bg-zinc-200 text-slate-800 relative">
       <InteractiveBackground />
       <Navbar />
 
@@ -29,8 +29,8 @@ export default function SecurityPage() {
         
         {/* Header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/70 border border-emerald-200 text-emerald-800 text-xs font-semibold uppercase tracking-wider mb-4">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100/70 border border-zinc-200 text-zinc-900 text-xs font-semibold uppercase tracking-wider mb-4">
+            <ShieldCheck className="w-3.5 h-3.5 text-zinc-900" />
             Infrastructure & Threat Model
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
@@ -44,7 +44,7 @@ export default function SecurityPage() {
         {/* Highlight Architecture Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           <div className="bg-white/90 backdrop-blur-md rounded-2xl border border-slate-200/80 p-6 shadow-md shadow-slate-900/5">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mb-4">
+            <div className="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-900 mb-4">
               <Lock className="w-5 h-5" />
             </div>
             <h3 className="text-base font-bold text-slate-900 mb-2">SSRF Defense Shield</h3>
@@ -80,14 +80,14 @@ export default function SecurityPage() {
           {/* Section 1 */}
           <section>
             <h2 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
-              <Server className="w-6 h-6 text-emerald-600" />
+              <Server className="w-6 h-6 text-zinc-900" />
               1. Server-Side Request Forgery (SSRF) Protection
             </h2>
             <p className="mb-4">
               Because GravityRank accepts target URLs for scanning, our backend enforces a multi-tier defense against SSRF attacks:
             </p>
             <div className="bg-slate-900 text-slate-200 rounded-2xl p-5 font-mono text-xs overflow-x-auto space-y-1 mb-4">
-              <div className="text-emerald-400"># Enforced blocked ranges in backend/services/security.py</div>
+              <div className="text-zinc-300"># Enforced blocked ranges in backend/services/security.py</div>
               <div>BLOCKED_IPS = &#123;"169.254.169.254", "169.254.170.2", "fd00:ec2::254"&#125;</div>
               <div>BLOCKED_HOSTNAMES = &#123;"localhost", "127.0.0.1", "0.0.0.0", "::1", "metadata.google.internal"&#125;</div>
               <div>is_private_subnet_check(ip) -&gt; Reject with HTTP 400 Bad Request</div>
@@ -100,7 +100,7 @@ export default function SecurityPage() {
           {/* Section 2 */}
           <section>
             <h2 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
-              <Bot className="w-6 h-6 text-emerald-600" />
+              <Bot className="w-6 h-6 text-zinc-900" />
               2. AI Bot Accessibility & Crawler Governance
             </h2>
             <p className="mb-4">
@@ -110,7 +110,7 @@ export default function SecurityPage() {
             <div className="border border-slate-200 rounded-2xl overflow-hidden mb-6">
               <div className="bg-slate-50 px-4 py-3 border-b border-slate-200 font-semibold text-xs text-slate-700 flex justify-between items-center">
                 <span>Robots.txt Directive Matrix</span>
-                <a href="/robots.txt" target="_blank" rel="noreferrer" className="text-emerald-600 hover:underline inline-flex items-center gap-1">
+                <a href="/robots.txt" target="_blank" rel="noreferrer" className="text-zinc-900 hover:underline inline-flex items-center gap-1">
                   View Live robots.txt <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
@@ -130,8 +130,8 @@ export default function SecurityPage() {
                 ].map((row) => (
                   <div key={row.name} className="grid grid-cols-3 p-3 items-center">
                     <span className="font-medium text-slate-800">{row.name}</span>
-                    <span className="text-emerald-700 font-semibold flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> {row.public}
+                    <span className="text-zinc-900 font-semibold flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-zinc-900" /> {row.public}
                     </span>
                     <span className="text-slate-400 font-mono">
                       {row.private}
@@ -155,7 +155,7 @@ export default function SecurityPage() {
           {/* Section 3 */}
           <section>
             <h2 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
-              <Cpu className="w-6 h-6 text-emerald-600" />
+              <Cpu className="w-6 h-6 text-zinc-900" />
               3. Transport Security & Hardened HTTP Headers
             </h2>
             <p className="mb-3">
@@ -190,7 +190,7 @@ export default function SecurityPage() {
               We welcome security researchers and ethical hackers who discover potential vulnerabilities in GravityRank. If you identify a security issue, please notify our engineering team responsibly.
             </p>
             <div className="p-4 bg-slate-100 rounded-xl inline-block text-xs font-mono text-slate-800">
-              Security Contact: <span className="font-bold text-emerald-700">security@gravityrank.com</span>
+              Security Contact: <span className="font-bold text-zinc-900">security@gravityrank.com</span>
             </div>
           </section>
 

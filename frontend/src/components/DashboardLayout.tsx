@@ -19,7 +19,7 @@ export default function DashboardLayout({ children }: { children?: React.ReactNo
   }
 
   return (
-    <div className="flex min-h-screen bg-[var(--bg)] transition-colors duration-200 selection:bg-emerald-200">
+    <div className="flex min-h-screen bg-[var(--bg)] transition-colors duration-200 selection:bg-zinc-200">
       <DashboardSidebar />
       <main className="flex-1 ml-64 min-h-screen relative animate-page-in overflow-hidden">
         {/* Universal Dotted Grid Pattern */}
@@ -33,7 +33,7 @@ export default function DashboardLayout({ children }: { children?: React.ReactNo
         />
 
         {/* Soft atmospheric color glows */}
-        <div className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-indigo-300/20 dark:bg-emerald-950/20 blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-indigo-300/20 dark:bg-zinc-900/20 blur-3xl pointer-events-none" />
         <div className="absolute top-40 right-0 w-[380px] h-[380px] rounded-full bg-emerald-300/20 dark:bg-emerald-900/15 blur-3xl pointer-events-none" />
         <div className="absolute bottom-10 left-1/3 w-[500px] h-[300px] rounded-full bg-orange-200/20 dark:bg-[#12241A]/30 blur-3xl pointer-events-none" />
         

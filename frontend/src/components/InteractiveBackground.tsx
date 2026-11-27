@@ -71,7 +71,7 @@ export default function InteractiveBackground() {
 
       {/* Static Ambient Atmospheric Glows */}
       <div 
-        className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-indigo-300/20 dark:bg-emerald-950/20 blur-3xl pointer-events-none"
+        className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-indigo-300/20 dark:bg-zinc-900/20 blur-3xl pointer-events-none"
       />
       <div 
         className="absolute top-40 right-0 w-[380px] h-[380px] rounded-full bg-emerald-300/20 dark:bg-emerald-900/15 blur-3xl pointer-events-none"
