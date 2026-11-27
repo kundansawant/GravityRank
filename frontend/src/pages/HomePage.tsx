@@ -63,7 +63,7 @@ export default function HomePage() {
         .nv-nav{display:flex;align-items:center;gap:calc(44*var(--u));font-size:calc(14.5*var(--u));font-weight:500;letter-spacing:.16em;text-transform:uppercase}
         .nv-nav a:not(.nv-pill){transition:opacity .2s}
         .nv-nav a:not(.nv-pill):hover{opacity:.6}
-        .nv-pill{display:inline-flex;align-items:center;height:calc(46*var(--u));padding:0 calc(26*var(--u));border-radius:99px;background:var(--cream);color:#151510;transition:transform .25s}
+        .nv-pill{display:inline-flex;align-items:center;height:calc(46*var(--u));padding:0 calc(26*var(--u));border-radius:99px;background:var(--cream);color:#151510!important;transition:transform .25s}
         .nv-pill:hover{transform:translateY(-1px)}
         .nv-hero{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);display:flex;flex-direction:column;align-items:center;text-align:center}
         .nv-h1{font:400 calc(158*var(--u))/.92 Antonio,"Arial Narrow",sans-serif;letter-spacing:-.012em;white-space:nowrap}
@@ -120,9 +120,9 @@ export default function HomePage() {
         <section className="nv-hero">
           <h1 className="nv-h1">Cited, not buried.</h1>
           <p className="nv-cap">
-            Rooted in search.
+            SEO, GEO &amp; AEO for modern brands.
             <br />
-            Built for what’s next.
+            Rank on Google and get recommended by ChatGPT &amp; Perplexity.
           </p>
           <Link
             className="nv-go"
