@@ -148,7 +148,7 @@ export default function HomePage() {
         .gr-root button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
         .bg{position:absolute;inset:0;background:#000;overflow:hidden;z-index:0}
-        .bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
+        .bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0;transform:translateZ(0);will-change:transform}
 
         .page{
           position:relative;
@@ -498,35 +498,35 @@ export default function HomePage() {
           font-weight:400;
         }
 
-        /* Entrance Animations */
+        /* Entrance Animations (GPU-only, zero blur lag over video) */
         .anim{
           opacity:0;
-          transform:translateY(22px) scale(0.98);
-          filter:blur(6px);
-          animation:reveal 0.85s cubic-bezier(0.22,1,0.36,1) var(--d,0s) forwards;
+          transform:translate3d(0,18px,0) scale(0.985);
+          will-change:transform,opacity;
+          animation:reveal 0.65s cubic-bezier(0.22,1,0.36,1) var(--d,0s) forwards;
         }
         .anim-pulse{
           opacity:0;
-          transform:translateY(22px) scale(0.98);
-          filter:blur(6px);
-          animation:revealPulse 0.85s cubic-bezier(0.22,1,0.36,1) var(--d,0.4s) forwards;
+          transform:translate3d(0,18px,0) scale(0.985);
+          will-change:transform,opacity;
+          animation:revealPulse 0.65s cubic-bezier(0.22,1,0.36,1) var(--d,0.3s) forwards;
         }
 
         @keyframes slideDown{
-          from{opacity:0;transform:translateY(-18px)}
-          to{opacity:1;transform:translateY(0)}
+          from{opacity:0;transform:translate3d(0,-16px,0)}
+          to{opacity:1;transform:translate3d(0,0,0)}
         }
         @keyframes headlineFade{
-          from{opacity:0;transform:translateY(14px)}
-          to{opacity:1;transform:translateY(0)}
+          from{opacity:0;transform:translate3d(0,14px,0)}
+          to{opacity:1;transform:translate3d(0,0,0)}
         }
         @keyframes reveal{
-          to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+          to{opacity:1;transform:translate3d(0,0,0) scale(1)}
         }
         @keyframes revealPulse{
-          0%{opacity:0;transform:translateY(22px) scale(0.96);filter:blur(6px)}
-          70%{opacity:1;transform:translateY(-2px) scale(1.02);filter:blur(0)}
-          100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+          0%{opacity:0;transform:translate3d(0,18px,0) scale(0.96)}
+          70%{opacity:1;transform:translate3d(0,-2px,0) scale(1.02)}
+          100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
         }
         @keyframes overlayIn{from{opacity:0}to{opacity:1}}
         @keyframes menuIn{
