@@ -297,24 +297,18 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="p-10 max-w-[1200px] mx-auto space-y-12 bg-transparent text-slate-800 dark:text-[#EDEFEC] animate-page-in">
+    <div className="p-6 sm:p-10 max-w-[1240px] mx-auto space-y-10 bg-transparent text-white animate-page-in">
       
       {/* Welcome Header */}
-      <div className="flex justify-between items-end pb-4 border-b border-slate-200/50 dark:border-[#272B28]">
+      <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4 pb-4 border-b border-white/10">
         <div>
-          <h1 className="text-4xl font-bold tracking-tight text-slate-800 dark:text-[#EDEFEC] mb-2">
-            Welcome back, <span className="text-zinc-900 dark:text-zinc-300 font-serif italic">{userName}</span>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-2">
+            Welcome back, <span className="text-white font-serif italic">{userName}</span>
           </h1>
-          <div className="flex items-center gap-3">
-            <p className="text-slate-500 dark:text-[#9AA3A0] text-sm font-normal">Your SEO Command Center is ready for analysis.</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-zinc-400 text-xs sm:text-sm font-normal">Your SEO Command Center is ready for analysis.</p>
             {isLoaded && user && (
-              <span className={`px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full border ${
-                plan === 'agency' 
-                  ? 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-800/60 dark:bg-indigo-950/40 dark:text-indigo-300'
-                  : plan === 'pro'
-                  ? 'border-emerald-250 bg-zinc-100 text-zinc-900 dark:border-zinc-700/60 dark:bg-zinc-900/40 dark:text-zinc-300'
-                  : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-[#272B28] dark:bg-[#171A18] dark:text-[#9AA3A0]'
-              }`}>
+              <span className="px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full border border-white/15 bg-white/5 text-zinc-300">
                 {plan === 'agency' 
                   ? 'Unlimited Audits Active' 
                   : plan === 'pro' 
@@ -324,11 +318,11 @@ export default function DashboardPage() {
             )}
           </div>
         </div>
-        <div className="hidden md:flex gap-4">
-           <div className="text-right">
-              <div className="text-[10px] uppercase tracking-widest text-slate-400 dark:text-[#6B726F] font-bold mb-1">Status</div>
-              <div className="flex items-center gap-2 text-xs font-bold text-zinc-900 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-900/40 px-3 py-1 border border-zinc-200 dark:border-zinc-700/60 rounded-full">
-                 <div className="w-1.5 h-1.5 rounded-full bg-zinc-900 animate-pulse"></div>
+        <div className="flex gap-4">
+           <div className="text-left sm:text-right">
+              <div className="text-[10px] uppercase tracking-widest text-zinc-400 font-bold mb-1">Status</div>
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-white bg-white/10 px-3 py-1 border border-white/15 rounded-full">
+                 <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></div>
                  Nodes Online
               </div>
            </div>
@@ -336,22 +330,24 @@ export default function DashboardPage() {
       </div>
 
       {/* Quick Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <StatCard icon={<BarChart3 size={18} />} label="Total Audits" value={totalAudits} color="blue" />
-        <StatCard icon={<Zap size={18} />} label="Avg Score" value={`${avgScore}/100`} color="green" />
-        <StatCard icon={<ShieldCheck size={18} />} label="Security" value="Active" color="purple" />
-        <StatCard icon={<Clock size={18} />} label="Last Scan" value={lastScan} color="yellow" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <StatCard icon={<BarChart3 size={18} />} label="Total Audits" value={totalAudits} />
+        <StatCard icon={<Zap size={18} />} label="Avg Score" value={`${avgScore}/100`} />
+        <StatCard icon={<ShieldCheck size={18} />} label="Security" value="Active" />
+        <StatCard icon={<Clock size={18} />} label="Last Scan" value={lastScan} />
       </div>
 
       {/* Main Action: New Audit */}
-      <div className="bg-white dark:bg-[#171A18] border border-slate-100 dark:border-[#272B28] p-8 rounded-2xl shadow-sm relative overflow-hidden group">
-        <div className="absolute top-0 right-0 p-8 opacity-[0.02] dark:opacity-[0.04] group-hover:scale-110 transition-transform text-slate-900 dark:text-white"><Search size={120} /></div>
+      <div className="bg-black/50 backdrop-blur-xl border border-white/10 p-6 sm:p-8 rounded-2xl shadow-2xl relative overflow-hidden group">
+        <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:scale-110 transition-transform text-white pointer-events-none">
+          <Search size={140} />
+        </div>
         <div className="relative z-10 max-w-2xl">
-          <h2 className="text-xl font-bold text-slate-800 dark:text-[#EDEFEC] mb-6 flex items-center gap-2">
-            <Search size={20} className="text-indigo-600 dark:text-zinc-300" /> Start New AI Audit
+          <h2 className="text-lg sm:text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <Search size={18} className="text-white" /> Start New AI Audit
           </h2>
-          <form onSubmit={handleAudit} className="flex gap-3">
-            <div className="flex-1 relative group/input">
+          <form onSubmit={handleAudit} className="flex flex-col sm:flex-row gap-3">
+            <div className="flex-1 relative">
               <input 
                 type="text" 
                 placeholder="Enter website domain or URL (e.g. dodopayments.com)"
@@ -360,25 +356,25 @@ export default function DashboardPage() {
                   setUrl(e.target.value);
                   if (error) setError('');
                 }}
-                className="w-full relative bg-slate-50 dark:bg-[#101211] border border-slate-200/80 dark:border-[#272B28] p-4 rounded-xl focus:outline-none focus:border-indigo-500 dark:focus:border-zinc-800 focus:bg-white dark:focus:bg-[#101211] transition-all text-slate-800 dark:text-[#EDEFEC] placeholder-slate-400 dark:placeholder-[#6B726F] text-sm font-medium"
+                className="w-full bg-white/5 border border-white/15 px-4 py-3 sm:py-3.5 rounded-xl focus:outline-none focus:border-white/50 transition-all text-white placeholder-zinc-500 text-sm font-medium"
                 required
               />
             </div>
             <button 
               type="submit"
               disabled={loading}
-              className="px-6 bg-zinc-900 hover:bg-zinc-800 text-white font-bold uppercase tracking-wider text-xs rounded-xl transition-all disabled:opacity-50 flex items-center gap-2 group/btn shadow-md shadow-black/10 cursor-pointer"
+              className="px-6 py-3 sm:py-3.5 bg-white hover:bg-zinc-200 text-black font-semibold text-xs uppercase tracking-wider rounded-full transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg shadow-black/20 cursor-pointer shrink-0"
             >
               {loading ? 'Scanning...' : 'Analyze Nodes'}
-              {!loading && <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />}
+              {!loading && <ArrowRight size={14} />}
             </button>
           </form>
 
           {/* Smart URL Recommendation Pill */}
           {urlSuggestion.hasSuggestion && urlSuggestion.suggestedDomain && (
-            <div className="mt-3 flex items-center justify-between gap-3 px-3.5 py-2.5 bg-indigo-50/90 dark:bg-zinc-900/40 border border-indigo-100 dark:border-zinc-700/40 rounded-xl text-xs text-indigo-700 dark:text-zinc-200 animate-in fade-in slide-in-from-top-1">
+            <div className="mt-3 flex items-center justify-between gap-3 px-3.5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-xs text-zinc-300 animate-in fade-in slide-in-from-top-1">
               <div className="flex items-center gap-2">
-                <Sparkles size={14} className="text-indigo-600 dark:text-zinc-300 shrink-0" />
+                <Sparkles size={14} className="text-white shrink-0" />
                 <span>Did you mean <strong>{urlSuggestion.suggestedDomain}</strong>?</span>
               </div>
               <button
@@ -387,82 +383,84 @@ export default function DashboardPage() {
                   setUrl(urlSuggestion.suggestedDomain!);
                   if (error) setError('');
                 }}
-                className="px-2.5 py-1 bg-white dark:bg-[#101211] hover:bg-indigo-600 hover:text-white dark:hover:bg-zinc-900 text-indigo-600 dark:text-zinc-300 font-bold text-[11px] uppercase tracking-wider rounded-lg shadow-sm border border-indigo-200/60 dark:border-zinc-700/60 transition-all cursor-pointer"
+                className="px-2.5 py-1 bg-white hover:bg-zinc-200 text-black font-semibold text-[11px] uppercase tracking-wider rounded-full shadow-sm transition-all cursor-pointer"
               >
                 Use {urlSuggestion.suggestedDomain}
               </button>
             </div>
           )}
-          {error && <p className="mt-4 text-rose-600 text-xs font-semibold">{error}</p>}
+          {error && <p className="mt-4 text-rose-400 text-xs font-semibold">{error}</p>}
         </div>
       </div>
 
       {/* Recent Audits Table */}
-      <div className="space-y-6">
+      <div className="space-y-4 sm:space-y-6">
         <div className="flex justify-between items-center">
-          <h2 className="text-lg font-bold text-slate-800 dark:text-[#EDEFEC]">Recent Scans</h2>
-          <Link to="/dashboard/history" className="text-[10px] uppercase tracking-widest font-bold text-slate-400 dark:text-[#9AA3A0] hover:text-slate-700 dark:hover:text-[#EDEFEC] transition-colors">View All History</Link>
+          <h2 className="text-lg font-bold text-white">Recent Scans</h2>
+          <Link to="/dashboard/history" className="text-[10px] uppercase tracking-widest font-bold text-zinc-400 hover:text-white transition-colors">View All History</Link>
         </div>
 
         {displayHistory.length > 0 ? (
-          <div className="bg-white dark:bg-[#171A18] border border-slate-100 dark:border-[#272B28] rounded-2xl overflow-hidden shadow-sm">
-            <table className="w-full text-left">
-              <thead>
-                <tr className="border-b border-slate-100 dark:border-[#272B28] bg-slate-50/50 dark:bg-[#101211]/50">
-                  <th className="p-4 text-[10px] uppercase font-bold text-slate-400 dark:text-[#9AA3A0] tracking-widest">Target URL</th>
-                  <th className="p-4 text-[10px] uppercase font-bold text-slate-400 dark:text-[#9AA3A0] tracking-widest">Overall Score</th>
-                  <th className="p-4 text-[10px] uppercase font-bold text-slate-400 dark:text-[#9AA3A0] tracking-widest">Scan Date</th>
-                  <th className="p-4 text-[10px] uppercase font-bold text-slate-400 dark:text-[#9AA3A0] tracking-widest text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-[#272B28]">
-                {displayHistory.slice(0, 5).map((item) => (
-                  <tr key={item.id} className="hover:bg-slate-50/40 dark:hover:bg-[#202421]/60 transition-colors group">
-                    <td className="p-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded bg-slate-100 dark:bg-[#272B28] border border-slate-200/50 dark:border-[#33372F] flex items-center justify-center text-slate-400 dark:text-[#9AA3A0] group-hover:text-indigo-600 dark:group-hover:text-zinc-300 transition-colors">
-                          <Globe size={14} />
-                        </div>
-                        <span className="text-sm font-semibold text-slate-700 dark:text-[#EDEFEC] truncate max-w-xs">{item.url}</span>
-                      </div>
-                    </td>
-                    <td className="p-4">
-                      <div className="flex items-center gap-2">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold border ${
-                          item.score > 80 
-                            ? 'border-zinc-200 bg-zinc-100 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900/60 dark:text-zinc-300' 
-                            : 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-400'
-                        }`}>
-                          {item.score}
-                        </div>
-                        <div className="h-1.5 w-12 bg-slate-100 dark:bg-[#272B28] rounded-full overflow-hidden">
-                           <div className={`h-full ${item.score > 80 ? 'bg-zinc-900 dark:bg-zinc-900' : 'bg-amber-500'}`} style={{ width: `${item.score}%` }}></div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="p-4">
-                      <span className="text-xs text-slate-400 dark:text-[#9AA3A0] font-medium">{new Date(item.date).toLocaleDateString()}</span>
-                    </td>
-                    <td className="p-4 text-right">
-                      <button 
-                        onClick={() => setActiveReport(item.data)}
-                        className="p-2 hover:bg-slate-100 dark:hover:bg-[#272B28] rounded-lg transition-colors text-slate-400 dark:text-[#9AA3A0] hover:text-slate-800 dark:hover:text-[#EDEFEC] cursor-pointer"
-                      >
-                         <ChevronRight size={18} />
-                      </button>
-                    </td>
+          <div className="bg-black/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left min-w-[500px]">
+                <thead>
+                  <tr className="border-b border-white/10 bg-white/5">
+                    <th className="p-4 text-[10px] uppercase font-bold text-zinc-400 tracking-widest">Target URL</th>
+                    <th className="p-4 text-[10px] uppercase font-bold text-zinc-400 tracking-widest">Overall Score</th>
+                    <th className="p-4 text-[10px] uppercase font-bold text-zinc-400 tracking-widest">Scan Date</th>
+                    <th className="p-4 text-[10px] uppercase font-bold text-zinc-400 tracking-widest text-right">Action</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {displayHistory.slice(0, 5).map((item) => (
+                    <tr key={item.id} className="hover:bg-white/5 transition-colors group">
+                      <td className="p-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-zinc-400 group-hover:text-white transition-colors">
+                            <Globe size={14} />
+                          </div>
+                          <span className="text-sm font-semibold text-zinc-200 truncate max-w-xs">{item.url}</span>
+                        </div>
+                      </td>
+                      <td className="p-4">
+                        <div className="flex items-center gap-2">
+                          <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold border ${
+                            item.score > 80 
+                              ? 'border-white/30 bg-white/10 text-white' 
+                              : 'border-zinc-600 bg-white/5 text-zinc-300'
+                          }`}>
+                            {item.score}
+                          </div>
+                          <div className="h-1.5 w-12 bg-white/10 rounded-full overflow-hidden">
+                             <div className="h-full bg-white" style={{ width: `${item.score}%` }}></div>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="p-4">
+                        <span className="text-xs text-zinc-400 font-medium">{new Date(item.date).toLocaleDateString()}</span>
+                      </td>
+                      <td className="p-4 text-right">
+                        <button 
+                          onClick={() => setActiveReport(item.data)}
+                          className="p-2 hover:bg-white/10 rounded-lg transition-colors text-zinc-400 hover:text-white cursor-pointer"
+                        >
+                           <ChevronRight size={18} />
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         ) : (
-          <div className="bg-white dark:bg-[#171A18] border border-slate-100 dark:border-[#272B28] p-12 text-center rounded-2xl shadow-sm">
-            <div className="w-16 h-16 bg-slate-50 dark:bg-[#272B28] rounded-full flex items-center justify-center mx-auto mb-4 text-slate-300 dark:text-[#6B726F]">
+          <div className="bg-black/50 backdrop-blur-xl border border-white/10 p-12 text-center rounded-2xl shadow-sm">
+            <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4 text-zinc-400">
               <Activity size={24} />
             </div>
-            <h3 className="text-slate-600 dark:text-[#EDEFEC] font-semibold mb-1">No audits detected yet</h3>
-            <p className="text-slate-400 dark:text-[#9AA3A0] text-xs">Run your first scan to unlock SEO intelligence and AI readiness metrics.</p>
+            <h3 className="text-white font-semibold mb-1">No audits detected yet</h3>
+            <p className="text-zinc-400 text-xs">Run your first scan to unlock SEO intelligence and AI readiness metrics.</p>
           </div>
         )}
       </div>
@@ -476,21 +474,14 @@ export default function DashboardPage() {
   );
 }
 
-function StatCard({ icon, label, value, color }: { icon: any, label: string, value: any, color: 'blue' | 'green' | 'purple' | 'yellow' }) {
-  const colors = {
-    blue: 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/60',
-    green: 'text-zinc-900 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-900/40 border-zinc-200 dark:border-zinc-700/60',
-    purple: 'text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/40 border-purple-200 dark:border-purple-800/60',
-    yellow: 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/60',
-  };
-
+function StatCard({ icon, label, value }: { icon: any, label: string, value: any }) {
   return (
-    <div className="bg-white dark:bg-[#171A18] border border-slate-100 dark:border-[#272B28] p-6 hover:shadow-md transition-shadow relative overflow-hidden group rounded-2xl shadow-sm">
-      <div className={`w-10 h-10 rounded-lg flex items-center justify-center mb-6 border transition-transform group-hover:scale-105 ${colors[color]}`}>
+    <div className="bg-black/50 backdrop-blur-xl border border-white/10 p-5 sm:p-6 hover:border-white/25 transition-all relative overflow-hidden group rounded-2xl shadow-xl">
+      <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4 sm:mb-6 border border-white/15 bg-white/5 text-white transition-transform group-hover:scale-105">
         {icon}
       </div>
-      <div className="text-[10px] uppercase tracking-widest text-slate-400 dark:text-[#9AA3A0] font-bold mb-1">{label}</div>
-      <div className="text-2xl font-bold text-slate-800 dark:text-[#EDEFEC]">{value}</div>
+      <div className="text-[10px] uppercase tracking-widest text-zinc-400 font-bold mb-1">{label}</div>
+      <div className="text-2xl font-bold text-white">{value}</div>
     </div>
   );
 }

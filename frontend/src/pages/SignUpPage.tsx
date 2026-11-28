@@ -213,21 +213,21 @@ export default function SignUpPage() {
               </form>
             </>
           ) : (
-            <form onSubmit={handleVerifyCode} className="mt-6">
-              <div className="flex items-center justify-between mb-2">
-                <label className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+            <form onSubmit={handleVerifyCode} className="mt-4 space-y-3">
+              <div className="flex items-center justify-between mb-1">
+                <label className="text-[10px] font-semibold tracking-wider text-zinc-300 uppercase">
                   ENTER VERIFICATION CODE
                 </label>
                 <button
                   type="button"
                   onClick={() => { setPendingVerification(false); setError(""); }}
-                  className="text-[11px] text-zinc-900 font-medium hover:underline"
+                  className="text-[10px] text-zinc-400 hover:text-white transition-colors"
                 >
                   Edit email
                 </button>
               </div>
-              <p className="text-xs text-slate-500 mb-4">
-                We sent a 6-digit confirmation code to <span className="font-semibold text-slate-700">{email}</span>.
+              <p className="text-xs text-zinc-400 mb-2">
+                We sent a 6-digit confirmation code to <span className="font-semibold text-white">{email}</span>.
               </p>
               <input
                 type="text"
@@ -237,18 +237,18 @@ export default function SignUpPage() {
                 required
                 autoFocus
                 disabled={loading}
-                className="w-full border border-slate-200 rounded-2xl px-4 py-3.5 text-center text-sm font-mono tracking-widest text-slate-800 placeholder:text-slate-400 bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400/20 focus:border-zinc-800 transition-all shadow-none"
+                className="w-full border border-white/15 rounded-xl px-4 py-2.5 text-center text-sm font-mono tracking-widest text-white placeholder:text-zinc-500 bg-white/10 focus:outline-none focus:border-white/50 transition-all shadow-none"
               />
               {error && (
-                <p className="mt-2 text-rose-500 text-xs font-medium">{error}</p>
+                <p className="mt-1 text-rose-400 text-xs font-medium">{error}</p>
               )}
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-6 w-full flex items-center justify-center gap-1.5 bg-[#00875a] hover:bg-[#00754e] active:scale-[0.99] transition-all text-white font-medium rounded-2xl py-3.5 shadow-lg shadow-emerald-700/20 text-sm disabled:opacity-50"
+                className="mt-3 w-full flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-200 active:scale-[0.99] transition-all text-black font-semibold rounded-full py-2.5 text-xs sm:text-sm disabled:opacity-50"
               >
                 {loading ? (
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <div className="w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin" />
                 ) : (
                   <>
                     Verify & Finish

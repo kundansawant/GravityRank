@@ -140,33 +140,33 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
       {showLeadModal && <LeadCaptureModal onClose={() => setShowLeadModal(false)} onUnlock={() => setUnlocked(true)} />}
       
       {/* Header Banner */}
-      <div className="bg-white border border-slate-100 shadow-sm rounded-xl border-b border-slate-100 p-8 mb-12 flex flex-col md:flex-row justify-between items-center gap-6 sticky top-0 z-30 backdrop-blur-xl">
+      <div className="bg-black/60 border border-white/10 shadow-2xl rounded-2xl p-6 sm:p-8 mb-8 flex flex-col md:flex-row justify-between items-center gap-6 sticky top-4 z-30 backdrop-blur-xl text-white">
         <div className="flex items-center gap-4">
            {onBack && (
-             <button onClick={onBack} className="p-2 hover:bg-slate-50 rounded-full transition-colors text-slate-500 hover:text-slate-800">
+             <button onClick={onBack} className="p-2 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white">
                 <ArrowLeft size={20} />
              </button>
            )}
            <div>
-              <div className="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-1">Audit Results</div>
-              <h2 className="text-xl font-bold text-slate-800 truncate max-w-md">{url}</h2>
+              <div className="text-[10px] uppercase tracking-widest text-zinc-400 font-bold mb-1">Audit Results</div>
+              <h2 className="text-xl font-bold text-white truncate max-w-md">{url}</h2>
            </div>
         </div>
         
 
       </div>
 
-      <div className="max-w-[1240px] mx-auto px-6 space-y-12">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-10 text-white">
         {/* Banner Headers */}
         <div className="flex flex-col md:flex-row justify-between items-end gap-6">
-           <h1 className="text-3xl md:text-5xl font-medium tracking-tight">Technical Analysis</h1>
+           <h1 className="text-3xl md:text-5xl font-medium tracking-tight text-white">Technical Analysis</h1>
            {compRes && (
-              <div className="bg-slate-50 border border-slate-250 px-6 py-4 flex flex-col items-end">
-                  <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold mb-1">Competitor Intel</div>
-                  <div className="text-xl text-slate-800 font-medium">{lostCount > 0 ? (
-                    <span className="text-rose-600">You are behind in {lostCount} core areas.</span>
+              <div className="bg-white/5 border border-white/10 px-6 py-4 flex flex-col items-end rounded-xl">
+                  <div className="text-[10px] text-zinc-400 uppercase tracking-widest font-bold mb-1">Competitor Intel</div>
+                  <div className="text-xl text-white font-medium">{lostCount > 0 ? (
+                    <span className="text-rose-400">You are behind in {lostCount} core areas.</span>
                   ) : (
-                    <span className="text-zinc-900">You are outperforming the competitor!</span>
+                    <span className="text-white">You are outperforming the competitor!</span>
                   )}</div>
               </div>
            )}
@@ -177,16 +177,15 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
             
             {/* Target URL Column */}
             <div className="space-y-6">
-               <div className="h-1 bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] w-full rounded-t-lg"></div>
-               <div className="flex items-center gap-3 bg-white border border-slate-100 shadow-sm rounded-xl p-4 border border-slate-100">
-                 <div className="w-8 h-8 bg-indigo-50 flex items-center justify-center text-indigo-600"><Activity size={16} /></div>
+               <div className="flex items-center gap-3 bg-white/5 border border-white/10 shadow-xl rounded-2xl p-4">
+                 <div className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center text-white"><Activity size={16} /></div>
                  <div>
-                   <div className="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Primary Domain</div>
-                   <div className="text-sm text-slate-800 truncate max-w-[250px]">{url}</div>
+                   <div className="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Primary Domain</div>
+                   <div className="text-sm text-white truncate max-w-[250px]">{url}</div>
                  </div>
                  <div className="ml-auto flex items-end gap-1">
-                   <span className={`text-4xl font-black ${compRes && myScore >= compScore ? 'text-zinc-900' : 'text-slate-800'}`}>{myScore}</span>
-                   <span className="text-slate-400 font-mono text-xs mb-1">/100</span>
+                   <span className="text-4xl font-black text-white">{myScore}</span>
+                   <span className="text-zinc-400 font-mono text-xs mb-1">/100</span>
                  </div>
                </div>
 
@@ -223,13 +222,13 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                </div>
 
                {/* Target Donut Chart */}
-               <div className="bg-white dark:bg-[#171A18] border border-slate-100 dark:border-[#272B28] shadow-sm rounded-xl p-8 h-[400px] relative transition-all hover:bg-slate-50/50 dark:hover:bg-[#1c201d]">
+               <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 sm:p-8 h-[400px] relative transition-all">
                   <div className="flex justify-between items-center mb-6">
-                    <div className="text-[10px] text-slate-400 dark:text-[#9AA3A0] uppercase tracking-widest font-bold">Score Breakdown</div>
-                    <div className="flex gap-2 text-[8px] text-slate-400 dark:text-[#9AA3A0] font-bold uppercase">
-                       <div className="flex items-center gap-1"><div className="w-1.5 h-1.5 rounded-full bg-green-400"></div> Good</div>
-                       <div className="flex items-center gap-1"><div className="w-1.5 h-1.5 rounded-full bg-yellow-400"></div> Warning</div>
-                       <div className="flex items-center gap-1"><div className="w-1.5 h-1.5 rounded-full bg-red-400"></div> Critical</div>
+                    <div className="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">Score Breakdown</div>
+                    <div className="flex gap-2 text-[8px] text-zinc-400 font-bold uppercase">
+                       <div className="flex items-center gap-1"><div className="w-1.5 h-1.5 rounded-full bg-white"></div> Good</div>
+                       <div className="flex items-center gap-1"><div className="w-1.5 h-1.5 rounded-full bg-zinc-400"></div> Warning</div>
+                       <div className="flex items-center gap-1"><div className="w-1.5 h-1.5 rounded-full bg-rose-400"></div> Critical</div>
                     </div>
                   </div>
                   <DonutChart score={myScore} data={myRes} metrics={myMetrics} />
@@ -259,7 +258,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                  </div>
                  
                  <div className="bg-slate-50 border border-slate-100 p-6 h-[250px] flex items-center justify-center">
-                    <div className="font-mono text-xs text-slate-800/20">Competitor history is hidden to focus on your migration.</div>
+                    <div className="font-mono text-xs text-white/20">Competitor history is hidden to focus on your migration.</div>
                  </div>
                </div>
             )}
@@ -276,7 +275,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
             {bots.map(bot => {
               const info = getVisibilityStatus(bot);
               return (
-                <div key={bot} className="bg-white border border-slate-100 shadow-sm rounded-xl border border-slate-100 p-6 relative overflow-hidden">
+                <div key={bot} className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 relative overflow-hidden">
                    <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold mb-4">{botMap[bot]}</div>
                    <div className="flex items-center gap-3">
                      <div className={`text-xl font-bold ${
@@ -316,7 +315,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
               const descColor = descStatus === 'Optimal' ? 'text-zinc-900 border-green-500/20 bg-green-500/10' : descStatus === 'Missing' ? 'text-rose-600 border-red-500/20 bg-red-500/10' : 'text-amber-600 border-yellow-500/20 bg-yellow-500/10';
 
               return (
-                <div className="bg-white border border-slate-100 shadow-sm rounded-xl border border-slate-100 p-6 space-y-6 rounded-lg">
+                <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 space-y-6 rounded-lg">
                   <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Meta Content Checks</div>
                   
                   <div className="space-y-4">
@@ -328,7 +327,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                           {titleLen} CH ({titleStatus})
                         </span>
                       </div>
-                      <div className="text-xs font-bold text-slate-800 truncate bg-slate-100/50 px-3 py-2.5 border border-slate-100 rounded">
+                      <div className="text-xs font-bold text-white truncate bg-slate-100/50 px-3 py-2.5 border border-slate-100 rounded">
                         {seo_res.title || "No Title Detected"}
                       </div>
                       {seo_res.title && (
@@ -367,7 +366,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
             })()}
 
             {/* Structure & Search parameters */}
-            <div className="bg-white border border-slate-100 shadow-sm rounded-xl border border-slate-100 p-6 space-y-4 rounded-lg">
+            <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 space-y-4 rounded-lg">
               <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Indexing & Signals</div>
               <div className="space-y-3 pt-2">
                 
@@ -399,7 +398,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                     <Globe size={14} className="text-purple-400" />
                     <span className="text-slate-550">Sitemap Pages</span>
                   </div>
-                  <span className="text-slate-800 font-mono font-bold text-xs bg-slate-50 px-2.5 py-0.5 rounded border border-slate-250">
+                  <span className="text-white font-mono font-bold text-xs bg-slate-50 px-2.5 py-0.5 rounded border border-slate-250">
                     {seo_res.sitemap_count || 0} pages
                   </span>
                 </div>
@@ -419,7 +418,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
             </div>
 
             {/* Keyword Density List */}
-            <div className="bg-white border border-slate-100 shadow-sm rounded-xl border border-slate-100 p-6 space-y-4 rounded-lg">
+            <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 space-y-4 rounded-lg">
               <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Keyword Optimization</div>
               <div className="space-y-3 pt-2">
                 {seo_res.keyword_density && seo_res.keyword_density.length > 0 ? (
@@ -467,7 +466,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
               const ragScore = Math.min(100, Math.round((hasCleanHeaders ? 50 : 20) + (keywordCount > 5 ? 30 : keywordCount * 6) + (seo_res.description ? 20 : 0)));
               
               return (
-                <div className="bg-white border border-slate-100 shadow-sm rounded-xl border border-slate-100 p-6 space-y-6 rounded-lg">
+                <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 space-y-6 rounded-lg">
                   <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold flex justify-between items-center">
                     <span>RAG & Chunking Score</span>
                     <span className="text-indigo-600 font-mono font-bold text-xs">{ragScore}% Efficiency</span>
@@ -489,7 +488,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                     <div className="space-y-1 border-t border-slate-100 pt-3">
                       <div className="flex justify-between items-center text-xs text-slate-550">
                         <span>Paragraph Keyword Density</span>
-                        <span className="text-slate-800 font-mono font-bold">{keywordCount} distinct tags</span>
+                        <span className="text-white font-mono font-bold">{keywordCount} distinct tags</span>
                       </div>
                       <div className="h-1 bg-slate-50 rounded-full overflow-hidden w-full">
                         <div className="h-full bg-blue-500 transition-all duration-500" style={{ width: `${Math.min(100, (keywordCount / 10) * 100)}%` }}></div>
@@ -520,7 +519,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
               const negSentiment = 100 - posSentiment - neutSentiment;
 
               return (
-                <div className="bg-white border border-slate-100 shadow-sm rounded-xl border border-slate-100 p-6 space-y-6 rounded-lg">
+                <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 space-y-6 rounded-lg">
                   <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Conversational Brand Sentiment</div>
                   
                   <div className="space-y-4">
@@ -567,7 +566,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
               const compSOVRank = compRes ? (compScore > 80 ? 1 : compScore > 65 ? 2 : 4) : 3;
 
               return (
-                <div className="bg-white border border-slate-100 shadow-sm rounded-xl border border-slate-100 p-6 space-y-5 rounded-lg">
+                <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 space-y-5 rounded-lg">
                   <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">AI Chatbot Recommendation Rank</div>
                   
                   <div className="space-y-3 pt-1">
@@ -600,7 +599,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
 
         {/* Section 3: Priority Actions */}
         <div id="actions" className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-8 border-t border-slate-250 scroll-mt-24">
-           <div className="lg:col-span-2 bg-white border border-slate-100 shadow-sm rounded-xl border border-slate-100 p-8">
+           <div className="lg:col-span-2 bg-white/5 border border-white/10 shadow-xl rounded-2xl p-8">
               <h3 className="text-xl font-medium mb-6 flex items-center gap-2 relative"><Code size={20} className="text-blue-500"/> Priority Action Queue</h3>
               <div className="space-y-4">
                  {(() => {
@@ -725,7 +724,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                                 {freeLocked.slice(0, 3).map((action, idx) => (
                                   <div key={idx} className="py-4 border-b border-slate-100 -mx-4 px-4 flex justify-between items-center">
                                     <div>
-                                      <div className="font-medium text-sm text-slate-800">{action.title}</div>
+                                      <div className="font-medium text-sm text-white">{action.title}</div>
                                       <div className="text-[10px] text-slate-400 mt-1">{action.detail}</div>
                                     </div>
                                     <span className="px-3 py-1 bg-slate-200 text-slate-400 rounded text-[9px] uppercase font-bold">Locked</span>
@@ -738,7 +737,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                                 <div className="w-10 h-10 rounded-full bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-900 mb-2 shadow-sm">
                                   <span className="text-lg">🔒</span>
                                 </div>
-                                <h4 className="text-slate-800 font-bold text-base tracking-tight mb-1">
+                                <h4 className="text-white font-bold text-base tracking-tight mb-1">
                                   {freeLocked.length} More Priority Recommendations Hidden
                                 </h4>
                                 <p className="text-slate-500 text-xs max-w-md mx-auto mb-4">
@@ -773,7 +772,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                         {allActions.length > 5 && (
                           <button 
                             onClick={() => setShowAllActions(!showAllActions)}
-                            className="w-full py-4 border-t border-slate-100 text-[10px] uppercase tracking-widest font-bold text-slate-400 hover:text-slate-800 transition-colors cursor-pointer"
+                            className="w-full py-4 border-t border-slate-100 text-[10px] uppercase tracking-widest font-bold text-slate-400 hover:text-white transition-colors cursor-pointer"
                           >
                             {showAllActions ? "↑ Show Less" : `↓ Show ${allActions.length - 5} More Fixes`}
                           </button>
@@ -784,7 +783,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
               </div>
            </div>
            
-           <div className="bg-white border border-slate-100 shadow-sm rounded-xl border border-slate-100 p-8">
+           <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-8">
               <h3 className="text-xl font-medium mb-6 flex items-center gap-2"><FileJson size={20} className="text-indigo-600"/> Robots.txt</h3>
               <pre className="font-mono text-[10px] text-zinc-900/80 bg-black p-4 border border-slate-100 overflow-auto h-[250px]">
 {myRes.geo_results?.robots_analysis?.content || 'User-agent: *\nDisallow: /admin\nAllow: /'}
@@ -862,7 +861,7 @@ function DonutChart({ score, data, metrics }: any) {
         </PieChart>
       </ResponsiveContainer>
       <div className="absolute flex flex-col items-center justify-center pointer-events-none mt-2">
-        <span className="text-5xl font-black text-slate-800 dark:text-[#EDEFEC]">{overallGrade}</span>
+        <span className="text-5xl font-black text-white dark:text-[#EDEFEC]">{overallGrade}</span>
         <span className="text-[10px] text-slate-400 dark:text-[#9AA3A0] uppercase tracking-widest font-bold mt-1">Grade</span>
       </div>
     </div>
@@ -871,9 +870,9 @@ function DonutChart({ score, data, metrics }: any) {
 
 function SplitMetricCard({ title, value, isWinner }: any) {
   return (
-    <div className={`bg-white border border-slate-100 shadow-sm rounded-xl border ${isWinner ? 'border-emerald-250 bg-zinc-100/50' : 'border-slate-100'} p-4`}>
-      <div className="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-2">{title}</div>
-      <div className={`text-2xl font-bold ${isWinner ? 'text-zinc-900' : 'text-slate-800'}`}>{value}</div>
+    <div className={`bg-white/5 border border-white/10 rounded-2xl ${isWinner ? 'border-white/30 bg-white/10' : ''} p-4 text-white`}>
+      <div className="text-[10px] uppercase tracking-widest text-zinc-400 font-bold mb-2">{title}</div>
+      <div className="text-2xl font-bold text-white">{value}</div>
     </div>
   );
 }
@@ -949,7 +948,7 @@ function ActionRow({ url, title, detail, type, priority }: any) {
   return (
     <div className="py-4 border-b border-slate-100 last:border-0 hover:bg-slate-50/30 -mx-4 px-4 transition-all">
       <div className="flex justify-between items-start mb-2">
-         <div className="font-medium text-sm text-slate-800">{title}</div>
+         <div className="font-medium text-sm text-white">{title}</div>
          <div className="flex gap-2">
             <span className="px-2 py-0.5 text-[8px] font-bold uppercase tracking-widest text-slate-400 border border-slate-250">{type}</span>
             <span className={`px-2 py-0.5 text-[8px] font-bold uppercase tracking-widest border ${pColor}`}>{priority}</span>
@@ -960,27 +959,27 @@ function ActionRow({ url, title, detail, type, priority }: any) {
         <button 
           onClick={handleGenerate} 
           disabled={fixState === 'loading'}
-          className={`text-[9px] uppercase tracking-[0.2em] font-black px-4 py-2 border rounded transition-all flex flex-row items-center gap-2 whitespace-nowrap shadow-md cursor-pointer ${
+          className={`text-[9px] uppercase tracking-[0.2em] font-semibold px-4 py-2 border rounded-full transition-all flex flex-row items-center gap-2 whitespace-nowrap shadow-md cursor-pointer ${
             fixState === 'loading' 
-              ? 'bg-slate-50 text-slate-400 border-slate-200 cursor-wait' 
+              ? 'bg-white/5 text-zinc-400 border-white/10 cursor-wait' 
               : fixState === 'done'
-              ? 'bg-zinc-100 text-zinc-900 border-zinc-400 hover:bg-zinc-100'
-              : 'bg-white border-zinc-200 text-zinc-900 hover:bg-zinc-100 hover:border-zinc-400 active:scale-95'
+              ? 'bg-white text-black border-white'
+              : 'bg-white border-white text-black hover:bg-zinc-200 active:scale-95'
           }`}
         >
           {fixState === 'loading' ? (
             <>
-              <div className="animate-[spin_2s_linear_infinite]"><Hourglass size={12} className="text-zinc-900" /></div>
+              <div className="animate-[spin_2s_linear_infinite]"><Hourglass size={12} className="text-zinc-400" /></div>
               <span>Thinking...</span>
             </>
           ) : fixState === 'done' ? (
             <>
-              <Check size={12} className="text-zinc-900" />
+              <Check size={12} className="text-black" />
               <span>Fix Generated (Toggle)</span>
             </>
           ) : (
             <>
-              <Zap size={11} className="text-zinc-900" />
+              <Zap size={11} className="text-black" />
               <span>Fix Now</span>
             </>
           )}
@@ -988,14 +987,14 @@ function ActionRow({ url, title, detail, type, priority }: any) {
       </div>
 
       {fixState === 'done' && (
-        <div className="mt-6 bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl relative group/fix animate-in fade-in slide-in-from-top-2 duration-300">
-          <div className="px-5 py-3 border-b border-slate-800 bg-slate-950 flex items-center justify-between">
-             <span className="text-[10px] uppercase tracking-widest font-bold text-zinc-300 font-mono flex items-center gap-2">
-               <Zap size={13} className="text-zinc-300" /> AI Implementation Guide
+        <div className="mt-6 bg-zinc-950/90 border border-white/15 rounded-2xl overflow-hidden shadow-2xl relative group/fix animate-in fade-in slide-in-from-top-2 duration-300">
+          <div className="px-5 py-3 border-b border-white/10 bg-black/60 flex items-center justify-between">
+             <span className="text-[10px] uppercase tracking-widest font-bold text-white font-mono flex items-center gap-2">
+               <Zap size={13} className="text-white" /> AI Implementation Guide
              </span>
-             <span className="text-[9px] uppercase tracking-wider text-slate-400 font-mono">Tailored for {url}</span>
+             <span className="text-[9px] uppercase tracking-wider text-zinc-400 font-mono">Tailored for {url}</span>
           </div>
-          <div className="p-6 text-[13px] text-slate-200 prose prose-invert prose-emerald max-w-none prose-pre:bg-slate-950 prose-pre:border prose-pre:border-slate-800 prose-pre:rounded-lg prose-pre:p-0 leading-relaxed">
+          <div className="p-6 text-[13px] text-zinc-200 prose prose-invert max-w-none prose-pre:bg-black/80 prose-pre:border prose-pre:border-white/15 prose-pre:rounded-xl prose-pre:p-0 leading-relaxed">
             <ReactMarkdown
               components={{
                 code({ node, inline, className, children, ...props }: any) {

@@ -42,14 +42,14 @@ export default function InteractiveBackground() {
   }, [animationsEnabled]);
 
   if (!animationsEnabled) {
-    return <div className="fixed inset-0 z-[-1] bg-slate-50 dark:bg-[#101211] transition-colors" />;
+    return <div className="fixed inset-0 z-[-1] bg-black transition-colors" />;
   }
 
   return (
-    <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none bg-gradient-to-b from-sky-100 via-sky-50 to-white dark:from-[#101211] dark:via-[#101211] dark:to-[#171A18] transition-colors duration-300">
+    <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none bg-black transition-colors duration-300">
       {/* Premium dotted grid overlay */}
       <div
-        className="absolute inset-0 opacity-[0.12] dark:opacity-[0.05] text-slate-900 dark:text-white"
+        className="absolute inset-0 opacity-[0.05] text-white"
         style={{
           backgroundImage: "radial-gradient(circle, currentColor 1px, transparent 1px)",
           backgroundSize: "22px 22px",
@@ -59,9 +59,9 @@ export default function InteractiveBackground() {
       {/* Hardware-Accelerated Mouse Glow */}
       <div 
         ref={glowRef}
-        className="absolute rounded-full pointer-events-none will-change-transform opacity-60 dark:opacity-40"
+        className="absolute rounded-full pointer-events-none will-change-transform opacity-30"
         style={{
-          background: 'radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(99, 102, 241, 0.15) 35%, rgba(249, 115, 22, 0.05) 60%, transparent 75%)',
+          background: 'radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(120, 120, 120, 0.08) 35%, transparent 70%)',
           width: '500px',
           height: '500px',
           left: 0,
@@ -71,13 +71,13 @@ export default function InteractiveBackground() {
 
       {/* Static Ambient Atmospheric Glows */}
       <div 
-        className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-indigo-300/20 dark:bg-zinc-900/20 blur-3xl pointer-events-none"
+        className="absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-white/5 blur-3xl pointer-events-none"
       />
       <div 
-        className="absolute top-40 right-0 w-[380px] h-[380px] rounded-full bg-emerald-300/20 dark:bg-emerald-900/15 blur-3xl pointer-events-none"
+        className="absolute top-40 right-0 w-[380px] h-[380px] rounded-full bg-white/5 blur-3xl pointer-events-none"
       />
       <div 
-        className="absolute top-10 left-1/2 -translate-x-1/2 w-[500px] h-[300px] rounded-full bg-orange-200/20 dark:bg-[#12241A]/30 blur-3xl pointer-events-none"
+        className="absolute top-10 left-1/2 -translate-x-1/2 w-[500px] h-[300px] rounded-full bg-zinc-800/20 blur-3xl pointer-events-none"
       />
     </div>
   );

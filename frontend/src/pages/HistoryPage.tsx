@@ -118,31 +118,31 @@ export default function HistoryPage() {
   }
 
   return (
-    <div className="p-10 max-w-[1200px] mx-auto space-y-10 text-slate-800">
+    <div className="p-6 sm:p-10 max-w-[1240px] mx-auto space-y-8 text-white">
       
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 pb-4 border-b border-slate-200/50">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 pb-4 border-b border-white/10">
         <div>
-          <h1 className="text-3xl font-bold text-slate-800 mb-2 flex items-center gap-3">
-            <History className="text-indigo-600" /> Audit History
+          <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
+            <History className="text-white" /> Audit History
           </h1>
-          <p className="text-slate-500 text-sm">Review your previous technical SEO and AI visibility audits.</p>
+          <p className="text-zinc-400 text-sm">Review your previous technical SEO and AI visibility audits.</p>
         </div>
         
         <div className="flex gap-4 w-full md:w-auto">
           <div className="relative flex-1 md:w-64">
-            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
+            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" size={16} />
             <input 
               type="text" 
               placeholder="Search URLs..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-white border border-slate-200 pl-10 pr-4 py-2 rounded-xl focus:outline-none focus:border-indigo-500 text-sm text-slate-800 placeholder-slate-300 transition-all shadow-sm font-medium"
+              className="w-full bg-white/5 border border-white/15 pl-10 pr-4 py-2 rounded-xl focus:outline-none focus:border-white/50 text-sm text-white placeholder-zinc-500 transition-all font-medium"
             />
           </div>
           {history.length > 0 && (
             <button 
               onClick={clearHistory}
-              className="px-4 py-2 text-[10px] uppercase font-bold text-rose-500 hover:text-rose-600 transition-colors cursor-pointer"
+              className="px-4 py-2 text-[10px] uppercase font-bold text-rose-400 hover:text-rose-300 transition-colors cursor-pointer"
             >
               Clear All
             </button>
@@ -151,22 +151,22 @@ export default function HistoryPage() {
       </div>
 
       {filteredHistory.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4">
+        <div className="grid grid-cols-1 gap-3 sm:gap-4">
           {filteredHistory.map((item) => (
             <div 
               key={item.id} 
-              className="bg-white border border-slate-100 p-6 hover:shadow-md transition-all group relative overflow-hidden flex flex-col md:flex-row justify-between items-center gap-6 rounded-2xl shadow-sm"
+              className="bg-black/50 backdrop-blur-xl border border-white/10 p-5 sm:p-6 hover:border-white/25 transition-all group relative overflow-hidden flex flex-col md:flex-row justify-between items-center gap-6 rounded-2xl shadow-xl"
             >
-              <div className="flex items-center gap-4 flex-1">
-                <div className="w-12 h-12 bg-slate-50 border border-slate-150 rounded-xl flex items-center justify-center text-slate-400 group-hover:text-zinc-900 transition-colors">
+              <div className="flex items-center gap-4 flex-1 w-full min-w-0">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-zinc-400 group-hover:text-white transition-colors shrink-0">
                   <Globe size={20} />
                 </div>
-                <div className="truncate max-w-sm">
-                  <div className="text-slate-800 font-bold text-sm tracking-tight truncate">{item.url}</div>
-                  <div className="flex items-center gap-3 mt-1.5 font-mono text-[9px] uppercase tracking-widest text-slate-400">
+                <div className="truncate flex-1 min-w-0">
+                  <div className="text-white font-bold text-sm tracking-tight truncate">{item.url}</div>
+                  <div className="flex items-center gap-3 mt-1.5 font-mono text-[9px] uppercase tracking-widest text-zinc-400">
                     <span className="flex items-center gap-1.5"><Calendar size={10} /> {new Date(item.date).toLocaleDateString()}</span>
-                    <span className="w-1 h-1 rounded-full bg-slate-200"></span>
-                    <span className={`${item.score > 80 ? 'text-zinc-900' : 'text-amber-600'}`}>Score: {item.score}</span>
+                    <span className="w-1 h-1 rounded-full bg-white/20"></span>
+                    <span className="text-white">Score: {item.score}</span>
                   </div>
                 </div>
               </div>
@@ -174,25 +174,27 @@ export default function HistoryPage() {
               <div className="flex items-center gap-6 w-full md:w-auto justify-between md:justify-end">
                 {/* Score bar */}
                 <div className="flex items-center gap-2">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold border ${item.score > 80 ? 'border-emerald-250 text-zinc-900 bg-zinc-100' : 'border-amber-250 text-amber-700 bg-amber-50'}`}>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold border ${
+                    item.score > 80 ? 'border-white/30 text-white bg-white/10' : 'border-zinc-700 text-zinc-300 bg-white/5'
+                  }`}>
                     {item.score}
                   </div>
-                  <div className="h-1.5 w-16 bg-slate-100 rounded-full overflow-hidden">
-                     <div className={`h-full ${item.score > 80 ? 'bg-zinc-900' : 'bg-amber-500'}`} style={{ width: `${item.score}%` }}></div>
+                  <div className="h-1.5 w-16 bg-white/10 rounded-full overflow-hidden">
+                     <div className="h-full bg-white" style={{ width: `${item.score}%` }}></div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <button 
                     onClick={() => setActiveReport(item)}
-                    className="px-4 py-2 border border-slate-200 bg-slate-50 text-slate-700 text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 border border-white/15 bg-white/5 text-white text-xs font-semibold rounded-full hover:bg-white hover:text-black transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     View Report <ChevronRight size={14} />
                   </button>
                   
                   <button 
                     onClick={() => deleteItem(item.id)}
-                    className="p-2 text-slate-300 hover:text-rose-600 transition-colors rounded-lg hover:bg-rose-50 cursor-pointer"
+                    className="p-2 text-zinc-400 hover:text-rose-400 transition-colors rounded-lg hover:bg-white/5 cursor-pointer"
                     title="Delete Scan"
                   >
                     <Trash2 size={16} />
@@ -203,12 +205,12 @@ export default function HistoryPage() {
           ))}
         </div>
       ) : (
-        <div className="bg-white border border-slate-150 p-12 text-center rounded-2xl shadow-sm">
-          <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-300">
+        <div className="bg-black/50 backdrop-blur-xl border border-white/10 p-12 text-center rounded-2xl shadow-xl">
+          <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4 text-zinc-400">
             <History size={24} />
           </div>
-          <h3 className="text-slate-600 font-semibold mb-1">History is empty</h3>
-          <p className="text-slate-400 text-xs">Run a new scan in the command center to start populating your report archive.</p>
+          <h3 className="text-white font-semibold mb-1">History is empty</h3>
+          <p className="text-zinc-400 text-xs">Run a new scan in the command center to start populating your report archive.</p>
         </div>
       )}
     </div>

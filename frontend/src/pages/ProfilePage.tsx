@@ -130,27 +130,27 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="p-10 max-w-[800px] mx-auto min-h-[85vh] flex flex-col justify-center animate-page-in text-slate-800 bg-transparent">
-      <div className="mb-10 pb-4 border-b border-slate-200/50">
-        <h1 className="text-3xl font-bold text-slate-800 mb-2 tracking-tight">Profile Settings</h1>
-        <p className="text-slate-500 text-sm">Configure your search analyst identity and dashboard preferences.</p>
+    <div className="p-6 sm:p-10 max-w-[840px] mx-auto min-h-[85vh] flex flex-col justify-center animate-page-in text-white bg-transparent">
+      <div className="mb-8 pb-4 border-b border-white/10">
+        <h1 className="text-3xl font-bold text-white mb-2 tracking-tight">Profile Settings</h1>
+        <p className="text-zinc-400 text-sm">Configure your search analyst identity and dashboard preferences.</p>
       </div>
 
-      <div className="space-y-8">
+      <div className="space-y-6 sm:space-y-8">
         
         {/* Identity & Role Details */}
-        <div className="bg-white border border-slate-100 p-8 rounded-2xl shadow-sm space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div className="bg-black/50 backdrop-blur-xl border border-white/10 p-6 sm:p-8 rounded-2xl shadow-xl space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
             <div>
-              <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
-                <User size={16} className="text-indigo-600" /> Identity & Role
+              <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <User size={16} className="text-white" /> Identity & Role
               </h3>
-              <p className="text-slate-500 text-xs mt-1">Configure your public analyst name and professional designation.</p>
+              <p className="text-zinc-400 text-xs mt-1">Configure your public analyst name and professional designation.</p>
             </div>
             {isLoaded && user && (
               <button 
                 onClick={handleSignOut}
-                className="self-start sm:self-auto px-4 py-2 bg-rose-50 border border-rose-100 hover:bg-rose-100 text-rose-600 font-bold uppercase tracking-wider text-[10px] rounded-lg transition-colors cursor-pointer flex items-center gap-1.5"
+                className="self-start sm:self-auto px-4 py-1.5 bg-white/10 border border-white/15 hover:bg-white/20 text-zinc-300 hover:text-white font-semibold uppercase tracking-wider text-[10px] rounded-full transition-all cursor-pointer flex items-center gap-1.5"
                 title="Sign out of your account"
               >
                 <LogOut size={12} /> Sign Out
@@ -158,29 +158,29 @@ export default function ProfilePage() {
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             <div className="space-y-2">
-              <label className="text-[10px] uppercase tracking-wider font-bold text-slate-400 flex items-center gap-1.5">
-                <User size={12} className="text-slate-400" /> Username
+              <label className="text-[10px] uppercase tracking-wider font-bold text-zinc-400 flex items-center gap-1.5">
+                <User size={12} className="text-zinc-400" /> Username
               </label>
               <input 
                 type="text" 
                 value={userName} 
                 onChange={(e) => setUserName(e.target.value)} 
-                className="w-full bg-slate-50 border border-slate-200 p-3.5 rounded-xl text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:bg-white transition-all font-medium"
+                className="w-full bg-white/5 border border-white/15 p-3 sm:p-3.5 rounded-xl text-sm text-white focus:outline-none focus:border-white/50 transition-all font-medium"
                 placeholder="Explorer"
                 maxLength={30}
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] uppercase tracking-wider font-bold text-slate-400 flex items-center gap-1.5">
-                <Briefcase size={12} className="text-slate-400" /> Designation / Role
+              <label className="text-[10px] uppercase tracking-wider font-bold text-zinc-400 flex items-center gap-1.5">
+                <Briefcase size={12} className="text-zinc-400" /> Designation / Role
               </label>
               <select 
                 value={userRole} 
                 onChange={(e) => setUserRole(e.target.value)} 
-                className="w-full bg-slate-50 border border-slate-200 p-3.5 rounded-xl text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:bg-white transition-all cursor-pointer font-medium"
+                className="w-full bg-zinc-900 border border-white/15 p-3 sm:p-3.5 rounded-xl text-sm text-white focus:outline-none focus:border-white/50 transition-all cursor-pointer font-medium"
               >
                 <option value="SEO Specialist">SEO Specialist</option>
                 <option value="Product Manager">Product Manager</option>
@@ -195,32 +195,26 @@ export default function ProfilePage() {
         </div>
 
         {/* Search Insights & Stats */}
-        <div className="bg-white border border-slate-100 p-8 rounded-2xl shadow-sm space-y-6">
+        <div className="bg-black/50 backdrop-blur-xl border border-white/10 p-6 sm:p-8 rounded-2xl shadow-xl space-y-6">
           <div>
-            <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider">Search Insights & Stats</h3>
-            <p className="text-slate-500 text-xs mt-1">Real-time status of your scanning agent and API quotas.</p>
+            <h3 className="text-sm font-bold text-white uppercase tracking-wider">Search Insights & Stats</h3>
+            <p className="text-zinc-400 text-xs mt-1">Real-time status of your scanning agent and API quotas.</p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="bg-slate-50 border border-slate-100 p-4 rounded-xl">
-              <div className="text-[10px] uppercase tracking-wider font-bold text-slate-400">Total Audits</div>
-              <div className="text-xl font-bold text-slate-800 mt-1">{totalAudits}</div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
+              <div className="text-[10px] uppercase tracking-wider font-bold text-zinc-400">Total Audits</div>
+              <div className="text-xl font-bold text-white mt-1">{totalAudits}</div>
             </div>
-            <div className="bg-slate-50 border border-slate-100 p-4 rounded-xl">
-              <div className="text-[10px] uppercase tracking-wider font-bold text-slate-400">API Status</div>
-              <div className="text-xl font-bold text-zinc-900 mt-1 flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-zinc-900 animate-pulse"></span> Active
+            <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
+              <div className="text-[10px] uppercase tracking-wider font-bold text-zinc-400">API Status</div>
+              <div className="text-xl font-bold text-white mt-1 flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span> Active
               </div>
             </div>
-            <div className="bg-slate-50 border border-slate-100 p-4 rounded-xl">
-              <div className="text-[10px] uppercase tracking-wider font-bold text-slate-400">Tier</div>
-              <div className={`text-xl font-bold mt-1 ${
-                isLoaded && user && (user.publicMetadata as any)?.plan === 'agency'
-                  ? 'text-indigo-600 dark:text-indigo-400'
-                  : isLoaded && user && (user.publicMetadata as any)?.plan === 'pro'
-                  ? 'text-zinc-900 dark:text-zinc-300'
-                  : 'text-slate-600 dark:text-[#9AA3A0]'
-              }`}>
+            <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
+              <div className="text-[10px] uppercase tracking-wider font-bold text-zinc-400">Tier</div>
+              <div className="text-xl font-bold mt-1 text-white">
                 {isLoaded && user && (user.publicMetadata as any)?.plan === 'agency' 
                   ? 'Agency Tier' 
                   : isLoaded && user && (user.publicMetadata as any)?.plan === 'pro' 
@@ -228,21 +222,21 @@ export default function ProfilePage() {
                   : 'Free Tier'}
               </div>
             </div>
-            <div className="bg-slate-50 border border-slate-100 p-4 rounded-xl">
-              <div className="text-[10px] uppercase tracking-wider font-bold text-slate-400">Node</div>
-              <div className="text-xl font-bold text-slate-650 mt-1">Edge</div>
+            <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
+              <div className="text-[10px] uppercase tracking-wider font-bold text-zinc-400">Node</div>
+              <div className="text-xl font-bold text-zinc-300 mt-1">Edge</div>
             </div>
           </div>
         </div>
 
         {/* Avatar Customization */}
-        <div className="bg-white border border-slate-100 p-8 rounded-2xl shadow-sm space-y-6">
+        <div className="bg-black/50 backdrop-blur-xl border border-white/10 p-6 sm:p-8 rounded-2xl shadow-xl space-y-6">
           <div>
-            <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider">Select Avatar</h3>
-            <p className="text-slate-500 text-xs mt-1">Choose a premium identity to represent your account on the edge network.</p>
+            <h3 className="text-sm font-bold text-white uppercase tracking-wider">Select Avatar</h3>
+            <p className="text-zinc-400 text-xs mt-1">Choose a premium identity to represent your account on the edge network.</p>
           </div>
 
-          <div className="grid grid-cols-3 sm:grid-cols-7 gap-4">
+          <div className="grid grid-cols-3 sm:grid-cols-7 gap-3 sm:gap-4">
             {(isLoaded && user 
               ? [{ id: 'clerk', url: user.imageUrl, label: 'Google Account' }, ...AVATAR_PRESETS] 
               : AVATAR_PRESETS
@@ -254,19 +248,19 @@ export default function ProfilePage() {
                   onClick={() => setUserAvatar(preset.url)}
                   className={`relative p-2 rounded-xl border cursor-pointer transition-all flex flex-col items-center gap-2 group ${
                     isSelected 
-                      ? 'border-indigo-500 bg-indigo-50/30' 
-                      : 'border-slate-100 bg-slate-50/50 hover:border-slate-300'
+                      ? 'border-white bg-white/20' 
+                      : 'border-white/10 bg-white/5 hover:border-white/30'
                   }`}
                 >
-                  <div className="w-12 h-12 rounded-full overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center relative">
+                  <div className="w-12 h-12 rounded-full overflow-hidden bg-white/10 border border-white/15 flex items-center justify-center relative">
                     <img src={preset.url} alt={preset.label} className="w-full h-full object-cover" />
                     {isSelected && (
-                      <div className="absolute inset-0 bg-indigo-600/80 flex items-center justify-center">
-                        <Check size={16} className="text-white font-black" />
+                      <div className="absolute inset-0 bg-white/40 flex items-center justify-center">
+                        <Check size={16} className="text-black font-black" />
                       </div>
                     )}
                   </div>
-                  <span className="text-[9px] uppercase tracking-wider font-bold text-slate-400 group-hover:text-slate-700 transition-colors truncate max-w-full text-center">
+                  <span className="text-[9px] uppercase tracking-wider font-bold text-zinc-400 group-hover:text-zinc-200 transition-colors truncate max-w-full text-center">
                     {preset.label}
                   </span>
                 </div>
@@ -279,10 +273,10 @@ export default function ProfilePage() {
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="text-xs">
             {saveStatus && (
-              <div className={`flex items-center gap-2 font-bold px-3 py-1.5 rounded ${
+              <div className={`flex items-center gap-2 font-semibold px-3.5 py-2 rounded-full ${
                 saveStatus.includes('successfully') || saveStatus.includes('validation')
-                  ? 'text-zinc-900 bg-zinc-100 border border-zinc-200' 
-                  : 'text-rose-700 bg-rose-50 border border-rose-200'
+                  ? 'text-white bg-white/10 border border-white/20' 
+                  : 'text-rose-400 bg-rose-500/10 border border-rose-500/20'
               }`}>
                 <ShieldAlert size={14} />
                 {saveStatus}
@@ -292,7 +286,7 @@ export default function ProfilePage() {
 
           <button 
             onClick={handleSave} 
-            className="w-full sm:w-auto px-8 py-3.5 bg-slate-800 hover:bg-slate-700 text-white font-bold uppercase tracking-widest text-[10px] rounded-xl transition-all shadow-md active:scale-95 cursor-pointer"
+            className="w-full sm:w-auto px-8 py-3 bg-white hover:bg-zinc-200 text-black font-semibold uppercase tracking-wider text-xs rounded-full transition-all shadow-lg active:scale-95 cursor-pointer"
           >
             Save Profile
           </button>

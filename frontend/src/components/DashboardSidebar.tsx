@@ -1,16 +1,15 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Logo from './Logo';
-import { 
-  LayoutDashboard, 
-  Search, 
-  History, 
-  Zap, 
+import {
+  LayoutDashboard,
+  Search,
+  History,
+  Zap,
   User,
-  CreditCard
+  CreditCard,
 } from 'lucide-react';
 import { useUser } from '@clerk/clerk-react';
-import { ThemeToggle } from '../context/ThemeContext';
 
 export default function DashboardSidebar() {
   const location = useLocation();
@@ -35,55 +34,54 @@ export default function DashboardSidebar() {
     return () => window.removeEventListener('profile-updated', loadProfile);
   }, []);
 
-  // Use Clerk user details if signed in, fallback to local settings
-  const displayName = isLoaded && user 
-    ? (user.firstName || user.fullName || 'User') 
+  const displayName = isLoaded && user
+    ? (user.firstName || user.fullName || 'User')
     : (userName === 'Joestar' || userName === 'Explorer' ? 'Explorer' : userName);
 
-  const displayEmail = isLoaded && user 
-    ? (user.primaryEmailAddress?.emailAddress || 'SEO Specialist') 
+  const displayEmail = isLoaded && user
+    ? (user.primaryEmailAddress?.emailAddress || 'SEO Specialist')
     : userRole;
 
   const displayAvatar = isLoaded && user && (userAvatar === 'https://api.dicebear.com/7.x/bottts/svg?seed=astronaut' || userAvatar === user.imageUrl)
-    ? (user.imageUrl || userAvatar) 
+    ? (user.imageUrl || userAvatar)
     : userAvatar;
 
   const navItems = [
-    { label: 'Dashboard', icon: <LayoutDashboard size={20} />, href: '/dashboard' },
-    { label: 'New Audit', icon: <Search size={20} />, href: '/dashboard/scan' },
-    { label: 'Audit History', icon: <History size={20} />, href: '/dashboard/history' },
-    { label: 'Compare', icon: <Zap size={20} />, href: '/dashboard/compare' },
-    { label: 'Billing', icon: <CreditCard size={20} />, href: '/dashboard/billing' },
-    { label: 'Profile', icon: <User size={20} />, href: '/dashboard/profile' },
+    { label: 'Dashboard', icon: <LayoutDashboard size={18} />, href: '/dashboard' },
+    { label: 'New Audit', icon: <Search size={18} />, href: '/dashboard/scan' },
+    { label: 'Audit History', icon: <History size={18} />, href: '/dashboard/history' },
+    { label: 'Compare', icon: <Zap size={18} />, href: '/dashboard/compare' },
+    { label: 'Billing', icon: <CreditCard size={18} />, href: '/dashboard/billing' },
+    { label: 'Profile', icon: <User size={18} />, href: '/dashboard/profile' },
   ];
 
   return (
-    <aside className="fixed left-0 top-0 h-screen w-64 bg-white dark:bg-[#171A18] border-r border-slate-100 dark:border-[#272B28] flex flex-col z-50 transition-colors">
+    <aside className="hidden md:flex fixed left-0 top-0 h-screen w-64 bg-black/60 backdrop-blur-xl border-r border-white/15 flex-col z-50 text-white">
       {/* Logo Section */}
-      <div className="p-6 border-b border-slate-100 dark:border-[#272B28]">
+      <div className="p-6 border-b border-white/15">
         <Link to="/" className="flex items-center">
-          <Logo size={20} />
+          <Logo size={22} />
         </Link>
       </div>
 
       {/* Navigation Links */}
-      <nav className="flex-1 py-6 px-4 space-y-2">
+      <nav className="flex-1 py-6 px-4 space-y-1.5">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
           return (
-            <Link 
-              key={item.href} 
+            <Link
+              key={item.href}
               to={item.href}
-              className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all group ${
-                isActive 
-                ? 'bg-zinc-100 dark:bg-zinc-900/40 text-zinc-900 dark:text-zinc-300 font-semibold border-l-4 border-zinc-800 rounded-l-none' 
-                : 'text-slate-500 dark:text-[#9AA3A0] hover:bg-slate-50 dark:hover:bg-[#202421] hover:text-slate-900 dark:hover:text-[#EDEFEC]'
+              className={`flex items-center gap-3 px-4 py-2.5 rounded-full transition-all group ${
+                isActive
+                  ? 'bg-white text-black font-semibold shadow-lg'
+                  : 'text-zinc-400 hover:bg-white/10 hover:text-white'
               }`}
             >
-              <span className={`${isActive ? 'text-zinc-900 dark:text-zinc-300' : 'text-slate-400 dark:text-[#6B726F] group-hover:text-slate-600 dark:group-hover:text-[#EDEFEC]'}`}>
+              <span className={isActive ? 'text-black' : 'text-zinc-400 group-hover:text-white'}>
                 {item.icon}
               </span>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[11px]">
+              <span className="text-[11px] font-semibold uppercase tracking-wider">
                 {item.label}
               </span>
             </Link>
@@ -91,46 +89,32 @@ export default function DashboardSidebar() {
         })}
       </nav>
 
-      {/* Theme Toggle Section */}
-      <div className="px-4 py-3 border-t border-slate-100 dark:border-[#272B28] flex items-center justify-between">
-        <span className="text-[11px] font-semibold text-slate-500 dark:text-[#9AA3A0] uppercase tracking-wider">
-          Appearance
-        </span>
-        <ThemeToggle showLabel={false} />
-      </div>
-
-      {/* User Placeholder & Profile Settings */}
-      <div className="p-4 border-t border-slate-100 dark:border-[#272B28] bg-slate-50/50 dark:bg-[#101211]/50 relative">
+      {/* User Profile Section */}
+      <div className="p-4 border-t border-white/15 bg-black/40 relative">
         <div className="flex items-center justify-between px-2 w-full">
           <div className="flex items-center gap-3 truncate max-w-[170px]">
-            <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-[#272B28] flex items-center justify-center border border-slate-300/50 dark:border-[#33372F] shrink-0 overflow-hidden">
+            <div className="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center border border-white/20 shrink-0 overflow-hidden">
               <img src={displayAvatar} alt="Avatar" className="w-full h-full object-cover" />
             </div>
             <div className="flex flex-col truncate">
               <div className="flex items-center gap-1.5 truncate">
-                <span className="text-xs font-bold text-slate-800 dark:text-[#EDEFEC] truncate">
+                <span className="text-xs font-bold text-white truncate">
                   {displayName}
                 </span>
                 {isLoaded && user && (
-                  <span className={`px-1.5 py-0.5 rounded text-[7px] font-bold uppercase tracking-wider shrink-0 ${
-                    (user.publicMetadata?.plan as string) === 'agency'
-                      ? 'bg-indigo-100 text-indigo-800 border border-indigo-200 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800'
-                      : (user.publicMetadata?.plan as string) === 'pro'
-                      ? 'bg-zinc-100 text-zinc-900 border border-zinc-200 dark:bg-zinc-900 dark:text-zinc-200 dark:border-zinc-700'
-                      : 'bg-slate-100 text-slate-500 border border-slate-200 dark:bg-[#272B28] dark:text-[#9AA3A0] dark:border-[#33372F]'
-                  }`}>
+                  <span className="px-1.5 py-0.5 rounded bg-white/15 text-zinc-200 border border-white/20 text-[7px] font-bold uppercase tracking-wider shrink-0">
                     {(user.publicMetadata?.plan as string) === 'agency' ? 'Agency' : (user.publicMetadata?.plan as string) === 'pro' ? 'Pro' : 'Free'}
                   </span>
                 )}
               </div>
-              <span className="text-[10px] text-slate-500 dark:text-[#6B726F] truncate">
+              <span className="text-[10px] text-zinc-400 truncate">
                 {displayEmail}
               </span>
             </div>
           </div>
-          <Link 
+          <Link
             to="/dashboard/profile"
-            className="text-[9.5px] uppercase tracking-wider font-bold text-indigo-600 dark:text-zinc-300 hover:text-indigo-800 dark:hover:text-zinc-200 transition-colors cursor-pointer shrink-0 ml-2"
+            className="text-[9.5px] uppercase tracking-wider font-bold text-white hover:text-zinc-300 transition-colors cursor-pointer shrink-0 ml-2"
           >
             Edit
           </Link>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import AuditReport from '../components/AuditReport';
 import { useUser, useAuth } from '@clerk/clerk-react';
 import UpgradeModal from '../components/UpgradeModal';
@@ -9,6 +9,8 @@ import { usePageMeta } from '../lib/usePageMeta';
 import StudioShell from '../components/StudioShell';
 
 export default function ScanPage() {
+  const { pathname } = useLocation();
+  const isDashboard = pathname.startsWith('/dashboard');
   usePageMeta(
     'Free AI Visibility & Technical SEO Audit Tool | GravityRank',
     'Run a free instant GEO & SEO audit on any domain. Check GPTBot/PerplexityBot access, JSON-LD schema, PageSpeed, and AI citability score.',
@@ -300,13 +302,14 @@ export default function ScanPage() {
     return <AuditReport data={report} url={url} onBack={() => setReport(null)} />;
   }
 
-  return (
-    <StudioShell>
+  const content = (
+    <>
       <style>{`
         .scan-hero{
           flex:1;
           width:100%;
           max-width:640px;
+          margin:0 auto;
           display:flex;
           flex-direction:column;
           align-items:center;
@@ -315,7 +318,7 @@ export default function ScanPage() {
           gap:clamp(14px,2.2vh,22px);
         }
         .scan-title{
-          font-family:var(--font-display);
+          font-family:var(--font-display,"BubbledotICG-FinePos",monospace);
           font-weight:400;
           color:#ffffff;
           font-size:clamp(30px,5vw,64px);
@@ -348,10 +351,10 @@ export default function ScanPage() {
           outline:none;
           color:#ffffff;
           font-size:clamp(13.5px,1.4vw,15px);
-          font-family:var(--font-sans);
+          font-family:var(--font-sans,"Inter",sans-serif);
         }
         .scan-input::placeholder{color:#8e8e8e}
-        .gr-root .scan-submit{
+        .scan-submit{
           flex-shrink:0;
           height:42px;
           padding:0 22px;
@@ -360,6 +363,7 @@ export default function ScanPage() {
           color:#000000;
           font-size:13.5px;
           font-weight:600;
+          cursor:pointer;
           transition:transform 0.2s ease,box-shadow 0.2s ease;
         }
         .scan-submit:hover:not(:disabled){
@@ -408,15 +412,15 @@ export default function ScanPage() {
       `}</style>
 
       <main className="scan-hero">
-        <h1 className="scan-title anim" style={{ ["--d" as string]: "0.05s" }}>
+        <h1 className="scan-title">
           Audit Your Domain
         </h1>
 
-        <p className="scan-sub anim" style={{ ["--d" as string]: "0.15s" }}>
+        <p className="scan-sub">
           Check AI crawler permissions, JSON-LD schema, and Google PageSpeed in seconds.
         </p>
 
-        <form onSubmit={(e) => handleScan(e)} className="scan-form anim" style={{ ["--d" as string]: "0.24s" }}>
+        <form onSubmit={(e) => handleScan(e)} className="scan-form">
           <input
             type="text"
             placeholder="Enter domain (e.g. stripe.com)"
@@ -469,7 +473,7 @@ export default function ScanPage() {
 
         {error && <p className="scan-err">{error}</p>}
 
-        <div className="scan-meta anim" style={{ ["--d" as string]: "0.32s" }}>
+        <div className="scan-meta">
           <span>GPTBot &amp; PerplexityBot</span>
           <span>JSON-LD Entity Check</span>
           <span>PageSpeed Lab</span>
@@ -481,6 +485,16 @@ export default function ScanPage() {
         onClose={() => setIsUpgradeOpen(false)}
         featureName={upgradeFeature}
       />
-    </StudioShell>
+    </>
   );
+
+  if (isDashboard) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-6">
+        {content}
+      </div>
+    );
+  }
+
+  return <StudioShell>{content}</StudioShell>;
 }

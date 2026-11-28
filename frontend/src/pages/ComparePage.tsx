@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import { 
-  ArrowLeft, Zap, CheckCircle2, XCircle, 
+  Zap, CheckCircle2, XCircle, 
   MinusCircle, Trophy, AlertTriangle, Activity,
-  Globe, Shield, Gauge, Layout, Bot, FileText, 
-  Copy, Check, Sparkles, ChevronRight, X, Info,
+  Globe, Gauge, Layout, Bot, FileText, 
+  Copy, Check, Sparkles, X, Info,
   ArrowRight, Flame, Terminal, Layers, Cpu
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import Logo from '../components/Logo';
-import InteractiveBackground from '../components/InteractiveBackground';
+import StudioShell from '../components/StudioShell';
 import ReactMarkdown from 'react-markdown';
 import { useUser, useAuth } from '@clerk/clerk-react';
 import UpgradeModal from '../components/UpgradeModal';
@@ -266,72 +265,52 @@ export default function ComparePage() {
   const scoreDiff = Math.abs(score1 - score2);
 
   return (
-    <div className="min-h-screen bg-transparent text-slate-800 selection:bg-zinc-200 animate-page-in">
-      <InteractiveBackground />
-      
-      {/* Light Navigation Bar */}
-      <nav className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/50 h-20 flex items-center shadow-sm">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 h-full w-full flex items-center justify-between">
-          <div className="flex items-center gap-6">
-            <Link to="/" className="flex items-center">
-              <Logo size={20} />
-            </Link>
-            <div className="h-4 w-px bg-slate-200 hidden sm:block" />
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-900 hidden sm:block">Competitor Duel Engine</span>
-          </div>
-          <div className="flex items-center gap-6">
-            <Link to="/" className="text-xs font-bold uppercase tracking-widest text-slate-500 hover:text-slate-800 transition-colors flex items-center gap-2">
-              <ArrowLeft size={14} /> Back to Search
-            </Link>
-          </div>
-        </div>
-      </nav>
-
-      <main className="relative z-10 pt-32 pb-24 max-w-[1240px] mx-auto px-6 space-y-12">
+    <StudioShell allowScroll={true}>
+      <main className="relative z-10 pt-28 pb-24 max-w-[1240px] mx-auto px-4 sm:px-6 space-y-10 text-white">
         
         {/* Editorial Header Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2 border-b border-slate-200/60">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-4 border-b border-white/10">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-slate-100 border border-slate-200 rounded text-slate-500 text-[10px] font-mono uppercase tracking-[0.2em]">
-              <Terminal size={12} className="text-indigo-600" />
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-white/10 border border-white/15 rounded-full text-white text-[10px] font-mono uppercase tracking-[0.2em]">
+              <Terminal size={12} className="text-white" />
               <span>DUEL_ENGINE // v2.4</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-slate-800 tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
               Competitor Intelligence
             </h1>
-            <p className="text-slate-500 text-sm max-w-xl font-normal">
+            <p className="text-zinc-400 text-sm max-w-xl font-normal">
               Benchmark two domains across AI citation readiness, crawler permissions, and structured data graphs.
             </p>
           </div>
 
-          <div className="hidden lg:flex items-center gap-3 px-3.5 py-2 bg-white border border-slate-200 rounded-lg text-[11px] font-mono text-slate-500 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-zinc-900 animate-pulse"></span>
+          <div className="hidden lg:flex items-center gap-3 px-3.5 py-2 bg-white/5 border border-white/10 rounded-full text-[11px] font-mono text-zinc-300 shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
             <span>PARALLEL CRAWL RUNTIME READY</span>
           </div>
         </div>
 
         {/* Integrated Input Cockpit */}
         <form onSubmit={handleCompare} className="space-y-4">
-          <div className="bg-white/80 border border-slate-200/80 rounded-2xl p-2 sm:p-3 shadow-xl backdrop-blur-md">
+          <div className="bg-black/50 backdrop-blur-xl border border-white/10 rounded-2xl p-2 sm:p-3 shadow-2xl">
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr_auto] gap-2 items-center">
               
               {/* Input Domain A (Primary) */}
-              <div className="relative flex items-center bg-slate-50 border border-slate-100 rounded-xl px-4 py-3 group focus-within:border-indigo-500/50 transition-colors">
-                <div className="w-6 h-6 rounded bg-slate-200 flex items-center justify-center mr-3 shrink-0 overflow-hidden">
+              <div className="relative flex items-center bg-white/5 border border-white/10 rounded-xl px-4 py-3 group focus-within:border-white/40 transition-colors">
+                <div className="w-6 h-6 rounded bg-white/10 flex items-center justify-center mr-3 shrink-0 overflow-hidden">
                   {getFavicon(url1) ? (
                     <img src={getFavicon(url1)!} alt="Favicon" className="w-4 h-4 object-contain animate-in fade-in" />
                   ) : (
-                    <span className="text-[10px] font-bold font-mono text-indigo-600">A</span>
+                    <span className="text-[10px] font-bold font-mono text-white">A</span>
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-[9px] font-mono uppercase tracking-widest text-slate-400">Your Domain</div>
+                  <div className="text-[9px] font-mono uppercase tracking-widest text-zinc-400">Your Domain</div>
                   <input 
                     type="text" 
                     placeholder="yourdomain.com or https://..."
                     value={url1}
                     onChange={(e) => setUrl1(e.target.value)}
-                    className="w-full bg-transparent focus:outline-none text-slate-800 text-xs sm:text-sm font-mono placeholder:text-slate-300 mt-0.5"
+                    className="w-full bg-transparent focus:outline-none text-white text-xs sm:text-sm font-mono placeholder:text-zinc-500 mt-0.5"
                     required
                   />
                 </div>
@@ -341,30 +320,30 @@ export default function ComparePage() {
               <div className="hidden lg:flex items-center justify-center px-1">
                 <div className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-all ${
                   url1 && url2 
-                    ? 'bg-zinc-100 border-zinc-200 text-zinc-900 shadow-sm' 
-                    : 'bg-slate-50 border-slate-100 text-slate-300'
+                    ? 'bg-white/15 border-white/30 text-white shadow-sm' 
+                    : 'bg-white/5 border-white/10 text-zinc-500'
                 }`}>
                   <Zap size={14} fill={url1 && url2 ? "currentColor" : "none"} />
                 </div>
               </div>
 
               {/* Input Domain B (Competitor) */}
-              <div className="relative flex items-center bg-slate-50 border border-slate-100 rounded-xl px-4 py-3 group focus-within:border-zinc-800/50 transition-colors">
-                <div className="w-6 h-6 rounded bg-slate-200 flex items-center justify-center mr-3 shrink-0 overflow-hidden">
+              <div className="relative flex items-center bg-white/5 border border-white/10 rounded-xl px-4 py-3 group focus-within:border-white/40 transition-colors">
+                <div className="w-6 h-6 rounded bg-white/10 flex items-center justify-center mr-3 shrink-0 overflow-hidden">
                   {getFavicon(url2) ? (
                     <img src={getFavicon(url2)!} alt="Favicon" className="w-4 h-4 object-contain animate-in fade-in" />
                   ) : (
-                    <span className="text-[10px] font-bold font-mono text-zinc-900">B</span>
+                    <span className="text-[10px] font-bold font-mono text-white">B</span>
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-[9px] font-mono uppercase tracking-widest text-slate-400">Competitor Domain</div>
+                  <div className="text-[9px] font-mono uppercase tracking-widest text-zinc-400">Competitor Domain</div>
                   <input 
                     type="text" 
                     placeholder="competitor.com or https://..."
                     value={url2}
                     onChange={(e) => setUrl2(e.target.value)}
-                    className="w-full bg-transparent focus:outline-none text-slate-800 text-xs sm:text-sm font-mono placeholder:text-slate-300 mt-0.5"
+                    className="w-full bg-transparent focus:outline-none text-white text-xs sm:text-sm font-mono placeholder:text-zinc-500 mt-0.5"
                     required
                   />
                 </div>
@@ -374,11 +353,11 @@ export default function ComparePage() {
               <button 
                 type="submit"
                 disabled={loading}
-                className="w-full lg:w-auto px-6 py-4 bg-slate-800 text-white hover:bg-slate-700 active:scale-[0.98] font-bold text-xs uppercase tracking-wider rounded-xl transition-all disabled:opacity-40 flex items-center justify-center gap-2 shadow-md shrink-0"
+                className="w-full lg:w-auto px-8 py-3.5 bg-white text-black hover:bg-zinc-200 active:scale-[0.98] font-semibold text-xs uppercase tracking-wider rounded-full transition-all disabled:opacity-40 flex items-center justify-center gap-2 shadow-lg shrink-0 cursor-pointer"
               >
                 {loading ? (
                   <>
-                    <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                    <span className="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin"></span>
                     <span className="font-mono">Running...</span>
                   </>
                 ) : (
@@ -394,8 +373,8 @@ export default function ComparePage() {
 
           {/* Preset Matchups */}
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-slate-400 mr-1 flex items-center gap-1.5">
-              <Flame size={12} className="text-amber-500" /> Popular Duels:
+            <span className="text-[10px] uppercase tracking-widest font-semibold text-zinc-400 mr-1 flex items-center gap-1.5">
+              <Flame size={12} className="text-amber-400" /> Popular Duels:
             </span>
             {PRESET_MATCHUPS.map((preset, idx) => (
               <button
@@ -405,7 +384,7 @@ export default function ComparePage() {
                   setUrl1(preset.url1);
                   setUrl2(preset.url2);
                 }}
-                className="px-2.5 py-1 bg-white hover:bg-slate-50 border border-slate-200 rounded-md text-slate-600 text-[11px] font-mono transition-all shadow-sm"
+                className="px-3 py-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full text-zinc-300 text-[11px] font-mono transition-all"
               >
                 {preset.name}
               </button>
@@ -415,21 +394,21 @@ export default function ComparePage() {
 
         {/* Loading Step Progress */}
         {loading && (
-          <div className="bg-white border border-slate-200 p-8 rounded-2xl text-center space-y-4 animate-in fade-in shadow-lg">
-            <div className="w-12 h-12 bg-slate-50 border border-slate-200 rounded-full flex items-center justify-center mx-auto text-indigo-600 animate-pulse">
+          <div className="bg-black/50 backdrop-blur-xl border border-white/10 p-8 rounded-2xl text-center space-y-4 animate-in fade-in shadow-2xl">
+            <div className="w-12 h-12 bg-white/5 border border-white/15 rounded-full flex items-center justify-center mx-auto text-white animate-pulse">
               <Activity size={22} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-800">Extracting Multi-Engine Signals</h3>
-              <p className="text-xs text-slate-500 mt-1 font-mono">
+              <h3 className="text-base font-bold text-white">Extracting Multi-Engine Signals</h3>
+              <p className="text-xs text-zinc-400 mt-1 font-mono">
                 {loadingStep === 1 && "1/3 Fetching robots.txt, sitemaps, and HTTP responses..."}
                 {loadingStep === 2 && "2/3 Evaluating AI citability passages and JSON-LD structured data..."}
                 {loadingStep === 3 && "3/3 Synthesizing head-to-head scorecards and gap analysis..."}
               </p>
             </div>
-            <div className="w-64 h-1 bg-slate-100 rounded-full mx-auto overflow-hidden">
+            <div className="w-64 h-1.5 bg-white/10 rounded-full mx-auto overflow-hidden">
               <div 
-                className="h-full bg-slate-800 transition-all duration-700" 
+                className="h-full bg-white transition-all duration-700" 
                 style={{ width: `${(loadingStep / 3) * 100}%` }}
               ></div>
             </div>
@@ -438,36 +417,36 @@ export default function ComparePage() {
 
         {/* Empty State Content */}
         {!results && !loading && (
-          <div className="space-y-12 pt-4">
+          <div className="space-y-10 pt-2">
             
             {/* 3-Step Process Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-white border border-slate-100 p-6 rounded-xl space-y-3 shadow-md">
-                <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600">
+              <div className="bg-black/50 backdrop-blur-xl border border-white/10 p-6 rounded-2xl space-y-3 shadow-xl">
+                <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-white">
                   <Layers size={16} />
                 </div>
-                <h3 className="text-xs font-bold uppercase tracking-widest text-slate-700">1. Parallel Discovery</h3>
-                <p className="text-xs text-slate-500 leading-relaxed font-normal">
+                <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-200">1. Parallel Discovery</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed font-normal">
                   Crawls both domains concurrently to parse robots.txt directives, meta schemas, and mobile core vitals.
                 </p>
               </div>
 
-              <div className="bg-white border border-slate-100 p-6 rounded-xl space-y-3 shadow-md">
-                <div className="w-8 h-8 rounded-lg bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-900">
+              <div className="bg-black/50 backdrop-blur-xl border border-white/10 p-6 rounded-2xl space-y-3 shadow-xl">
+                <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-white">
                   <Cpu size={16} />
                 </div>
-                <h3 className="text-xs font-bold uppercase tracking-widest text-slate-700">2. AI Citability Index</h3>
-                <p className="text-xs text-slate-500 leading-relaxed font-normal">
+                <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-200">2. AI Citability Index</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed font-normal">
                   Evaluates passage readability and factual density across GPTBot, ClaudeBot, and Perplexity crawlers.
                 </p>
               </div>
 
-              <div className="bg-white border border-slate-100 p-6 rounded-xl space-y-3 shadow-md">
-                <div className="w-8 h-8 rounded-lg bg-orange-50 border border-orange-100 flex items-center justify-center text-orange-600">
+              <div className="bg-black/50 backdrop-blur-xl border border-white/10 p-6 rounded-2xl space-y-3 shadow-xl">
+                <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-white">
                   <Zap size={16} />
                 </div>
-                <h3 className="text-xs font-bold uppercase tracking-widest text-slate-700">3. Direct Action Queue</h3>
-                <p className="text-xs text-slate-500 leading-relaxed font-normal">
+                <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-200">3. Direct Action Queue</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed font-normal">
                   Generates instant copy-paste code patches for any missing schema or blocked indexing rules.
                 </p>
               </div>
@@ -475,32 +454,32 @@ export default function ComparePage() {
 
             {/* Ghost Telemetry Preview Table */}
             <div className="space-y-4">
-              <div className="flex items-center justify-between text-xs text-slate-400 font-mono">
+              <div className="flex items-center justify-between text-xs text-zinc-400 font-mono">
                 <span className="uppercase tracking-widest text-[10px]">PREVIEW // Comparison Matrix Schema</span>
                 <span>6 DIMENSIONS EVALUATED</span>
               </div>
 
-              <div className="bg-white border border-slate-200 rounded-xl overflow-hidden opacity-60 hover:opacity-80 transition-opacity shadow-lg">
-                <div className="grid grid-cols-3 p-4 border-b border-slate-100 text-[10px] uppercase font-mono tracking-widest text-slate-400 bg-slate-50/50">
+              <div className="bg-black/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden opacity-70 hover:opacity-90 transition-opacity shadow-2xl">
+                <div className="grid grid-cols-3 p-4 border-b border-white/10 text-[10px] uppercase font-mono tracking-widest text-zinc-400 bg-white/5">
                   <div>METRIC</div>
                   <div className="text-center">TARGET_A</div>
                   <div className="text-center">TARGET_B</div>
                 </div>
-                <div className="divide-y divide-slate-100 font-mono text-xs text-slate-600 bg-white">
+                <div className="divide-y divide-white/5 font-mono text-xs text-zinc-300">
                   <div className="grid grid-cols-3 p-4 items-center">
-                    <div className="text-slate-800 font-medium">GEO Visibility Score</div>
-                    <div className="text-center text-zinc-900 font-semibold">94% · WIN</div>
-                    <div className="text-center text-rose-500 font-semibold">62% · BEHIND</div>
+                    <div className="text-white font-medium">GEO Visibility Score</div>
+                    <div className="text-center text-white font-semibold">94% · WIN</div>
+                    <div className="text-center text-rose-400 font-semibold">62% · BEHIND</div>
                   </div>
                   <div className="grid grid-cols-3 p-4 items-center">
-                    <div className="text-slate-800 font-medium">GPTBot AI Permissions</div>
-                    <div className="text-center text-zinc-900 font-semibold">Allowed</div>
-                    <div className="text-center text-rose-500 font-semibold">Blocked (robots.txt)</div>
+                    <div className="text-white font-medium">GPTBot AI Permissions</div>
+                    <div className="text-center text-white font-semibold">Allowed</div>
+                    <div className="text-center text-rose-400 font-semibold">Blocked (robots.txt)</div>
                   </div>
                   <div className="grid grid-cols-3 p-4 items-center">
-                    <div className="text-slate-800 font-medium">JSON-LD Entity Graph</div>
-                    <div className="text-center text-zinc-900 font-semibold">4 Schemas Detected</div>
-                    <div className="text-center text-slate-300">Missing</div>
+                    <div className="text-white font-medium">JSON-LD Entity Graph</div>
+                    <div className="text-center text-white font-semibold">4 Schemas Detected</div>
+                    <div className="text-center text-zinc-500">Missing</div>
                   </div>
                 </div>
               </div>
@@ -509,14 +488,14 @@ export default function ComparePage() {
         )}
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 p-6 rounded-2xl flex items-center justify-between gap-4 shadow-sm">
+          <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 p-6 rounded-2xl flex items-center justify-between gap-4 shadow-sm">
             <div className="flex items-center gap-3">
-              <AlertTriangle size={20} className="shrink-0 text-red-500" />
+              <AlertTriangle size={20} className="shrink-0 text-rose-400" />
               <div className="text-sm font-medium">{error}</div>
             </div>
             <button 
               onClick={() => setError('')} 
-              className="text-xs font-bold uppercase tracking-wider text-red-700 hover:text-red-900"
+              className="text-xs font-bold uppercase tracking-wider text-rose-400 hover:text-white"
             >
               Dismiss
             </button>
@@ -526,124 +505,121 @@ export default function ComparePage() {
         {results && !loading && (
           <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
             
-            <div className="bg-white border border-slate-200 p-6 lg:p-8 rounded-2xl shadow-xl relative overflow-hidden">
-              <div className="text-[10px] uppercase font-bold tracking-[0.2em] text-slate-400 mb-6 flex items-center gap-2">
-                <Trophy size={14} className="text-amber-500" /> Executive Scorecard
+            <div className="bg-black/50 backdrop-blur-xl border border-white/10 p-6 lg:p-8 rounded-2xl shadow-2xl relative overflow-hidden">
+              <div className="text-[10px] uppercase font-bold tracking-[0.2em] text-zinc-400 mb-6 flex items-center gap-2">
+                <Trophy size={14} className="text-white" /> Executive Scorecard
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6 items-center">
-                <div className="bg-slate-50 border border-slate-100 p-6 rounded-xl relative overflow-hidden">
-                  <div className="text-[10px] uppercase tracking-widest font-bold text-indigo-600 mb-1">Your Domain</div>
-                  <div className="text-base font-bold text-slate-800 truncate mb-4 font-mono">{new URL(results.url1).hostname}</div>
+                <div className="bg-white/5 border border-white/10 p-6 rounded-2xl relative overflow-hidden">
+                  <div className="text-[10px] uppercase tracking-widest font-bold text-zinc-400 mb-1">Your Domain</div>
+                  <div className="text-base font-bold text-white truncate mb-4 font-mono">{new URL(results.url1).hostname}</div>
                   
                   <div className="flex items-baseline gap-3">
-                    <span className={`text-4xl font-bold ${meta1.color}`}>{score1}</span>
-                    <span className="text-slate-400 text-xs font-mono">/ 100</span>
-                    <span className={`ml-auto px-2.5 py-0.5 text-[9px] font-bold uppercase rounded border ${meta1.badgeBg} ${meta1.color}`}>
+                    <span className="text-4xl font-bold text-white">{score1}</span>
+                    <span className="text-zinc-400 text-xs font-mono">/ 100</span>
+                    <span className="ml-auto px-2.5 py-0.5 text-[9px] font-bold uppercase rounded-full border border-white/20 bg-white/10 text-white">
                       {meta1.tier} · {meta1.label}
                     </span>
                   </div>
 
-                  <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-3">
-                    <div className={`h-full ${meta1.barBg} transition-all duration-700`} style={{ width: `${Math.max(4, score1)}%` }}></div>
+                  <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mt-3">
+                    <div className="h-full bg-white transition-all duration-700" style={{ width: `${Math.max(4, score1)}%` }}></div>
                   </div>
                 </div>
 
                 <div className="flex flex-col items-center justify-center px-4 text-center">
                   <div className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border shadow-sm ${
                     userWins && scoreDiff > 0 
-                      ? 'bg-zinc-100 text-zinc-900 border-zinc-200' 
+                      ? 'bg-white/15 text-white border-white/30' 
                       : scoreDiff === 0 
-                      ? 'bg-slate-100 text-slate-600 border-slate-200'
-                      : 'bg-rose-50 text-rose-600 border-rose-200'
+                      ? 'bg-white/5 text-zinc-300 border-white/15'
+                      : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
                   }`}>
                     {userWins && scoreDiff > 0 ? `+${scoreDiff} Pts Ahead` : scoreDiff === 0 ? 'Tied Score' : `-${scoreDiff} Pts Behind`}
                   </div>
-                  <div className="text-[11px] text-slate-500 font-medium mt-2">
-                    Winning <span className="text-slate-800 font-bold">{wins}</span> · Behind <span className="text-slate-800 font-bold">{losses}</span> · Draw <span className="text-slate-800 font-bold">{draws}</span>
+                  <div className="text-[11px] text-zinc-400 font-medium mt-2">
+                    Winning <span className="text-white font-bold">{wins}</span> · Behind <span className="text-white font-bold">{losses}</span> · Draw <span className="text-white font-bold">{draws}</span>
                   </div>
                 </div>
 
-                <div className="bg-slate-50 border border-slate-100 p-6 rounded-xl relative overflow-hidden">
-                  <div className="text-[10px] uppercase tracking-widest font-bold text-zinc-900 mb-1">Competitor Domain</div>
-                  <div className="text-base font-bold text-slate-800 truncate mb-4 font-mono">{new URL(results.url2).hostname}</div>
+                <div className="bg-white/5 border border-white/10 p-6 rounded-2xl relative overflow-hidden">
+                  <div className="text-[10px] uppercase tracking-widest font-bold text-zinc-400 mb-1">Competitor Domain</div>
+                  <div className="text-base font-bold text-white truncate mb-4 font-mono">{new URL(results.url2).hostname}</div>
                   
                   <div className="flex items-baseline gap-3">
-                    <span className={`text-4xl font-bold ${meta2.color}`}>{score2}</span>
-                    <span className="text-slate-400 text-xs font-mono">/ 100</span>
-                    <span className={`ml-auto px-2.5 py-0.5 text-[9px] font-bold uppercase rounded border ${meta2.badgeBg} ${meta2.color}`}>
+                    <span className="text-4xl font-bold text-zinc-300">{score2}</span>
+                    <span className="text-zinc-400 text-xs font-mono">/ 100</span>
+                    <span className="ml-auto px-2.5 py-0.5 text-[9px] font-bold uppercase rounded-full border border-white/15 bg-white/5 text-zinc-300">
                       {meta2.tier} · {meta2.label}
                     </span>
                   </div>
 
-                  <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-3">
-                    <div className={`h-full ${meta2.barBg} transition-all duration-700`} style={{ width: `${Math.max(4, score2)}%` }}></div>
+                  <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mt-3">
+                    <div className="h-full bg-zinc-500 transition-all duration-700" style={{ width: `${Math.max(4, score2)}%` }}></div>
                   </div>
                 </div>
               </div>
 
               {score1 < 40 && score2 < 40 && (
-                <div className="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3 text-xs text-amber-800 leading-relaxed">
-                  <Info size={16} className="shrink-0 text-amber-600 mt-0.5" />
+                <div className="mt-6 p-4 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-start gap-3 text-xs text-amber-300 leading-relaxed">
+                  <Info size={16} className="shrink-0 text-amber-400 mt-0.5" />
                   <div>
-                    <strong className="font-bold text-amber-700">Contextual Notice:</strong> Both domains currently score in the <span className="font-bold">Critical tier (&lt; 40/100)</span>. While your domain is marked ahead in relative points, both websites have urgent indexation and citation bottlenecks that limit AI search visibility.
+                    <strong className="font-bold text-amber-200">Contextual Notice:</strong> Both domains currently score in the <span className="font-bold">Critical tier (&lt; 40/100)</span>. Both websites have urgent indexation and citation bottlenecks that limit AI search visibility.
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xl">
-              <div className="grid grid-cols-[1.4fr_1fr_1fr] border-b border-slate-200 bg-slate-50/50 text-slate-700">
-                <div className="p-5 text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400">Evaluation Metric</div>
-                <div className="p-5 text-center border-l border-slate-100">
-                  <div className="text-[9px] uppercase font-bold text-indigo-600 tracking-widest">Site A (You)</div>
-                  <div className="text-xs font-bold font-mono text-slate-800 truncate mt-0.5">{new URL(results.url1).hostname}</div>
+            <div className="bg-black/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+              <div className="grid grid-cols-[1.4fr_1fr_1fr] border-b border-white/10 bg-white/5 text-zinc-300">
+                <div className="p-5 text-[10px] uppercase tracking-[0.2em] font-bold text-zinc-400">Evaluation Metric</div>
+                <div className="p-5 text-center border-l border-white/10">
+                  <div className="text-[9px] uppercase font-bold text-white tracking-widest">Site A (You)</div>
+                  <div className="text-xs font-bold font-mono text-white truncate mt-0.5">{new URL(results.url1).hostname}</div>
                 </div>
-                <div className="p-5 text-center border-l border-slate-200">
-                  <div className="text-[9px] uppercase font-bold text-zinc-900 tracking-widest">Site B (Competitor)</div>
-                  <div className="text-xs font-bold font-mono text-slate-800 truncate mt-0.5">{new URL(results.url2).hostname}</div>
+                <div className="p-5 text-center border-l border-white/10">
+                  <div className="text-[9px] uppercase font-bold text-zinc-400 tracking-widest">Site B (Competitor)</div>
+                  <div className="text-xs font-bold font-mono text-zinc-400 truncate mt-0.5">{new URL(results.url2).hostname}</div>
                 </div>
               </div>
 
-              <div className="divide-y divide-slate-100 bg-white">
+              <div className="divide-y divide-white/5">
                 {metrics.map((m, idx) => {
                   const res = compareMetric(m.val1, m.val2, m.higherIsBetter);
-                  const isEven = idx % 2 === 0;
 
                   return (
                     <div 
                       key={idx} 
-                      className={`grid grid-cols-[1.4fr_1fr_1fr] transition-colors items-center ${
-                        isEven ? 'bg-white' : 'bg-slate-50/20'
-                      } hover:bg-slate-50`}
+                      className="grid grid-cols-[1.4fr_1fr_1fr] transition-colors items-center hover:bg-white/5"
                     >
                       <div className="p-5 flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200/50 flex items-center justify-center text-slate-500">
+                          <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white">
                             {m.icon}
                           </div>
                           <div>
-                            <div className="text-xs font-bold text-slate-800 tracking-wide">{m.name}</div>
-                            <div className="text-[10px] text-slate-400 font-normal mt-0.5 hidden sm:block">{m.fixType} Category</div>
+                            <div className="text-xs font-bold text-white tracking-wide">{m.name}</div>
+                            <div className="text-[10px] text-zinc-400 font-normal mt-0.5 hidden sm:block">{m.fixType} Category</div>
                           </div>
                         </div>
                       </div>
                       
-                      <div className="p-5 text-center border-l border-slate-100 flex flex-col items-center justify-center gap-1.5">
-                        <div className="text-base font-bold text-slate-800 font-mono tracking-tight">{m.display1}</div>
-                        <div className="text-[10px] text-slate-500 font-medium">{m.sub1}</div>
+                      <div className="p-5 text-center border-l border-white/10 flex flex-col items-center justify-center gap-1.5">
+                        <div className="text-base font-bold text-white font-mono tracking-tight">{m.display1}</div>
+                        <div className="text-[10px] text-zinc-400 font-medium">{m.sub1}</div>
                         
                         <div className="mt-1">
                           {res === 'win' ? (
-                            <span className="bg-zinc-100 text-zinc-900 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded shadow-sm inline-flex items-center gap-1">
+                            <span className="bg-white/15 text-white border border-white/25 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
                               <CheckCircle2 size={10} /> WIN
                             </span>
                           ) : res === 'loss' ? (
-                            <span className="bg-rose-100 border border-rose-200 text-rose-800 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded inline-flex items-center gap-1">
+                            <span className="bg-rose-500/10 border border-rose-500/20 text-rose-400 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
                               <XCircle size={10} /> BEHIND
                             </span>
                           ) : (
-                            <span className="bg-slate-100 border border-slate-200 text-slate-600 font-semibold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded inline-flex items-center gap-1">
+                            <span className="bg-white/5 border border-white/10 text-zinc-400 font-semibold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
                               <MinusCircle size={10} /> DRAW
                             </span>
                           )}
@@ -652,28 +628,28 @@ export default function ComparePage() {
                         {(res === 'loss' || m.display1 === 'Missing' || m.val1 === 0) && (
                           <button
                             onClick={() => handleOpenFix(m.fixType, m.fixDesc, results.url1)}
-                            className="mt-1.5 inline-flex items-center gap-1 text-[9px] uppercase tracking-widest font-bold text-indigo-600 hover:text-zinc-900 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2 py-0.5 rounded transition-all"
+                            className="mt-1.5 inline-flex items-center gap-1 text-[9px] uppercase tracking-widest font-bold text-white hover:text-black bg-white/10 hover:bg-white border border-white/20 px-2.5 py-0.5 rounded-full transition-all cursor-pointer"
                           >
                             <Zap size={10} /> Fix with AI
                           </button>
                         )}
                       </div>
 
-                      <div className="p-5 text-center border-l border-slate-200 flex flex-col items-center justify-center gap-1.5">
-                        <div className="text-base font-bold text-slate-700 font-mono tracking-tight">{m.display2}</div>
-                        <div className="text-[10px] text-slate-400 font-medium">{m.sub2}</div>
+                      <div className="p-5 text-center border-l border-white/10 flex flex-col items-center justify-center gap-1.5">
+                        <div className="text-base font-bold text-zinc-400 font-mono tracking-tight">{m.display2}</div>
+                        <div className="text-[10px] text-zinc-500 font-medium">{m.sub2}</div>
                         
                         <div className="mt-1">
                           {res === 'loss' ? (
-                            <span className="bg-zinc-100 text-zinc-900 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded shadow-sm inline-flex items-center gap-1">
+                            <span className="bg-white/15 text-white border border-white/25 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
                               <CheckCircle2 size={10} /> WIN
                             </span>
                           ) : res === 'win' ? (
-                            <span className="bg-rose-100 border border-rose-200 text-rose-800 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded inline-flex items-center gap-1">
+                            <span className="bg-rose-500/10 border border-rose-500/20 text-rose-400 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
                               <XCircle size={10} /> BEHIND
                             </span>
                           ) : (
-                            <span className="bg-slate-100 border border-slate-200 text-slate-600 font-semibold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded inline-flex items-center gap-1">
+                            <span className="bg-white/5 border border-white/10 text-zinc-400 font-semibold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
                               <MinusCircle size={10} /> DRAW
                             </span>
                           )}
@@ -688,41 +664,41 @@ export default function ComparePage() {
         )}
 
         {activeFix && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-md p-4 animate-in fade-in">
-            <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col shadow-2xl relative">
-              <div className="p-6 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md p-4 animate-in fade-in">
+            <div className="bg-zinc-950 border border-white/15 rounded-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col shadow-2xl relative text-white">
+              <div className="p-6 border-b border-white/10 flex items-center justify-between bg-white/5">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600">
+                  <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-white">
                     <Sparkles size={16} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-slate-800">AI Fix Generator · {activeFix.type}</h3>
-                    <p className="text-[11px] text-slate-400 font-mono truncate max-w-md">{activeFix.domain}</p>
+                    <h3 className="text-sm font-bold text-white">AI Fix Generator · {activeFix.type}</h3>
+                    <p className="text-[11px] text-zinc-400 font-mono truncate max-w-md">{activeFix.domain}</p>
                   </div>
                 </div>
                 <button 
                   onClick={() => setActiveFix(null)}
-                  className="text-slate-400 hover:text-slate-600 p-1 rounded-lg transition-colors"
+                  className="text-zinc-400 hover:text-white p-1 rounded-lg transition-colors cursor-pointer"
                 >
                   <X size={18} />
                 </button>
               </div>
 
-              <div className="p-6 overflow-y-auto flex-1 space-y-4 text-xs text-slate-700 leading-relaxed font-sans">
+              <div className="p-6 overflow-y-auto flex-1 space-y-4 text-xs text-zinc-200 leading-relaxed font-sans">
                 {fixLoading ? (
                   <div className="py-12 text-center space-y-3">
-                    <div className="w-8 h-8 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
-                    <p className="text-xs text-slate-500 font-mono">Generating optimal code fix with AI engine...</p>
+                    <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto"></div>
+                    <p className="text-xs text-zinc-400 font-mono">Generating optimal code fix with AI engine...</p>
                   </div>
                 ) : (
-                  <div className="prose prose-slate max-w-none text-xs leading-relaxed">
+                  <div className="prose prose-invert max-w-none text-xs leading-relaxed">
                     <ReactMarkdown>{fixContent}</ReactMarkdown>
                   </div>
                 )}
               </div>
 
-              <div className="p-4 border-t border-slate-200 bg-slate-50/50 flex justify-between items-center">
-                <span className="text-[10px] text-slate-400 font-mono">Ready to copy directly to your project codebase</span>
+              <div className="p-4 border-t border-white/10 bg-white/5 flex justify-between items-center">
+                <span className="text-[10px] text-zinc-400 font-mono">Ready to copy directly to your project codebase</span>
                 <button
                   onClick={() => {
                     navigator.clipboard.writeText(fixContent);
@@ -730,9 +706,9 @@ export default function ComparePage() {
                     setTimeout(() => setCopiedCode(false), 2000);
                   }}
                   disabled={fixLoading || !fixContent}
-                  className="px-4 py-2 bg-slate-800 text-white font-bold uppercase tracking-widest text-[9px] rounded hover:bg-slate-700 transition-all flex items-center gap-1.5 disabled:opacity-40"
+                  className="px-4 py-2 bg-white text-black font-semibold uppercase tracking-wider text-[10px] rounded-full hover:bg-zinc-200 transition-all flex items-center gap-1.5 disabled:opacity-40 cursor-pointer"
                 >
-                  {copiedCode ? <Check size={12} className="text-zinc-700" /> : <Copy size={12} />}
+                  {copiedCode ? <Check size={12} className="text-black" /> : <Copy size={12} />}
                   <span>{copiedCode ? 'Copied to Clipboard' : 'Copy Code'}</span>
                 </button>
               </div>
@@ -746,6 +722,6 @@ export default function ComparePage() {
         onClose={() => setShowUpgradeModal(false)} 
         featureName="Competitor Duels" 
       />
-    </div>
+    </StudioShell>
   );
 }
