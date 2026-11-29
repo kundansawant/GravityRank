@@ -216,7 +216,7 @@ export default function BlogPostPage() {
                   </span>
                 </Link>
                 <Link to="/pricing" className="block text-center text-[11px] text-zinc-400 hover:text-white transition-colors underline py-1">
-                  Or apply for our $2,500 360° Sprint →
+                  Explore SaaS plans &amp; pricing →
                 </Link>
               </div>
             </div>

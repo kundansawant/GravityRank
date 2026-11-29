@@ -1,23 +1,30 @@
 # GravityRank
 
-> GravityRank is a next-generation search optimization agency and proprietary auditing platform specializing in Traditional SEO, Generative Engine Optimization (GEO), and Answer Engine Optimization (AEO).
+> GravityRank is an autonomous AI SEO and Generative Engine Optimization (GEO) SaaS intelligence platform.
 
-We help B2B SaaS companies, startups, and digital brands rank #1 on Google while becoming the default recommendation cited by ChatGPT Search, Perplexity, Claude, and Google Gemini.
+We help SaaS companies, startups, and modern brands rank #1 on Google while securing top brand recommendations across ChatGPT Search, Perplexity, Claude, and Google Gemini.
 
-## Core Agency Packages
+## Subscription Tiers & Pricing
 
-- **Technical AI & SEO Setup ($750 one-time, 3-5 days):** AI crawler permissions (`robots.txt` for GPTBot, PerplexityBot, ClaudeBot), full nested JSON-LD schema (`Organization`, `SoftwareApplication`, `Product`, `FAQPage`), Google Search Console indexing, 404 cleanup, and before/after citability score verification.
-- **360° Google & AI Search Sprint ($2,500 one-time, 30 days):** Everything in Technical Setup, plus rewriting the top 5 conversion pages into answer-first extractable formats, Knowledge Graph registration (Crunchbase, Wikidata, G2), organic community authority seeding (Reddit/Quora), keyword targeting, and a documented 25-prompt before/after test across ChatGPT, Perplexity, and Gemini.
-- **Search Dominance Retainer ($1,500/month):** 2x dual-optimized SEO/GEO articles per month, high-authority backlink acquisition, ongoing Reddit & forum citation placements, monthly competitor share-of-voice tracking, and a dedicated Slack/WhatsApp channel.
+- **Discover (Free, $0/month):** 4 free domain audits per month, AI crawler verification (GPTBot, PerplexityBot, ClaudeBot), Google PageSpeed mobile score, basic JSON-LD entity schema detection, and top 3 prioritized fix recommendations.
+- **Pro ($18/month or $14.33/mo billed annually):** 10 domain audits per month, 15 automated AI Fix Generator code solutions, head-to-head competitor duel analysis, detailed LLM citability & extractability scores, priority audit speed, and full unblurred action queue.
+- **Business ($71/month or $56.75/mo billed annually):** Unlimited domain audits & real-time monitoring, unlimited automated AI code fixes, unlimited competitor duel tracking, white-label branded PDF client downloads, API access & webhook triggers, and priority 24/7 dedicated support.
+
+## Core Capabilities
+
+1. **AI Crawler Permissions Diagnostic:** Verifies `robots.txt` and HTTP header compliance for `GPTBot`, `OAI-SearchBot`, `PerplexityBot`, and `ClaudeBot`.
+2. **Automated AI Code Fix Generator:** Automatically produces production-ready snippets (schema JSON-LD, robots directives, OpenGraph tags) tailored to your domain.
+3. **Structured Entity Validation:** Validates and analyzes schema graph entities (`Organization`, `SoftwareApplication`, `Product`, `FAQPage`) for generative answer retrieval.
+4. **Competitor Duels:** Benchmarks your site side-by-side with industry rivals on PageSpeed, schema density, and citability.
 
 ## Key Pages
 
-- [Home](https://gravityrank.pages.dev/): Agency overview, 3 search pillars (SEO, GEO, AEO), Client Intelligence Portal, and FAQ.
-- [Services & Pricing](https://gravityrank.pages.dev/pricing): Fixed-scope agency sprints and monthly retainer details.
-- [Free SEO & AI Audit Tool](https://gravityrank.pages.dev/scan): Live diagnostic scanner testing AI crawler access, JSON-LD schema, PageSpeed, and citability score.
-- [Research & Guides](https://gravityrank.pages.dev/blog): Technical playbooks on GEO, ChatGPT optimization, robots.txt, and schema markup.
-- [Competitor Comparison](https://gravityrank.pages.dev/compare): Side-by-side domain citability and SEO benchmarking.
+- [Home](https://gravityrank.pages.dev/): SaaS platform overview, AI search pillars, live scanner, and FAQ.
+- [Pricing](https://gravityrank.pages.dev/pricing): Self-serve SaaS subscription tiers and feature comparison.
+- [Audit Scanner](https://gravityrank.pages.dev/scan): Instant domain scanner testing AI bot access, schema markup, and performance.
+- [Research & Journal](https://gravityrank.pages.dev/blog): Technical articles on GEO, ChatGPT search ranking, and structured schema.
+- [Competitor Comparison](https://gravityrank.pages.dev/compare): Head-to-head domain analysis.
 
-## Contact
+## Contact & Support
 
-- Partnerships & Sprint Inquiries: partnerships@gravityrank.com
+- Support & Inquiries: gravityrank.team@gmail.com

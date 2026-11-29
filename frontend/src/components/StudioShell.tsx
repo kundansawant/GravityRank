@@ -20,7 +20,7 @@ export default function StudioShell({
 
   const isHome = pathname === "/";
   const isProduct = pathname === "/scan" || pathname === "/compare";
-  const isPackages = pathname === "/pricing";
+  const isPricing = pathname === "/pricing";
 
   useEffect(() => {
     const prevHtmlOverflow = document.documentElement.style.overflow;
@@ -388,7 +388,7 @@ export default function StudioShell({
           <nav className="nav-pill" aria-label="Main Navigation">
             <Link to="/" className={`nav-link${isHome ? " active" : ""}`}>Home</Link>
             <Link to="/scan" className={`nav-link${isProduct ? " active" : ""}`}>Product</Link>
-            <Link to="/pricing" className={`nav-link${isPackages ? " active" : ""}`}>Packages</Link>
+            <Link to="/pricing" className={`nav-link${isPricing ? " active" : ""}`}>Pricing</Link>
             <a href="mailto:gravityrank.team@gmail.com" className="nav-link">Contact</a>
           </nav>
 
@@ -423,7 +423,7 @@ export default function StudioShell({
           <nav className="mobile-sheet" aria-label="Mobile Navigation">
             <Link to="/" className={`mobile-link${isHome ? " active" : ""}`} onClick={() => setMenuOpen(false)}>Home</Link>
             <Link to="/scan" className={`mobile-link${isProduct ? " active" : ""}`} onClick={() => setMenuOpen(false)}>Product</Link>
-            <Link to="/pricing" className={`mobile-link${isPackages ? " active" : ""}`} onClick={() => setMenuOpen(false)}>Packages</Link>
+            <Link to="/pricing" className={`mobile-link${isPricing ? " active" : ""}`} onClick={() => setMenuOpen(false)}>Pricing</Link>
             <a href="mailto:gravityrank.team@gmail.com" className="mobile-link" onClick={() => setMenuOpen(false)}>Contact</a>
             <Link
               to={isSignedIn ? "/dashboard" : "/sign-in"}

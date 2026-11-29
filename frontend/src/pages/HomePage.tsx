@@ -28,65 +28,70 @@ const PILLARS = [
   },
 ];
 
-const PACKAGES = [
+const PLANS = [
   {
-    tier: "3-5 Day Sprint",
-    name: "Technical Setup",
-    price: "$750",
-    period: "one-time",
-    features: [
-      "robots.txt for GPTBot, PerplexityBot & ClaudeBot",
-      "Organization & Product JSON-LD schema",
-      "Google indexing, sitemap & 404 cleanup",
-    ],
-    featured: false,
-    subject: "Inquiry%20for%20Technical%20Setup%20($750)",
-  },
-  {
-    tier: "30-Day Intensive",
-    name: "360° AI Sprint",
-    price: "$2,500",
-    period: "one-time",
-    features: [
-      "Everything in Technical Setup",
-      "Top 5 pages rewritten for Google & LLMs",
-      "Crunchbase, Wikidata & Reddit citations",
-      "25-prompt before/after proof report",
-    ],
-    featured: true,
-    subject: "Application%20for%20360%20AI%20Sprint%20($2500)",
-  },
-  {
-    tier: "Monthly Partnership",
-    name: "Growth Retainer",
-    price: "$1,500",
+    tier: "Entry Tier",
+    name: "Discover",
+    price: "$0",
     period: "/month",
     features: [
-      "2x dual SEO + GEO articles per month",
-      "Monthly authority backlinks & Reddit seeding",
-      "Competitor share-of-voice tracking",
+      "4 domain audits / month",
+      "AI crawler check (GPTBot, Perplexity, Claude)",
+      "Google PageSpeed & Core Web Vitals score",
+      "JSON-LD structured entity schema detection",
     ],
     featured: false,
-    subject: "Inquiry%20for%20Growth%20Retainer%20($1500/mo)",
+    ctaText: "Start Free Audit",
+    ctaLink: "/scan",
+  },
+  {
+    tier: "Satellite Plan",
+    name: "Pro",
+    price: "$18",
+    period: "/month",
+    features: [
+      "10 domain audits / month",
+      "15 automated AI Fix Generator code fixes",
+      "Competitor duel tracking & side-by-side benchmark",
+      "LLM citation share & extractability scores",
+    ],
+    featured: true,
+    ctaText: "Upgrade to Pro",
+    ctaLink: "/pricing",
+  },
+  {
+    tier: "Business Plan",
+    name: "Business",
+    price: "$71",
+    period: "/month",
+    features: [
+      "Unlimited domain audits & monitoring",
+      "Unlimited AI Fix Generator code solutions",
+      "Unlimited competitor duel tracking",
+      "White-label PDF reports & priority support",
+    ],
+    featured: false,
+    ctaText: "Get Business",
+    ctaLink: "/pricing",
   },
 ];
 
 const FAQS = [
   {
     q: "What is GravityRank?",
-    a: "GravityRank is a next-generation search agency and diagnostic platform. We engineer websites to rank on Google while securing brand recommendations across ChatGPT Search, Perplexity, and Claude.",
+    a: "GravityRank is an autonomous AI SEO and Generative Engine Optimization (GEO) SaaS platform. We diagnose whether your website is indexed by Google and cited by ChatGPT, Perplexity, and Claude, providing real-time technical audits and automated code fixes.",
   },
   {
     q: "How does GEO differ from traditional SEO?",
-    a: "Traditional SEO targets Google's blue links. Generative Engine Optimization (GEO) structures your crawler access, JSON-LD entity schema, and factual content density so AI engines synthesize and cite your brand directly.",
+    a: "Traditional SEO focuses on Google keyword rankings and backlinks. Generative Engine Optimization (GEO) optimizes for LLMs — ensuring AI search bots can crawl your content, extracting facts via nested JSON-LD schema, and structuring data for direct answer synthesis.",
   },
   {
-    q: "What is included in the 30-Day 360° AI Sprint?",
-    a: "Full AI bot configuration, complete JSON-LD schema, rewriting your top 5 conversion pages into answer-first formats, Knowledge Graph setup on Crunchbase and Wikidata, Reddit citation seeding, and 25-prompt before/after verification.",
+    q: "What does the AI Fix Generator do?",
+    a: "When an audit identifies technical crawl blocks, schema errors, or missing metadata, the AI Fix Generator writes exact, production-ready code tailored to your website that you can review and paste directly into your codebase.",
   },
   {
-    q: "How do we get started?",
-    a: "Run an instant scan on your domain using our free audit tool, or email gravityrank.team@gmail.com to apply for our next sprint.",
+    q: "How do I upgrade or cancel my plan?",
+    a: "You can upgrade, downgrade, or cancel your subscription at any time directly through your dashboard with self-serve billing powered by Dodo Payments.",
   },
 ];
 
@@ -493,21 +498,21 @@ export default function HomePage() {
 
         <section>
           <div className="sec-head">
-            <h2 className="sec-title">Packages</h2>
-            <p className="sec-sub">Fixed-scope SEO, GEO &amp; AEO execution.</p>
+            <h2 className="sec-title">Plans &amp; Pricing</h2>
+            <p className="sec-sub">Transparent subscription plans built to scale with your traffic.</p>
           </div>
           <div className="card-grid">
-            {PACKAGES.map((pkg) => (
-              <div key={pkg.name} className={`mono-card${pkg.featured ? " featured" : ""}`}>
+            {PLANS.map((plan) => (
+              <div key={plan.name} className={`mono-card${plan.featured ? " featured" : ""}`}>
                 <div>
-                  <div className="pillar-num">{pkg.tier}</div>
-                  <h3 className="card-h3">{pkg.name}</h3>
+                  <div className="pillar-num">{plan.tier}</div>
+                  <h3 className="card-h3">{plan.name}</h3>
                   <div className="pkg-price-row">
-                    <span className="pkg-price">{pkg.price}</span>
-                    <span className="pkg-period">{pkg.period}</span>
+                    <span className="pkg-price">{plan.price}</span>
+                    <span className="pkg-period">{plan.period}</span>
                   </div>
                   <ul className="pkg-list">
-                    {pkg.features.map((f) => (
+                    {plan.features.map((f) => (
                       <li key={f}>
                         <span className="pkg-dot" />
                         <span>{f}</span>
@@ -515,12 +520,12 @@ export default function HomePage() {
                     ))}
                   </ul>
                 </div>
-                <a
-                  href={`mailto:gravityrank.team@gmail.com?subject=${pkg.subject}`}
+                <Link
+                  to={plan.ctaLink}
                   className="pkg-btn"
                 >
-                  Get Started
-                </a>
+                  {plan.ctaText}
+                </Link>
               </div>
             ))}
           </div>
@@ -529,7 +534,7 @@ export default function HomePage() {
         <section>
           <div className="sec-head">
             <h2 className="sec-title">FAQ</h2>
-            <p className="sec-sub">Clear answers on SEO, GEO, and our 30-day sprint.</p>
+            <p className="sec-sub">Clear answers on SEO, GEO, and automated AI visibility.</p>
           </div>
           <div className="faq-list">
             {FAQS.map((item) => (
@@ -545,7 +550,7 @@ export default function HomePage() {
           <span>GravityRank © {new Date().getFullYear()}</span>
           <div className="mini-links">
             <Link to="/scan">Audit Tool</Link>
-            <Link to="/pricing">Packages</Link>
+            <Link to="/pricing">Pricing</Link>
             <Link to="/blog">Journal</Link>
             <Link to="/compare">Compare</Link>
             <a href="mailto:gravityrank.team@gmail.com">gravityrank.team@gmail.com</a>

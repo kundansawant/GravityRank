@@ -1,58 +1,106 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import StudioShell from "../components/StudioShell";
 import { usePageMeta } from "../lib/usePageMeta";
-
-const PACKAGES = [
-  {
-    tier: "3-5 Day Sprint",
-    name: "Technical Setup",
-    price: "$750",
-    period: "one-time",
-    features: [
-      "robots.txt for GPTBot, PerplexityBot & ClaudeBot",
-      "Organization & Product JSON-LD schema",
-      "Google indexing, sitemap & 404 cleanup",
-    ],
-    featured: false,
-    subject: "Inquiry%20for%20Technical%20Setup%20($750)",
-  },
-  {
-    tier: "30-Day Intensive",
-    name: "360° AI Sprint",
-    price: "$2,500",
-    period: "one-time",
-    features: [
-      "Everything in Technical Setup",
-      "Top 5 pages rewritten for Google & LLMs",
-      "Crunchbase, Wikidata & Reddit citations",
-      "25-prompt before/after proof report",
-    ],
-    featured: true,
-    subject: "Application%20for%20360%20AI%20Sprint%20($2500)",
-  },
-  {
-    tier: "Monthly Partnership",
-    name: "Growth Retainer",
-    price: "$1,500",
-    period: "/month",
-    features: [
-      "2x dual SEO + GEO articles per month",
-      "Monthly authority backlinks & Reddit seeding",
-      "Competitor share-of-voice tracking",
-    ],
-    featured: false,
-    subject: "Inquiry%20for%20Growth%20Retainer%20($1500/mo)",
-  },
-];
+import { useUser } from "@clerk/clerk-react";
 
 export default function PricingPage() {
+  const { user, isLoaded } = useUser();
+  const currentPlan = isLoaded && user ? ((user.publicMetadata as any)?.plan as string || "free") : "free";
+  
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
+  const [proCheckoutUrl, setProCheckoutUrl] = useState("");
+  const [agencyCheckoutUrl, setAgencyCheckoutUrl] = useState("");
+
   usePageMeta(
-    "Packages | GravityRank",
-    "Fixed-scope SEO, GEO & AEO sprints ($750 - $2,500) and monthly retainers.",
+    "Pricing | GravityRank",
+    "Transparent SaaS subscription plans for AI SEO, GEO technical audits, and automated code generation.",
     "/pricing"
   );
 
+  useEffect(() => {
+    if (isLoaded && user) {
+      const API_URL = (import.meta as any).env?.VITE_API_URL || "https://gravityrank-backend.onrender.com";
+      const emailParam = user.primaryEmailAddress?.emailAddress ? `&email=${encodeURIComponent(user.primaryEmailAddress.emailAddress)}` : "";
+      const returnUrlParam = `&return_url=${encodeURIComponent(`${window.location.origin}/dashboard/billing?payment=success`)}`;
+
+      fetch(`${API_URL}/api/payments/dodo/checkout-url?user_id=${user.id}${emailParam}${returnUrlParam}&plan=pro`)
+        .then((res) => res.json())
+        .then((data) => {
+          if (data?.checkout_url) setProCheckoutUrl(data.checkout_url);
+        })
+        .catch((err) => console.error("Failed to load Pro checkout URL", err));
+
+      fetch(`${API_URL}/api/payments/dodo/checkout-url?user_id=${user.id}${emailParam}${returnUrlParam}&plan=agency`)
+        .then((res) => res.json())
+        .then((data) => {
+          if (data?.checkout_url) setAgencyCheckoutUrl(data.checkout_url);
+        })
+        .catch((err) => console.error("Failed to load Agency checkout URL", err));
+    }
+  }, [isLoaded, user]);
+
+  const proPrice = billingCycle === "annual" ? "$14.33" : "$18";
+  const agencyPrice = billingCycle === "annual" ? "$56.75" : "$71";
+
+  const plans = [
+    {
+      tier: "Entry Tier",
+      name: "Discover",
+      price: "$0",
+      period: "/month",
+      features: [
+        "4 domain audits / month",
+        "Core AI bot permissions check (GPTBot, Perplexity)",
+        "Google PageSpeed mobile performance audit",
+        "JSON-LD structured entity schema detection",
+        "Top 3 prioritized fix recommendations",
+      ],
+      featured: false,
+      ctaText: currentPlan === "free" && user ? "Current Plan" : "Start Free Audit",
+      isCurrent: currentPlan === "free" && Boolean(user),
+      href: "/scan",
+    },
+    {
+      tier: "Satellite Plan",
+      name: "Pro",
+      price: proPrice,
+      period: billingCycle === "annual" ? "/mo (annual)" : "/month",
+      features: [
+        "10 domain audits / month",
+        "15 automated AI Fix Generator code solutions",
+        "Head-to-head competitor duel analysis",
+        "LLM citability & extractability scores",
+        "Priority audit speed & cloud caching",
+        "Full priority action queue unblurred",
+      ],
+      featured: true,
+      ctaText: currentPlan === "pro" ? "Current Plan" : `Upgrade to Pro (${proPrice})`,
+      isCurrent: currentPlan === "pro",
+      href: user ? proCheckoutUrl || "#" : "/sign-up?redirect_url=/pricing",
+    },
+    {
+      tier: "Business Plan",
+      name: "Business",
+      price: agencyPrice,
+      period: billingCycle === "annual" ? "/mo (annual)" : "/month",
+      features: [
+        "Unlimited domain audits & monitoring",
+        "Unlimited AI Fix Generator code fixes",
+        "Unlimited competitor duel tracking",
+        "White-label branded PDF client downloads",
+        "API access & webhook triggers",
+        "Priority 24/7 dedicated support",
+      ],
+      featured: false,
+      ctaText: currentPlan === "agency" ? "Current Plan" : `Upgrade to Business (${agencyPrice})`,
+      isCurrent: currentPlan === "agency",
+      href: user ? agencyCheckoutUrl || "#" : "/sign-up?redirect_url=/pricing",
+    },
+  ];
+
   return (
-    <StudioShell>
+    <StudioShell allowScroll={true}>
       <style>{`
         .pkg-hero{
           flex:1;
@@ -63,6 +111,7 @@ export default function PricingPage() {
           align-items:center;
           justify-content:center;
           gap:clamp(14px,2.4vh,26px);
+          padding: 24px 0 60px;
         }
         .pkg-title{
           font-family:var(--font-display);
@@ -77,8 +126,51 @@ export default function PricingPage() {
           color:#c4c2c3;
           font-size:clamp(13px,1.4vw,15px);
           text-align:center;
-          max-width:520px;
+          max-width:540px;
           opacity:0.85;
+          margin-top: 8px;
+        }
+        .cycle-toggle{
+          display:inline-flex;
+          align-items:center;
+          background:rgba(255,255,255,0.06);
+          border:1px solid rgba(255,255,255,0.15);
+          border-radius:999px;
+          padding:4px;
+          gap:4px;
+          margin-top:4px;
+        }
+        .cycle-toggle button{
+          font-family:var(--font-sans);
+          font-size:12.5px;
+          font-weight:600;
+          padding:7px 18px;
+          border-radius:999px;
+          border:none;
+          background:transparent;
+          color:#a1a1aa;
+          cursor:pointer;
+          transition:all 0.18s ease;
+        }
+        .cycle-toggle button.active{
+          background:#ffffff;
+          color:#000000;
+          box-shadow:0 2px 10px rgba(0,0,0,0.35);
+        }
+        .cycle-chip{
+          font-size:10px;
+          font-weight:700;
+          text-transform:uppercase;
+          letter-spacing:0.04em;
+          padding:2px 7px;
+          border-radius:100px;
+          background:rgba(255,255,255,0.15);
+          color:#ffffff;
+          margin-left:5px;
+        }
+        .cycle-toggle button.active .cycle-chip{
+          background:#000000;
+          color:#ffffff;
         }
         .pkg-grid{
           width:100%;
@@ -86,6 +178,7 @@ export default function PricingPage() {
           grid-template-columns:repeat(3,1fr);
           gap:clamp(12px,1.8vw,20px);
           align-items:stretch;
+          margin-top:8px;
         }
         .pkg-card{
           background:rgba(18,18,20,0.82);
@@ -104,8 +197,8 @@ export default function PricingPage() {
           border-color:rgba(255,255,255,0.38);
         }
         .pkg-card.featured{
-          background:rgba(32,32,35,0.92);
-          border:1px solid rgba(255,255,255,0.55);
+          background:rgba(26,26,28,0.92);
+          border:1px solid rgba(255,255,255,0.45);
           box-shadow:0 0 32px rgba(255,255,255,0.08);
         }
         .pkg-tier{
@@ -165,7 +258,7 @@ export default function PricingPage() {
         }
         .pkg-btn{
           width:100%;
-          height:40px;
+          height:42px;
           border-radius:999px;
           display:inline-flex;
           align-items:center;
@@ -176,50 +269,76 @@ export default function PricingPage() {
           color:#ffffff!important;
           border:1px solid rgba(255,255,255,0.2);
           transition:background 0.2s ease,color 0.2s ease,transform 0.2s ease;
+          text-decoration:none;
+          cursor:pointer;
         }
-        .pkg-btn:hover{
+        .pkg-btn:hover:not(:disabled){
           background:#ffffff;
           color:#000000!important;
           transform:translateY(-1px);
+        }
+        .pkg-btn:disabled, .pkg-btn.active-btn{
+          background:transparent!important;
+          border:1px dashed rgba(255,255,255,0.3)!important;
+          color:#a1a1aa!important;
+          cursor:default;
         }
         .pkg-card.featured .pkg-btn{
           background:#ffffff;
           color:#000000!important;
           border-color:#ffffff;
         }
-        .pkg-card.featured .pkg-btn:hover{
+        .pkg-card.featured .pkg-btn:hover:not(:disabled){
           box-shadow:0 0 22px rgba(255,255,255,0.35);
+          background:#e4e4e7;
         }
         @media (max-width:720px){
-          .pkg-grid{grid-template-columns:1fr;gap:10px}
-          .pkg-list{display:none}
-          .pkg-card{padding:14px 16px;gap:8px}
-          .pkg-price-row{margin-top:4px;padding-bottom:0;border-bottom:0}
+          .pkg-grid{grid-template-columns:1fr;gap:12px}
+          .pkg-list{display:flex}
+          .pkg-card{padding:18px 20px;gap:12px}
         }
       `}</style>
 
       <main className="pkg-hero">
         <div className="anim" style={{ ["--d" as string]: "0.05s" }}>
-          <h1 className="pkg-title">Packages</h1>
-          <p className="pkg-sub">Fixed-scope SEO, GEO &amp; AEO execution. No retainers until you see results.</p>
+          <h1 className="pkg-title">Pricing</h1>
+          <p className="pkg-sub">Transparent subscription plans built for modern SaaS &amp; high-growth brands.</p>
+        </div>
+
+        {/* Billing cycle switch */}
+        <div className="cycle-toggle anim" style={{ ["--d" as string]: "0.1s" }}>
+          <button
+            type="button"
+            className={billingCycle === "monthly" ? "active" : ""}
+            onClick={() => setBillingCycle("monthly")}
+          >
+            Monthly
+          </button>
+          <button
+            type="button"
+            className={billingCycle === "annual" ? "active" : ""}
+            onClick={() => setBillingCycle("annual")}
+          >
+            Annual <span className="cycle-chip">Save 20%</span>
+          </button>
         </div>
 
         <div className="pkg-grid">
-          {PACKAGES.map((pkg, idx) => (
+          {plans.map((p, idx) => (
             <div
-              key={pkg.name}
-              className={`pkg-card anim${pkg.featured ? " featured" : ""}`}
+              key={p.name}
+              className={`pkg-card anim${p.featured ? " featured" : ""}`}
               style={{ ["--d" as string]: `${0.14 + idx * 0.08}s` }}
             >
               <div>
-                <div className="pkg-tier">{pkg.tier}</div>
-                <div className="pkg-name">{pkg.name}</div>
+                <div className="pkg-tier">{p.tier}</div>
+                <div className="pkg-name">{p.name}</div>
                 <div className="pkg-price-row">
-                  <span className="pkg-price">{pkg.price}</span>
-                  <span className="pkg-period">{pkg.period}</span>
+                  <span className="pkg-price">{p.price}</span>
+                  <span className="pkg-period">{p.period}</span>
                 </div>
                 <ul className="pkg-list">
-                  {pkg.features.map((feat) => (
+                  {p.features.map((feat) => (
                     <li key={feat}>
                       <span className="pkg-dot" />
                       <span>{feat}</span>
@@ -228,12 +347,25 @@ export default function PricingPage() {
                 </ul>
               </div>
 
-              <a
-                href={`mailto:gravityrank.team@gmail.com?subject=${pkg.subject}`}
-                className="pkg-btn"
-              >
-                Get Started
-              </a>
+              {p.isCurrent ? (
+                <button type="button" className="pkg-btn active-btn" disabled>
+                  Current Plan
+                </button>
+              ) : p.href.startsWith("http") ? (
+                <a
+                  href={p.href}
+                  className="pkg-btn"
+                >
+                  {p.ctaText}
+                </a>
+              ) : (
+                <Link
+                  to={p.href}
+                  className="pkg-btn"
+                >
+                  {p.ctaText}
+                </Link>
+              )}
             </div>
           ))}
         </div>
