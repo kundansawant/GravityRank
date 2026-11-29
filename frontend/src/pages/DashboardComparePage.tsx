@@ -310,7 +310,7 @@ export default function DashboardComparePage() {
           </Link>
           <Link 
             to="/dashboard"
-            className="px-6 py-3 bg-slate-100 text-zinc-200 border border-white/15 font-bold uppercase tracking-wider text-xs hover:bg-slate-200 transition-all rounded-xl cursor-pointer"
+            className="px-6 py-3 bg-zinc-900 text-zinc-200 border border-zinc-800 font-bold uppercase tracking-wider text-xs hover:bg-zinc-800 transition-all rounded-xl cursor-pointer"
           >
             Back to Dashboard
           </Link>
@@ -323,9 +323,9 @@ export default function DashboardComparePage() {
     <div className="p-6 sm:p-10 max-w-[1240px] mx-auto space-y-12 animate-page-in relative text-white bg-transparent">
       
       {/* Editorial Header Section */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2 border-b border-white/15/60">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2 border-b border-zinc-800/80">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-slate-100 border border-white/15 rounded text-zinc-400 text-[10px] font-mono uppercase tracking-[0.2em]">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-zinc-900/90 border border-zinc-800 rounded text-zinc-400 text-[10px] font-mono uppercase tracking-[0.2em]">
             <Terminal size={12} className="text-white" />
             <span>DUEL_ENGINE // v2.4</span>
           </div>
@@ -338,20 +338,20 @@ export default function DashboardComparePage() {
         </div>
 
         {/* Status Indicator */}
-        <div className="hidden lg:flex items-center gap-3 px-3.5 py-2 bg-black/45 backdrop-blur-xl border border-white/15 rounded-lg text-[11px] font-mono text-zinc-400 shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-zinc-900 animate-pulse"></span>
+        <div className="hidden lg:flex items-center gap-3 px-3.5 py-2 bg-zinc-950/80 backdrop-blur-xl border border-zinc-800 rounded-lg text-[11px] font-mono text-zinc-400 shadow-sm">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span>PARALLEL CRAWL RUNTIME READY</span>
         </div>
       </div>
 
       {/* Modern Integrated Input Cockpit */}
       <form onSubmit={handleCompare} className="space-y-4">
-        <div className="bg-black/45 backdrop-blur-xl/80 border border-white/15 rounded-2xl p-2 sm:p-3 shadow-xl backdrop-blur-md">
+        <div className="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-2 sm:p-3 shadow-2xl backdrop-blur-md">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr_auto] gap-2 items-center">
             
             {/* Input Domain A (Primary) */}
-            <div className="relative flex items-center bg-black/45 backdrop-blur-xl/10 border border-white/15 rounded-xl px-4 py-3 group focus-within:border-indigo-500/50 transition-colors">
-              <div className="w-6 h-6 rounded bg-slate-200 flex items-center justify-center mr-3 shrink-0 overflow-hidden">
+            <div className="relative flex items-center bg-zinc-900/80 border border-zinc-800 rounded-xl px-4 py-3 group focus-within:border-white/50 transition-colors">
+              <div className="w-6 h-6 rounded bg-zinc-800 flex items-center justify-center mr-3 shrink-0 overflow-hidden">
                 {favicon1 ? (
                   <img src={favicon1} alt="Favicon" className="w-4 h-4 object-contain animate-in fade-in" />
                 ) : (
@@ -365,7 +365,7 @@ export default function DashboardComparePage() {
                   placeholder="yourdomain.com or https://..."
                   value={url1}
                   onChange={(e) => setUrl1(e.target.value)}
-                  className="w-full bg-transparent focus:outline-none text-white text-xs sm:text-sm font-mono placeholder:text-slate-300 mt-0.5"
+                  className="w-full bg-transparent focus:outline-none text-white text-xs sm:text-sm font-mono placeholder:text-zinc-500 mt-0.5"
                   required
                 />
               </div>
@@ -375,20 +375,20 @@ export default function DashboardComparePage() {
             <div className="hidden lg:flex items-center justify-center px-1">
               <div className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-all ${
                 url1 && url2 
-                  ? 'bg-zinc-100 border-zinc-200 text-zinc-900 shadow-sm' 
-                  : 'bg-black/45 backdrop-blur-xl/10 border-white/15 text-slate-300'
+                  ? 'bg-white text-black border-white shadow-sm' 
+                  : 'bg-zinc-900 border-zinc-800 text-zinc-500'
               }`}>
                 <Zap size={14} fill={url1 && url2 ? "currentColor" : "none"} />
               </div>
             </div>
 
             {/* Input Domain B (Competitor) */}
-            <div className="relative flex items-center bg-black/45 backdrop-blur-xl/10 border border-white/15 rounded-xl px-4 py-3 group focus-within:border-zinc-800/50 transition-colors">
-              <div className="w-6 h-6 rounded bg-slate-200 flex items-center justify-center mr-3 shrink-0 overflow-hidden">
+            <div className="relative flex items-center bg-zinc-900/80 border border-zinc-800 rounded-xl px-4 py-3 group focus-within:border-white/50 transition-colors">
+              <div className="w-6 h-6 rounded bg-zinc-800 flex items-center justify-center mr-3 shrink-0 overflow-hidden">
                 {favicon2 ? (
                   <img src={favicon2} alt="Favicon" className="w-4 h-4 object-contain animate-in fade-in" />
                 ) : (
-                  <span className="text-[10px] font-bold font-mono text-zinc-900">B</span>
+                  <span className="text-[10px] font-bold font-mono text-white">B</span>
                 )}
               </div>
               <div className="flex-1 min-w-0">
@@ -398,7 +398,7 @@ export default function DashboardComparePage() {
                   placeholder="competitor.com or https://..."
                   value={url2}
                   onChange={(e) => setUrl2(e.target.value)}
-                  className="w-full bg-transparent focus:outline-none text-white text-xs sm:text-sm font-mono placeholder:text-slate-300 mt-0.5"
+                  className="w-full bg-transparent focus:outline-none text-white text-xs sm:text-sm font-mono placeholder:text-zinc-500 mt-0.5"
                   required
                 />
               </div>
@@ -408,11 +408,11 @@ export default function DashboardComparePage() {
             <button 
               type="submit"
               disabled={loading}
-              className="w-full lg:w-auto px-6 py-4 bg-slate-800 text-white hover:bg-slate-700 active:scale-[0.98] font-bold text-xs uppercase tracking-wider rounded-xl transition-all disabled:opacity-40 flex items-center justify-center gap-2 shadow-md shrink-0 cursor-pointer"
+              className="w-full lg:w-auto px-6 py-4 bg-white text-black hover:bg-zinc-200 active:scale-[0.98] font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all disabled:opacity-40 flex items-center justify-center gap-2 shadow-lg shadow-white/10 shrink-0 cursor-pointer"
             >
               {loading ? (
                 <>
-                  <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                  <span className="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin"></span>
                   <span className="font-mono">Running...</span>
                 </>
               ) : (
@@ -461,9 +461,9 @@ export default function DashboardComparePage() {
               {loadingStep === 3 && "3/3 Synthesizing head-to-head scorecards and gap analysis..."}
             </p>
           </div>
-          <div className="w-64 h-1 bg-slate-100 rounded-full mx-auto overflow-hidden">
+          <div className="w-64 h-1.5 bg-zinc-800 rounded-full mx-auto overflow-hidden">
             <div 
-              className="h-full bg-slate-800 transition-all duration-700" 
+              className="h-full bg-white transition-all duration-700" 
               style={{ width: `${(loadingStep / 3) * 100}%` }}
             ></div>
           </div>
@@ -472,7 +472,7 @@ export default function DashboardComparePage() {
 
       {/* Error State */}
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-750 p-6 rounded-2xl flex items-center justify-between gap-4 shadow-sm">
+        <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 p-6 rounded-2xl flex items-center justify-between gap-4 shadow-sm">
           <div className="flex items-center gap-3">
             <AlertTriangle size={20} className="shrink-0 text-red-500" />
             <div className="text-sm font-medium">{error}</div>
@@ -536,21 +536,21 @@ export default function DashboardComparePage() {
                 <div className="text-center">TARGET_A</div>
                 <div className="text-center">TARGET_B</div>
               </div>
-              <div className="divide-y divide-slate-100 font-mono text-xs text-zinc-300 bg-black/45 backdrop-blur-xl">
+              <div className="divide-y divide-zinc-800 font-mono text-xs text-zinc-300 bg-zinc-950/80 backdrop-blur-xl">
                 <div className="grid grid-cols-3 p-4 items-center">
                   <div className="text-white font-medium">GEO Visibility Score</div>
-                  <div className="text-center text-zinc-900 font-semibold">94% · WIN</div>
-                  <div className="text-center text-rose-500 font-semibold">62% · BEHIND</div>
+                  <div className="text-center text-emerald-400 font-semibold">94% · WIN</div>
+                  <div className="text-center text-rose-400 font-semibold">62% · BEHIND</div>
                 </div>
                 <div className="grid grid-cols-3 p-4 items-center">
                   <div className="text-white font-medium">GPTBot AI Permissions</div>
-                  <div className="text-center text-zinc-900 font-semibold">Allowed</div>
-                  <div className="text-center text-rose-500 font-semibold">Blocked (robots.txt)</div>
+                  <div className="text-center text-emerald-400 font-semibold">Allowed</div>
+                  <div className="text-center text-rose-400 font-semibold">Blocked (robots.txt)</div>
                 </div>
                 <div className="grid grid-cols-3 p-4 items-center">
                   <div className="text-white font-medium">JSON-LD Entity Graph</div>
-                  <div className="text-center text-zinc-900 font-semibold">4 Schemas Detected</div>
-                  <div className="text-center text-slate-300">Missing</div>
+                  <div className="text-center text-emerald-400 font-semibold">4 Schemas Detected</div>
+                  <div className="text-center text-zinc-500">Missing</div>
                 </div>
               </div>
             </div>
@@ -569,7 +569,7 @@ export default function DashboardComparePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6 items-center">
               
-              <div className="bg-black/45 backdrop-blur-xl/10 border border-white/15 p-6 rounded-xl relative overflow-hidden">
+              <div className="bg-zinc-950/90 border border-zinc-800 p-6 rounded-xl relative overflow-hidden">
                 <div className="text-[10px] uppercase tracking-widest font-bold text-white mb-1">Your Domain</div>
                 <div className="text-base font-bold text-white truncate mb-4 font-mono">{new URL(results.url1).hostname}</div>
                 
@@ -581,7 +581,7 @@ export default function DashboardComparePage() {
                   </span>
                 </div>
 
-                <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-3">
+                <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden mt-3">
                   <div className={`h-full ${meta1.barBg} transition-all duration-700`} style={{ width: `${Math.max(4, score1)}%` }}></div>
                 </div>
               </div>
@@ -589,10 +589,10 @@ export default function DashboardComparePage() {
               <div className="flex flex-col items-center justify-center px-4 text-center">
                 <div className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border shadow-sm ${
                   userWins && scoreDiff > 0 
-                    ? 'bg-zinc-100 text-zinc-900 border-zinc-200' 
+                    ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' 
                     : scoreDiff === 0 
-                    ? 'bg-slate-100 text-zinc-300 border-white/15'
-                    : 'bg-rose-50 text-rose-600 border-rose-200'
+                    ? 'bg-zinc-900 text-zinc-300 border-zinc-800'
+                    : 'bg-rose-500/10 text-rose-400 border-rose-500/30'
                 }`}>
                   {userWins && scoreDiff > 0 ? `+${scoreDiff} Pts Ahead` : scoreDiff === 0 ? 'Tied Score' : `-${scoreDiff} Pts Behind`}
                 </div>
@@ -601,8 +601,8 @@ export default function DashboardComparePage() {
                 </div>
               </div>
 
-              <div className="bg-black/45 backdrop-blur-xl/10 border border-white/15 p-6 rounded-xl relative overflow-hidden">
-                <div className="text-[10px] uppercase tracking-widest font-bold text-zinc-900 mb-1">Competitor Domain</div>
+              <div className="bg-zinc-950/90 border border-zinc-800 p-6 rounded-xl relative overflow-hidden">
+                <div className="text-[10px] uppercase tracking-widest font-bold text-zinc-400 mb-1">Competitor Domain</div>
                 <div className="text-base font-bold text-white truncate mb-4 font-mono">{new URL(results.url2).hostname}</div>
                 
                 <div className="flex items-baseline gap-3">
@@ -613,7 +613,7 @@ export default function DashboardComparePage() {
                   </span>
                 </div>
 
-                <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-3">
+                <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden mt-3">
                   <div className={`h-full ${meta2.barBg} transition-all duration-700`} style={{ width: `${Math.max(4, score2)}%` }}></div>
                 </div>
               </div>
@@ -643,7 +643,7 @@ export default function DashboardComparePage() {
               </div>
             </div>
 
-            <div className="divide-y divide-slate-100 bg-black/45 backdrop-blur-xl">
+            <div className="divide-y divide-zinc-800 bg-zinc-950/80 backdrop-blur-xl">
               {metrics.map((m, idx) => {
                 const res = compareMetric(m.val1, m.val2, m.higherIsBetter);
                 const isEven = idx % 2 === 0;
@@ -652,12 +652,12 @@ export default function DashboardComparePage() {
                   <div 
                     key={idx} 
                     className={`grid grid-cols-[1.4fr_1fr_1fr] transition-colors items-center ${
-                      isEven ? 'bg-black/45 backdrop-blur-xl' : 'bg-black/45 backdrop-blur-xl/10/20'
-                    } hover:bg-black/45 backdrop-blur-xl/10`}
+                      isEven ? 'bg-zinc-950/60' : 'bg-zinc-900/40'
+                    } hover:bg-zinc-900/70`}
                   >
                     <div className="p-5 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-slate-100 border border-white/15/50 flex items-center justify-center text-zinc-400">
+                        <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300">
                           {m.icon}
                         </div>
                         <div>
@@ -667,21 +667,21 @@ export default function DashboardComparePage() {
                       </div>
                     </div>
                     
-                    <div className="p-5 text-center border-l border-white/15 flex flex-col items-center justify-center gap-1.5">
+                    <div className="p-5 text-center border-l border-zinc-800 flex flex-col items-center justify-center gap-1.5">
                       <div className="text-base font-bold text-white font-mono tracking-tight">{m.display1}</div>
                       <div className="text-[10px] text-zinc-400 font-medium">{m.sub1}</div>
                       
                       <div className="mt-1">
                         {res === 'win' ? (
-                          <span className="bg-zinc-100 text-zinc-900 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded shadow-sm inline-flex items-center gap-1">
+                          <span className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded shadow-sm inline-flex items-center gap-1">
                             <CheckCircle2 size={10} /> WIN
                           </span>
                         ) : res === 'loss' ? (
-                          <span className="bg-rose-100 border border-rose-200 text-rose-800 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded inline-flex items-center gap-1">
+                          <span className="bg-rose-500/10 border border-rose-500/30 text-rose-400 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded inline-flex items-center gap-1">
                             <XCircle size={10} /> BEHIND
                           </span>
                         ) : (
-                          <span className="bg-slate-100 border border-white/15 text-zinc-300 font-semibold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded inline-flex items-center gap-1">
+                          <span className="bg-zinc-900 border border-zinc-800 text-zinc-400 font-semibold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded inline-flex items-center gap-1">
                             <MinusCircle size={10} /> DRAW
                           </span>
                         )}
@@ -690,28 +690,28 @@ export default function DashboardComparePage() {
                       {(res === 'loss' || m.display1 === 'Missing' || m.val1 === 0) && (
                         <button
                           onClick={() => handleOpenFix(m.fixType, m.fixDesc, results.url1)}
-                          className="mt-1.5 inline-flex items-center gap-1 text-[9px] uppercase tracking-widest font-bold text-white hover:text-zinc-900 bg-white/10 hover:bg-indigo-100 border border-indigo-200 px-2 py-0.5 rounded transition-all cursor-pointer"
+                          className="mt-1.5 inline-flex items-center gap-1 text-[9px] uppercase tracking-widest font-bold text-white hover:text-black bg-white/10 hover:bg-white border border-white/20 px-2.5 py-1 rounded transition-all cursor-pointer"
                         >
                           <Zap size={10} /> Fix with AI
                         </button>
                       )}
                     </div>
 
-                    <div className="p-5 text-center border-l border-white/15 flex flex-col items-center justify-center gap-1.5">
+                    <div className="p-5 text-center border-l border-zinc-800 flex flex-col items-center justify-center gap-1.5">
                       <div className="text-base font-bold text-zinc-200 font-mono tracking-tight">{m.display2}</div>
                       <div className="text-[10px] text-zinc-400 font-medium">{m.sub2}</div>
                       
                       <div className="mt-1">
                         {res === 'loss' ? (
-                          <span className="bg-zinc-100 text-zinc-900 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded shadow-sm inline-flex items-center gap-1">
+                          <span className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded shadow-sm inline-flex items-center gap-1">
                             <CheckCircle2 size={10} /> WIN
                           </span>
                         ) : res === 'win' ? (
-                          <span className="bg-rose-100 border border-rose-200 text-rose-800 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded inline-flex items-center gap-1">
+                          <span className="bg-rose-500/10 border border-rose-500/30 text-rose-400 font-bold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded inline-flex items-center gap-1">
                             <XCircle size={10} /> BEHIND
                           </span>
                         ) : (
-                          <span className="bg-slate-100 border border-white/15 text-zinc-300 font-semibold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded inline-flex items-center gap-1">
+                          <span className="bg-zinc-900 border border-zinc-800 text-zinc-400 font-semibold text-[9px] uppercase tracking-widest px-2.5 py-0.5 rounded inline-flex items-center gap-1">
                             <MinusCircle size={10} /> DRAW
                           </span>
                         )}
@@ -727,12 +727,12 @@ export default function DashboardComparePage() {
 
       {/* AI FIX SUGGESTION MODAL */}
       {activeFix && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-md p-4 animate-in fade-in">
-          <div className="bg-black/45 backdrop-blur-xl border border-white/15 rounded-2xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 animate-in fade-in">
+          <div className="bg-zinc-950/95 border border-zinc-800 rounded-3xl w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col shadow-[0_30px_90px_-20px_rgba(0,0,0,0.95)] relative text-white backdrop-blur-2xl">
             
-            <div className="p-6 border-b border-white/15 flex items-center justify-between bg-black/45 backdrop-blur-xl/10/50">
+            <div className="p-6 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/60">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-white/10 border border-indigo-200 flex items-center justify-center text-white">
+                <div className="w-8 h-8 rounded-lg bg-zinc-800 border border-zinc-700 flex items-center justify-center text-white">
                   <Sparkles size={16} />
                 </div>
                 <div>
@@ -742,7 +742,7 @@ export default function DashboardComparePage() {
               </div>
               <button 
                 onClick={() => setActiveFix(null)}
-                className="text-zinc-400 hover:text-zinc-300 p-1 rounded-lg transition-colors cursor-pointer"
+                className="text-zinc-400 hover:text-white p-1 rounded-lg transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -751,17 +751,17 @@ export default function DashboardComparePage() {
             <div className="p-6 overflow-y-auto flex-1 space-y-4 text-xs text-zinc-200 leading-relaxed font-sans">
               {fixLoading ? (
                 <div className="py-12 text-center space-y-3">
-                  <div className="w-8 h-8 border-2 border-indigo-650 border-t-transparent rounded-full animate-spin mx-auto"></div>
+                  <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto"></div>
                   <p className="text-xs text-zinc-400 font-mono">Generating optimal code fix with AI engine...</p>
                 </div>
               ) : (
-                <div className="prose prose-slate max-w-none text-xs leading-relaxed">
+                <div className="prose prose-invert max-w-none text-xs leading-relaxed">
                   <ReactMarkdown>{fixContent}</ReactMarkdown>
                 </div>
               )}
             </div>
 
-            <div className="p-4 border-t border-white/15 bg-black/45 backdrop-blur-xl/10/50 flex justify-between items-center">
+            <div className="p-4 border-t border-zinc-800 bg-zinc-900/60 flex justify-between items-center">
               <span className="text-[10px] text-zinc-400 font-mono">Ready to copy directly to your project codebase</span>
               <button
                 onClick={() => {
@@ -770,9 +770,9 @@ export default function DashboardComparePage() {
                   setTimeout(() => setCopiedCode(false), 2000);
                 }}
                 disabled={fixLoading || !fixContent}
-                className="px-4 py-2 bg-slate-800 text-white font-bold uppercase tracking-widest text-[9px] rounded hover:bg-slate-700 transition-all flex items-center gap-1.5 disabled:opacity-40 cursor-pointer"
+                className="px-4 py-2 bg-white text-black font-extrabold uppercase tracking-widest text-[9px] rounded-xl hover:bg-zinc-200 transition-all flex items-center gap-1.5 disabled:opacity-40 cursor-pointer shadow-md shadow-white/10"
               >
-                {copiedCode ? <Check size={12} className="text-zinc-700" /> : <Copy size={12} />}
+                {copiedCode ? <Check size={12} className="text-emerald-600" /> : <Copy size={12} />}
                 <span>{copiedCode ? 'Copied to Clipboard' : 'Copy Code'}</span>
               </button>
             </div>

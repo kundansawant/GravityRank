@@ -13,7 +13,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from fetch_page import fetch_page, fetch_robots_txt, crawl_sitemap, scan_brand_mentions
 from services.seo import get_pagespeed_data, get_keyword_density, check_broken_links
-from services.geo import calculate_geo_score
+from services.geo import calculate_geo_score, run_geo_prompt_analysis
 from services.ai import generate_fix_suggestions
 from services.auth import update_user_metadata, user_plan_cache
 from services.security import validate_target_url
@@ -106,15 +106,21 @@ async def perform_audit(url: str):
     internal_links = page_data.get("internal_links", [])
     broken_links_data = await check_broken_links(internal_links[:10])
     
-    # 3. Handle CPU-bound fast sync tasks (brand/keywords)
+    # 3. Handle CPU-bound fast sync tasks (brand/keywords) and Real Prompt-Level GEO Intelligence
     text_content = page_data.get("text_content", "")
     domain = url.split("//")[-1].split("/")[0].replace("www.", "")
     brand_name = domain.split(".")[0].capitalize()
     
+    brand_task = asyncio.create_task(scan_brand_mentions(brand_name))
+    prompt_intel_task = asyncio.create_task(
+        run_geo_prompt_analysis(url, page_data, brand_name, citability_data.get("average_citability_score", 70))
+    )
+
     try:
-        brand_data = await scan_brand_mentions(brand_name)
+        brand_data, prompt_intel = await asyncio.gather(brand_task, prompt_intel_task)
     except Exception as e:
         brand_data = {"error": str(e)}
+        prompt_intel = {}
 
     # 4. Keyword density (CPU bound, small strings are ok to run sync)
     keywords = get_keyword_density(text_content)
@@ -132,7 +138,8 @@ async def perform_audit(url: str):
     geo_res = {
         "citability": citability_data,
         "robots_analysis": robots_data,
-        "structured_data": page_data.get("structured_data", [])
+        "structured_data": page_data.get("structured_data", []),
+        "prompt_intelligence": prompt_intel
     }
     suggestions = await generate_fix_suggestions(seo_res, geo_res, url=url)
     
@@ -151,7 +158,8 @@ async def perform_audit(url: str):
             "structured_data": page_data.get("structured_data", []),
             "robots_analysis": robots_data,
             "citability": citability_data,
-            "brand_mentions": brand_data
+            "brand_mentions": brand_data,
+            "prompt_intelligence": prompt_intel
         },
         "suggestions": suggestions
     }
