@@ -403,7 +403,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                           {titleLen} CH ({titleStatus})
                         </span>
                       </div>
-                      <div className="text-xs font-bold text-white truncate bg-zinc-900/90 px-3 py-2.5 border border-zinc-800 rounded-xl">
+                      <div className="text-xs font-bold text-white bg-zinc-900/90 px-3 py-2.5 border border-zinc-800 rounded-xl break-words whitespace-normal leading-snug">
                         {seo_res.title || "No Title Detected"}
                       </div>
                       {seo_res.title && (
@@ -424,7 +424,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                           {descLen} CH ({descStatus})
                         </span>
                       </div>
-                      <div className="text-xs font-medium text-zinc-300 bg-zinc-900/90 px-3 py-2.5 border border-zinc-800 rounded-xl line-clamp-2 leading-relaxed">
+                      <div className="text-xs font-medium text-zinc-300 bg-zinc-900/90 px-3 py-2.5 border border-zinc-800 rounded-xl break-words whitespace-normal leading-relaxed max-h-48 overflow-y-auto pr-1">
                         {seo_res.description || "No Description Detected"}
                       </div>
                       {seo_res.description && (
