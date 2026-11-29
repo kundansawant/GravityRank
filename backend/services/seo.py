@@ -16,15 +16,18 @@ async def fetch_strategy(client, base_url, url, strategy):
         response = await client.get(api_url)
         if response.status_code == 200:
             data = response.json()
-            score = data.get("lighthouseResult", {}).get("categories", {}).get("performance", {}).get("score", 0)
-            return strategy, {
-                "score": score * 100,
-                "mobile_friendly": True if strategy == "mobile" and score > 0.5 else False
-            }
+            score = data.get("lighthouseResult", {}).get("categories", {}).get("performance", {}).get("score")
+            if score is not None:
+                return strategy, {
+                    "available": True,
+                    "score": round(score * 100),
+                    "mobile_friendly": True if strategy == "mobile" and score > 0.5 else False
+                }
+            return strategy, {"available": False, "score": None, "error": "Performance metrics unavailable in response"}
         else:
-            return strategy, {"error": f"API returned {response.status_code}"}
+            return strategy, {"available": False, "score": None, "error": f"API returned {response.status_code}"}
     except Exception as e:
-        return strategy, {"error": str(e)}
+        return strategy, {"available": False, "score": None, "error": str(e)}
 
 async def get_pagespeed_data(url: str) -> dict:
     """Fetch PageSpeed insights concurrently for desktop and mobile"""
@@ -43,8 +46,15 @@ def get_keyword_density(text: str, top_n: int = 15) -> list:
     # Simple tokenization
     words = re.findall(r'\b[a-zA-Z]{3,}\b', text.lower())
     
-    # Common stop words
-    stop_words = {"the", "and", "for", "with", "this", "that", "from", "are", "you", "not", "have", "can", "will", "has", "but", "was"}
+    # Comprehensive English stop words (including 'over', 'about', 'from', etc.)
+    stop_words = {
+        "the", "and", "for", "with", "this", "that", "from", "are", "you", "not",
+        "have", "can", "will", "has", "but", "was", "over", "about", "after", "also",
+        "been", "before", "being", "between", "both", "during", "each", "further", "here",
+        "into", "just", "more", "most", "only", "other", "our", "out", "some", "such",
+        "than", "their", "them", "then", "there", "these", "they", "those", "through",
+        "under", "very", "were", "what", "when", "where", "which", "while", "your", "all"
+    }
     filtered_words = [w for w in words if w not in stop_words]
     
     total_words = len(filtered_words)

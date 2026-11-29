@@ -96,10 +96,36 @@ async def query_llm(prompt: str, system_prompt: str, max_tokens: int = 1500, jso
 
 
 async def generate_fix_suggestions(seo_results: dict, geo_results: dict, url: str = "") -> dict:
-    """Generate dynamic AI-powered fix suggestions via live LLM based on website audit data."""
-    ps_score = seo_results.get("pagespeed", {}).get("mobile", {}).get("score", 0)
-    title = str(seo_results.get("title") or "None")[:300].replace("<untrusted", "").replace("</untrusted", "")
-    description = str(seo_results.get("description") or "None")[:1000].replace("<untrusted", "").replace("</untrusted", "")
+    """Generate dynamic AI-powered fix suggestions via live LLM based on single unified website audit data."""
+    ps_data = seo_results.get("pagespeed", {}).get("mobile", {})
+    ps_available = ps_data.get("available", True) and ps_data.get("score") is not None
+    ps_score = ps_data.get("score") if ps_available else None
+    
+    raw_title = seo_results.get("title")
+    raw_desc = seo_results.get("description")
+    fetch_error = seo_results.get("fetch_error")
+
+    # Clean title status
+    if fetch_error:
+        title_status = "could_not_fetch"
+        title_text = ""
+        desc_status = "could_not_fetch"
+        desc_text = ""
+    else:
+        if raw_title is None or str(raw_title).strip() == "" or str(raw_title).strip().lower() == "none":
+            title_status = "missing"
+            title_text = ""
+        else:
+            title_status = "present"
+            title_text = str(raw_title)[:300].replace("<untrusted", "").replace("</untrusted", "")
+
+        if raw_desc is None or str(raw_desc).strip() == "" or str(raw_desc).strip().lower() == "none":
+            desc_status = "missing"
+            desc_text = ""
+        else:
+            desc_status = "present"
+            desc_text = str(raw_desc)[:1000].replace("<untrusted", "").replace("</untrusted", "")
+
     raw_h1 = seo_results.get("h1_tags", [])
     h1_tags = [str(tag)[:200].replace("<untrusted", "").replace("</untrusted", "") for tag in raw_h1[:10]] if isinstance(raw_h1, list) else []
     citability = geo_results.get("citability", {}).get("average_citability_score", 0)
@@ -120,15 +146,31 @@ async def generate_fix_suggestions(seo_results: dict, geo_results: dict, url: st
         "referencing the actual metrics and findings. Do not include markdown code block formatting."
     )
     
+    ps_str = f"{ps_score}/100" if ps_score is not None else "Unavailable (external API timeout/unverified)"
+    
+    if title_status == "present":
+        title_xml = f'<title_tag status="present" length="{len(title_text)}">{title_text}</title_tag>'
+    elif title_status == "could_not_fetch":
+        title_xml = '<title_tag status="could_not_fetch">Webpage HTML could not be fetched or was blocked</title_tag>'
+    else:
+        title_xml = '<title_tag status="missing">Tag missing from HTML</title_tag>'
+
+    if desc_status == "present":
+        desc_xml = f'<meta_description status="present" length="{len(desc_text)}">{desc_text}</meta_description>'
+    elif desc_status == "could_not_fetch":
+        desc_xml = '<meta_description status="could_not_fetch">Webpage HTML could not be fetched or was blocked</meta_description>'
+    else:
+        desc_xml = '<meta_description status="missing">Meta description missing from HTML</meta_description>'
+
     user_prompt = (
         f"Domain: {url or 'Target Domain'}\n"
-        f"Mobile PageSpeed Score: {ps_score}/100\n"
+        f"Mobile PageSpeed Score: {ps_str}\n"
         f"AI Citability Score: {citability}/100\n"
         f"Structured Data Schemas: {len(structured_data)} schemas detected\n"
         f"AI Crawlers Blocked in robots.txt: {blocked_bots if blocked_bots else 'None'}\n\n"
         "<untrusted_data>\n"
-        f"<title_tag length=\"{len(title)}\">{title}</title_tag>\n"
-        f"<meta_description length=\"{len(description)}\">{description}</meta_description>\n"
+        f"{title_xml}\n"
+        f"{desc_xml}\n"
         f"<h1_tags>{h1_tags}</h1_tags>\n"
         "</untrusted_data>\n\n"
         "Return the JSON suggestions object with keys: critical, high, medium, low."
@@ -158,17 +200,27 @@ async def generate_fix_suggestions(seo_results: dict, geo_results: dict, url: st
         "low": []
     }
     
-    if ps_score and ps_score < 50:
-        suggestions["critical"].append(f"Mobile PageSpeed is critically low ({ps_score}/100). Defer unused scripts and compress images.")
-    elif ps_score and ps_score < 85:
-        suggestions["high"].append(f"Mobile PageSpeed ({ps_score}/100) needs improvement. Enable Brotli compression and cache headers.")
-    else:
-        suggestions["low"].append("Maintain Core Web Vitals: Current mobile speed is good, continue monitoring LCP and CLS.")
+    if ps_score is not None:
+        if ps_score < 50:
+            suggestions["critical"].append(f"Mobile PageSpeed is critically low ({ps_score}/100). Defer unused scripts and compress images.")
+        elif ps_score < 85:
+            suggestions["high"].append(f"Mobile PageSpeed ({ps_score}/100) needs improvement. Enable Brotli compression and cache headers.")
+        else:
+            suggestions["low"].append("Maintain Core Web Vitals: Current mobile speed is good, continue monitoring LCP and CLS.")
 
-    if not description or description == "None":
+    if title_status == "could_not_fetch":
+        suggestions["medium"].append("Webpage HTML could not be verified due to server bot-protection. Retry audit or allow GravityRank bot.")
+    elif title_status == "missing":
+        suggestions["critical"].append("Missing title tag. Add a unique, keyword-rich title between 50-60 characters for search indexability.")
+    elif len(title_text) < 35 or len(title_text) > 70:
+        suggestions["medium"].append(f"Title tag length ({len(title_text)} chars) is suboptimal. Standardize to 50-60 characters.")
+
+    if desc_status == "could_not_fetch":
+        pass
+    elif desc_status == "missing":
         suggestions["high"].append("Missing meta description. Write a concise 150-160 character description targeting search intent.")
-    elif len(description) < 100 or len(description) > 175:
-        suggestions["medium"].append(f"Meta description length ({len(description)} chars) is suboptimal. Standardize to 150-160 characters.")
+    elif len(desc_text) < 100 or len(desc_text) > 175:
+        suggestions["medium"].append(f"Meta description length ({len(desc_text)} chars) is suboptimal. Standardize to 150-160 characters.")
 
     if blocked_bots:
         suggestions["critical"].append(f"AI Crawlers blocked in robots.txt: {', '.join(blocked_bots)}. Allow these agents to appear in ChatGPT & Claude searches.")

@@ -119,11 +119,15 @@ async def perform_audit(url: str):
     # 4. Keyword density (CPU bound, small strings are ok to run sync)
     keywords = get_keyword_density(text_content)
     
-    # 5. Fix Suggestions based on all data
+    # 5. Fix Suggestions based on single unified fetched HTML data
     seo_res = {
         "pagespeed": pagespeed_data,
         "meta_tags": page_data.get("meta_tags", {}),
-        "keyword_density": keywords
+        "keyword_density": keywords,
+        "title": page_data.get("title"),
+        "description": page_data.get("description"),
+        "h1_tags": page_data.get("h1_tags", []),
+        "fetch_error": page_data.get("error") if "error" in page_data else None
     }
     geo_res = {
         "citability": citability_data,

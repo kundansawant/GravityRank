@@ -35,7 +35,7 @@ export default function DashboardLayout({ children }: { children?: React.ReactNo
             type="video/mp4"
           />
         </video>
-        <div className="absolute inset-0 bg-black/55" />
+        <div className="absolute inset-0 bg-black/85 backdrop-blur-[1px]" />
       </div>
 
       <DashboardSidebar />

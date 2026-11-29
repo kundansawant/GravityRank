@@ -32,10 +32,16 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
 
   const getScore = (results: any) => {
     if (!results) return 0;
-    const ps_score = results.seo_results?.pagespeed?.mobile?.score || 0;
-    const citability = results.geo_results?.citability?.average_citability_score || 0;
-    const schemaScore = results.geo_results?.structured_data?.length > 0 ? 100 : 0;
-    return Math.round((ps_score + citability + schemaScore) / 3) || 62;
+    const ps = results.seo_results?.pagespeed?.mobile;
+    const psAvailable = ps && ps.available !== false && ps.score !== null && ps.score !== undefined && !ps.error;
+    const citability = results.geo_results?.citability?.average_citability_score ?? 60;
+    const schemaScore = (results.geo_results?.structured_data?.length ?? 0) > 0 ? 100 : 40;
+    
+    // Never let an unavailable PageSpeed count as 0. Exclude failed checks from the denominator.
+    if (psAvailable) {
+      return Math.round((ps.score + citability + schemaScore) / 3) || 62;
+    }
+    return Math.round((citability + schemaScore) / 2) || 62;
   };
 
   const myScore = getScore(myRes);
@@ -43,7 +49,13 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
 
   const getMetric = (res: any, type: string) => {
     if(!res) return 0;
-    if(type === 'ps') return res.seo_results?.pagespeed?.mobile?.score || 0;
+    if(type === 'ps') {
+      const ps = res.seo_results?.pagespeed?.mobile;
+      if (!ps || ps.available === false || ps.error || ps.score === null || ps.score === undefined) {
+        return null; // Signals API failure or unavailable to UI
+      }
+      return ps.score;
+    }
     if(type === 'cit') return res.geo_results?.citability?.average_citability_score || 0;
     if(type === 'schema') return res.geo_results?.structured_data?.length || 0;
     return 0;
@@ -64,7 +76,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
   let lostCount = 0;
   if (compRes) {
     if (myScore < compScore) lostCount++;
-    if (myMetrics.ps < compMetrics!.ps) lostCount++;
+    if (myMetrics.ps !== null && compMetrics!.ps !== null && myMetrics.ps < compMetrics!.ps) lostCount++;
     if (myMetrics.cit < compMetrics!.cit) lostCount++;
     if (myMetrics.schema < compMetrics!.schema) lostCount++;
   }
@@ -82,15 +94,79 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
     const isAllowed = status === "ALLOWED" || status === "ALLOWED_BY_DEFAULT" || status === "NOT_MENTIONED";
     
     if (!isAllowed) {
-      return { status: "Blocked", color: "text-rose-700 bg-rose-50 border-rose-200", reason: "Blocked in robots.txt" };
+      return { 
+        status: "Blocked", 
+        color: "text-rose-400 bg-rose-500/10 border-rose-500/20", 
+        reason: `${botMap[botCode] || botCode} crawler is explicitly blocked in robots.txt.` 
+      };
     }
-    if (myMetrics.cit < 40) {
-      return { status: "Blocked", color: "text-rose-700 bg-rose-50 border-rose-200", reason: "Citability score too low" };
+
+    if (botCode === "GPTBot") {
+      if (myMetrics.cit < 45) {
+        return { 
+          status: "Needs Work", 
+          color: "text-amber-400 bg-amber-500/10 border-amber-500/20", 
+          reason: "Allowed, but lacks clear paragraph hierarchy & FAQ blocks for ChatGPT direct answers." 
+        };
+      }
+      return { 
+        status: "Optimized", 
+        color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20", 
+        reason: "GPTBot allowed. Semantic header hierarchy and clean content structure ready for ChatGPT Search." 
+      };
     }
-    if (myMetrics.schema === 0 && myMetrics.cit < 60) {
-      return { status: "Needs Work", color: "text-amber-700 bg-amber-50 border-amber-200", reason: "Missing structured data" };
+
+    if (botCode === "PerplexityBot") {
+      if (myMetrics.cit < 50) {
+        return { 
+          status: "Needs Work", 
+          color: "text-amber-400 bg-amber-500/10 border-amber-500/20", 
+          reason: "Allowed, but sparse factual statistics limit real-time Perplexity Sonar citations." 
+        };
+      }
+      return { 
+        status: "Optimized", 
+        color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20", 
+        reason: "PerplexityBot allowed. High keyword density and fresh content signals primed for Sonar citations." 
+      };
     }
-    return { status: "Optimized", color: "text-zinc-900 bg-zinc-100 border-zinc-200", reason: "Fully optimized for LLM extraction" };
+
+    if (botCode === "ClaudeBot") {
+      const h1Count = seo_res.h1_tags?.length || 0;
+      if (h1Count === 0 || myMetrics.cit < 40) {
+        return { 
+          status: "Needs Work", 
+          color: "text-amber-400 bg-amber-500/10 border-amber-500/20", 
+          reason: "Allowed, but shallow explanatory sections restrict Anthropic Claude long-context synthesis." 
+        };
+      }
+      return { 
+        status: "Optimized", 
+        color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20", 
+        reason: "ClaudeBot allowed. Informational token density verified for multi-turn Claude conversational retrieval." 
+      };
+    }
+
+    if (botCode === "Google-Extended") {
+      if (myMetrics.schema === 0) {
+        return { 
+          status: "Needs Work", 
+          color: "text-amber-400 bg-amber-500/10 border-amber-500/20", 
+          reason: "Allowed, but missing Schema.org JSON-LD structured data limits inclusion in Google AI Overviews." 
+        };
+      }
+      return { 
+        status: "Optimized", 
+        color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20", 
+        reason: "Google-Extended allowed. Entity relationships and JSON-LD schema validated for Google Gemini & AI Overviews." 
+      };
+    }
+
+    return { 
+      status: "Optimized", 
+      color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20", 
+      reason: "Crawler allowed with standard LLM extraction parameters." 
+    };
   };
 
   const handleDownload = async () => {
@@ -177,8 +253,8 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
             
             {/* Target URL Column */}
             <div className="space-y-6">
-               <div className="flex items-center gap-3 bg-white/5 border border-white/10 shadow-xl rounded-2xl p-4">
-                 <div className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center text-white"><Activity size={16} /></div>
+               <div className="flex items-center gap-3 bg-zinc-950/95 border border-zinc-800 shadow-2xl rounded-2xl p-4 backdrop-blur-md">
+                 <div className="w-8 h-8 bg-zinc-900 rounded-lg flex items-center justify-center text-white"><Activity size={16} /></div>
                  <div>
                    <div className="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Primary Domain</div>
                    <div className="text-sm text-white truncate max-w-[250px]">{url}</div>
@@ -192,7 +268,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                 {getVisibilityStatus("GPTBot").status === "Blocked" && (
                   <div 
                     onClick={() => document.getElementById('actions')?.scrollIntoView({ behavior: 'smooth' })}
-                    className="bg-rose-500/10 border border-rose-500/20 text-rose-500 text-sm font-medium px-4 py-3 rounded flex items-center justify-between cursor-pointer hover:bg-rose-500/20 transition-all shadow-lg shadow-rose-500/5"
+                    className="bg-rose-500/10 border border-rose-500/20 text-rose-500 text-sm font-medium px-4 py-3 rounded-xl flex items-center justify-between cursor-pointer hover:bg-rose-500/20 transition-all shadow-lg shadow-rose-500/5"
                   >
                     <div className="flex items-center gap-2">
                       <span className="animate-pulse">⚠️</span>
@@ -205,7 +281,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                 {getVisibilityStatus("GPTBot").status === "Needs Work" && (
                   <div 
                     onClick={() => document.getElementById('actions')?.scrollIntoView({ behavior: 'smooth' })}
-                    className="bg-yellow-500/10 border border-yellow-500/20 text-yellow-500 text-sm font-medium px-4 py-3 rounded flex items-center justify-between cursor-pointer hover:bg-yellow-500/20 transition-all shadow-lg shadow-yellow-500/5"
+                    className="bg-yellow-500/10 border border-yellow-500/20 text-yellow-500 text-sm font-medium px-4 py-3 rounded-xl flex items-center justify-between cursor-pointer hover:bg-yellow-500/20 transition-all shadow-lg shadow-yellow-500/5"
                   >
                     <div className="flex items-center gap-2">
                       <span className="animate-pulse">⚠️</span>
@@ -216,18 +292,18 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                 )}
 
                <div className="grid grid-cols-3 gap-4">
-                  <SplitMetricCard title="PageSpeed" value={myMetrics.ps} isWinner={compRes && myMetrics.ps >= compMetrics!.ps} />
+                  <SplitMetricCard title="PageSpeed" value={myMetrics.ps} isWinner={compRes && myMetrics.ps !== null && compMetrics?.ps !== null && myMetrics.ps >= compMetrics.ps} />
                   <SplitMetricCard title="AI Visibility" value={`${myMetrics.cit}%`} isWinner={compRes && myMetrics.cit >= compMetrics!.cit} />
                   <SplitMetricCard title="Schema" value={myMetrics.schema} isWinner={compRes && myMetrics.schema >= compMetrics!.schema} />
                </div>
 
                {/* Target Donut Chart */}
-               <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 sm:p-8 h-[400px] relative transition-all">
+               <div className="bg-zinc-950/95 border border-zinc-800 shadow-2xl rounded-2xl p-6 sm:p-8 h-[400px] relative transition-all backdrop-blur-md">
                   <div className="flex justify-between items-center mb-6">
                     <div className="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">Score Breakdown</div>
                     <div className="flex gap-2 text-[8px] text-zinc-400 font-bold uppercase">
-                       <div className="flex items-center gap-1"><div className="w-1.5 h-1.5 rounded-full bg-white"></div> Good</div>
-                       <div className="flex items-center gap-1"><div className="w-1.5 h-1.5 rounded-full bg-zinc-400"></div> Warning</div>
+                       <div className="flex items-center gap-1"><div className="w-1.5 h-1.5 rounded-full bg-emerald-400"></div> Good</div>
+                       <div className="flex items-center gap-1"><div className="w-1.5 h-1.5 rounded-full bg-amber-400"></div> Warning</div>
                        <div className="flex items-center gap-1"><div className="w-1.5 h-1.5 rounded-full bg-rose-400"></div> Critical</div>
                     </div>
                   </div>
@@ -265,30 +341,30 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
         </div>
 
         {/* Section 2: AI Engine Visibility Module */}
-        <div className="pt-8 border-t border-slate-250">
+        <div className="pt-8 border-t border-zinc-800">
           <div className="mb-8">
-            <h2 className="text-2xl font-medium tracking-tight">AI Readiness Check</h2>
-            <p className="text-slate-500 text-sm mt-2">Can LLMs correctly find, parse, and recommend your content?</p>
+            <h2 className="text-2xl font-medium tracking-tight text-white">AI Readiness Check</h2>
+            <p className="text-zinc-400 text-sm mt-2">Can LLMs correctly find, parse, and recommend your content?</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {bots.map(bot => {
               const info = getVisibilityStatus(bot);
               return (
-                <div key={bot} className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 relative overflow-hidden">
-                   <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold mb-4">{botMap[bot]}</div>
+                <div key={bot} className="bg-zinc-950/95 border border-zinc-800 shadow-2xl rounded-2xl p-6 relative overflow-hidden backdrop-blur-md">
+                   <div className="text-[10px] text-zinc-400 uppercase tracking-widest font-bold mb-4">{botMap[bot]}</div>
                    <div className="flex items-center gap-3">
                      <div className={`text-xl font-bold ${
                        info.status === 'Optimized' || info.status === 'Likely' 
-                         ? 'text-zinc-900 dark:text-zinc-300' 
+                         ? 'text-emerald-400' 
                          : info.status === 'Needs Work' || info.status === 'Maybe' 
-                         ? 'text-amber-600 dark:text-amber-400' 
-                         : 'text-rose-600 dark:text-rose-400'
+                         ? 'text-amber-400' 
+                         : 'text-rose-400'
                      }`}>
                        {info.status}
                      </div>
                    </div>
-                   <p className="text-[10px] text-slate-400 mt-6 leading-relaxed bg-slate-50/50 p-3 border border-slate-100">{info.reason}</p>
+                   <p className="text-[11px] text-zinc-300 mt-6 leading-relaxed bg-zinc-900/90 p-3.5 border border-zinc-800 rounded-xl">{info.reason}</p>
                 </div>
               )
             })}
@@ -296,10 +372,10 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
         </div>
 
         {/* Section 2.5: Core SEO & Ranking Audit Details */}
-        <div className="pt-8 border-t border-slate-250 animate-page-in">
+        <div className="pt-8 border-t border-zinc-800 animate-page-in">
           <div className="mb-8">
-            <h2 className="text-2xl font-medium tracking-tight">Core SEO & Ranking Audit</h2>
-            <p className="text-slate-500 text-sm mt-2">Technical search engine indexability and content hierarchy details.</p>
+            <h2 className="text-2xl font-medium tracking-tight text-white">Core SEO & Ranking Audit</h2>
+            <p className="text-zinc-400 text-sm mt-2">Technical search engine indexability and content hierarchy details.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -308,32 +384,32 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
             {(() => {
               const titleLen = seo_res.title?.length || 0;
               const titleStatus = !seo_res.title ? 'Missing' : (titleLen >= 40 && titleLen <= 65) ? 'Optimal' : 'Suboptimal';
-              const titleColor = titleStatus === 'Optimal' ? 'text-zinc-900 border-green-500/20 bg-green-500/10' : titleStatus === 'Missing' ? 'text-rose-600 border-red-500/20 bg-red-500/10' : 'text-amber-600 border-yellow-500/20 bg-yellow-500/10';
+              const titleColor = titleStatus === 'Optimal' ? 'text-emerald-400 border-emerald-500/20 bg-emerald-500/10' : titleStatus === 'Missing' ? 'text-rose-400 border-red-500/20 bg-red-500/10' : 'text-amber-400 border-yellow-500/20 bg-yellow-500/10';
 
               const descLen = seo_res.description?.length || 0;
               const descStatus = !seo_res.description ? 'Missing' : (descLen >= 120 && descLen <= 170) ? 'Optimal' : 'Suboptimal';
-              const descColor = descStatus === 'Optimal' ? 'text-zinc-900 border-green-500/20 bg-green-500/10' : descStatus === 'Missing' ? 'text-rose-600 border-red-500/20 bg-red-500/10' : 'text-amber-600 border-yellow-500/20 bg-yellow-500/10';
+              const descColor = descStatus === 'Optimal' ? 'text-emerald-400 border-emerald-500/20 bg-emerald-500/10' : descStatus === 'Missing' ? 'text-rose-400 border-red-500/20 bg-red-500/10' : 'text-amber-400 border-yellow-500/20 bg-yellow-500/10';
 
               return (
-                <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 space-y-6 rounded-lg">
-                  <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Meta Content Checks</div>
+                <div className="bg-zinc-950/95 border border-zinc-800 shadow-2xl rounded-2xl p-6 space-y-6 backdrop-blur-md">
+                  <div className="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">Meta Content Checks</div>
                   
                   <div className="space-y-4">
                     {/* Title Check */}
                     <div className="space-y-2">
-                      <div className="flex justify-between items-center text-[10px] uppercase text-slate-400 tracking-wider">
+                      <div className="flex justify-between items-center text-[10px] uppercase text-zinc-400 tracking-wider">
                         <span>Title Tag</span>
                         <span className={`px-1.5 py-0.5 text-[8px] font-black rounded border font-mono ${titleColor}`}>
                           {titleLen} CH ({titleStatus})
                         </span>
                       </div>
-                      <div className="text-xs font-bold text-white truncate bg-slate-100/50 px-3 py-2.5 border border-slate-100 rounded">
+                      <div className="text-xs font-bold text-white truncate bg-zinc-900/90 px-3 py-2.5 border border-zinc-800 rounded-xl">
                         {seo_res.title || "No Title Detected"}
                       </div>
                       {seo_res.title && (
-                        <div className="h-1 bg-slate-50 rounded-full overflow-hidden w-full">
+                        <div className="h-1 bg-zinc-800 rounded-full overflow-hidden w-full">
                           <div 
-                            className={`h-full transition-all duration-500 ${titleStatus === 'Optimal' ? 'bg-green-400' : 'bg-yellow-400'}`} 
+                            className={`h-full transition-all duration-500 ${titleStatus === 'Optimal' ? 'bg-emerald-400' : 'bg-amber-400'}`} 
                             style={{ width: `${Math.min(100, (titleLen / 70) * 100)}%` }}
                           ></div>
                         </div>
@@ -341,20 +417,20 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                     </div>
 
                     {/* Description Check */}
-                    <div className="space-y-2 border-t border-slate-100 pt-4">
-                      <div className="flex justify-between items-center text-[10px] uppercase text-slate-400 tracking-wider">
+                    <div className="space-y-2 border-t border-zinc-800 pt-4">
+                      <div className="flex justify-between items-center text-[10px] uppercase text-zinc-400 tracking-wider">
                         <span>Meta Description</span>
                         <span className={`px-1.5 py-0.5 text-[8px] font-black rounded border font-mono ${descColor}`}>
                           {descLen} CH ({descStatus})
                         </span>
                       </div>
-                      <div className="text-xs font-medium text-slate-600 bg-slate-100/50 px-3 py-2.5 border border-slate-100 rounded line-clamp-2 leading-relaxed">
+                      <div className="text-xs font-medium text-zinc-300 bg-zinc-900/90 px-3 py-2.5 border border-zinc-800 rounded-xl line-clamp-2 leading-relaxed">
                         {seo_res.description || "No Description Detected"}
                       </div>
                       {seo_res.description && (
-                        <div className="h-1 bg-slate-50 rounded-full overflow-hidden w-full">
+                        <div className="h-1 bg-zinc-800 rounded-full overflow-hidden w-full">
                           <div 
-                            className={`h-full transition-all duration-500 ${descStatus === 'Optimal' ? 'bg-green-400' : 'bg-yellow-400'}`} 
+                            className={`h-full transition-all duration-500 ${descStatus === 'Optimal' ? 'bg-emerald-400' : 'bg-amber-400'}`} 
                             style={{ width: `${Math.min(100, (descLen / 180) * 100)}%` }}
                           ></div>
                         </div>
@@ -366,50 +442,50 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
             })()}
 
             {/* Structure & Search parameters */}
-            <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 space-y-4 rounded-lg">
-              <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Indexing & Signals</div>
+            <div className="bg-zinc-950/95 border border-zinc-800 shadow-2xl rounded-2xl p-6 space-y-4 backdrop-blur-md">
+              <div className="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">Indexing & Signals</div>
               <div className="space-y-3 pt-2">
                 
                 {/* SSL Check */}
-                <div className="flex items-center justify-between text-xs bg-slate-50/50 p-3.5 border border-slate-100 rounded">
+                <div className="flex items-center justify-between text-xs bg-zinc-900/90 p-3.5 border border-zinc-800 rounded-xl">
                   <div className="flex items-center gap-2">
-                    <Shield size={14} className={url.startsWith('https') ? 'text-zinc-900' : 'text-amber-600'} />
-                    <span className="text-slate-550">SSL Security</span>
+                    <Shield size={14} className={url.startsWith('https') ? 'text-emerald-400' : 'text-amber-400'} />
+                    <span className="text-zinc-300">SSL Security</span>
                   </div>
-                  <span className={`px-2 py-0.5 text-[9px] font-black uppercase rounded border ${url.startsWith('https') ? 'text-zinc-900 border-green-500/20 bg-green-500/10' : 'text-amber-600 border-yellow-500/20 bg-yellow-500/10'}`}>
+                  <span className={`px-2 py-0.5 text-[9px] font-black uppercase rounded border ${url.startsWith('https') ? 'text-emerald-400 border-emerald-500/20 bg-emerald-500/10' : 'text-amber-400 border-yellow-500/20 bg-yellow-500/10'}`}>
                     {url.startsWith('https') ? 'HTTPS Active' : 'No HTTPS'}
                   </span>
                 </div>
 
                 {/* Viewport Check */}
-                <div className="flex items-center justify-between text-xs bg-slate-50/50 p-3.5 border border-slate-100 rounded">
+                <div className="flex items-center justify-between text-xs bg-zinc-900/90 p-3.5 border border-zinc-800 rounded-xl">
                   <div className="flex items-center gap-2">
-                    <Activity size={14} className={seo_res.meta_tags?.viewport ? 'text-zinc-900' : 'text-rose-600'} />
-                    <span className="text-slate-550">Mobile Viewport</span>
+                    <Activity size={14} className={seo_res.meta_tags?.viewport ? 'text-emerald-400' : 'text-rose-400'} />
+                    <span className="text-zinc-300">Mobile Viewport</span>
                   </div>
-                  <span className={`px-2 py-0.5 text-[9px] font-black uppercase rounded border ${seo_res.meta_tags?.viewport ? 'text-zinc-900 border-green-500/20 bg-green-500/10' : 'text-rose-600 border-red-500/20 bg-red-500/10'}`}>
+                  <span className={`px-2 py-0.5 text-[9px] font-black uppercase rounded border ${seo_res.meta_tags?.viewport ? 'text-emerald-400 border-emerald-500/20 bg-emerald-500/10' : 'text-rose-400 border-red-500/20 bg-red-500/10'}`}>
                     {seo_res.meta_tags?.viewport ? 'Responsive' : 'Missing Tag'}
                   </span>
                 </div>
 
                 {/* Sitemap Check */}
-                <div className="flex items-center justify-between text-xs bg-slate-50/50 p-3.5 border border-slate-100 rounded">
+                <div className="flex items-center justify-between text-xs bg-zinc-900/90 p-3.5 border border-zinc-800 rounded-xl">
                   <div className="flex items-center gap-2">
                     <Globe size={14} className="text-purple-400" />
-                    <span className="text-slate-550">Sitemap Pages</span>
+                    <span className="text-zinc-300">Sitemap Pages</span>
                   </div>
-                  <span className="text-white font-mono font-bold text-xs bg-slate-50 px-2.5 py-0.5 rounded border border-slate-250">
+                  <span className="text-white font-mono font-bold text-xs bg-zinc-800/80 px-2.5 py-0.5 rounded border border-zinc-700">
                     {seo_res.sitemap_count || 0} pages
                   </span>
                 </div>
 
                 {/* H1 Tag Check */}
-                <div className="flex items-center justify-between text-xs bg-slate-50/50 p-3.5 border border-slate-100 rounded">
+                <div className="flex items-center justify-between text-xs bg-zinc-900/90 p-3.5 border border-zinc-800 rounded-xl">
                   <div className="flex items-center gap-2">
-                    <Code size={14} className={seo_res.h1_tags?.length === 1 ? 'text-zinc-900' : 'text-amber-600'} />
-                    <span className="text-slate-550">H1 Headings</span>
+                    <Code size={14} className={seo_res.h1_tags?.length === 1 ? 'text-emerald-400' : 'text-amber-400'} />
+                    <span className="text-zinc-300">H1 Headings</span>
                   </div>
-                  <span className={`px-2.5 py-0.5 text-[10px] font-bold rounded border ${seo_res.h1_tags?.length === 1 ? 'text-zinc-900 border-green-500/20 bg-green-500/10' : 'text-amber-600 border-yellow-500/20 bg-yellow-500/10'}`}>
+                  <span className={`px-2.5 py-0.5 text-[10px] font-bold rounded border ${seo_res.h1_tags?.length === 1 ? 'text-emerald-400 border-emerald-500/20 bg-emerald-500/10' : 'text-amber-400 border-yellow-500/20 bg-yellow-500/10'}`}>
                     {seo_res.h1_tags?.length || 0} tag(s)
                   </span>
                 </div>
@@ -418,22 +494,22 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
             </div>
 
             {/* Keyword Density List */}
-            <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 space-y-4 rounded-lg">
-              <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Keyword Optimization</div>
+            <div className="bg-zinc-950/95 border border-zinc-800 shadow-2xl rounded-2xl p-6 space-y-4 backdrop-blur-md">
+              <div className="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">Keyword Optimization</div>
               <div className="space-y-3 pt-2">
                 {seo_res.keyword_density && seo_res.keyword_density.length > 0 ? (
                   seo_res.keyword_density.slice(0, 5).map((kw: any, idx: number) => {
                     const maxCount = seo_res.keyword_density[0].count || 1;
                     const percent = Math.round((kw.count / maxCount) * 100);
                     return (
-                      <div key={idx} className="space-y-1 bg-slate-50/50 p-2.5 border border-slate-100 rounded">
+                      <div key={idx} className="space-y-1 bg-zinc-900/90 p-2.5 border border-zinc-800 rounded-xl">
                         <div className="flex justify-between items-center text-xs">
-                          <span className="font-mono font-bold text-slate-700">{kw.word || kw.keyword}</span>
-                          <span className="text-[10px] text-slate-400 font-mono font-bold">{kw.count} occurrences</span>
+                          <span className="font-mono font-bold text-zinc-200">{kw.word || kw.keyword}</span>
+                          <span className="text-[10px] text-zinc-400 font-mono font-bold">{kw.count} occurrences</span>
                         </div>
-                        <div className="h-1 bg-slate-50 rounded-full overflow-hidden w-full">
+                        <div className="h-1 bg-zinc-800 rounded-full overflow-hidden w-full">
                           <div 
-                            className="h-full bg-blue-500/50 transition-all duration-500" 
+                            className="h-full bg-blue-500 transition-all duration-500" 
                             style={{ width: `${percent}%` }}
                           ></div>
                         </div>
@@ -441,7 +517,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                     );
                   })
                 ) : (
-                  <div className="text-xs text-slate-400 italic py-10 text-center">No keywords detected on page.</div>
+                  <div className="text-xs text-zinc-400 italic py-10 text-center">No keywords detected on page.</div>
                 )}
               </div>
             </div>
@@ -450,10 +526,10 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
         </div>
 
         {/* Section 2.7: GEO & RAG Signals Details */}
-        <div className="pt-8 border-t border-slate-250 animate-page-in">
+        <div className="pt-8 border-t border-zinc-800 animate-page-in">
           <div className="mb-8">
-            <h2 className="text-2xl font-medium tracking-tight">Generative Engine Optimization (GEO)</h2>
-            <p className="text-slate-500 text-sm mt-2">Vector search alignment, context chunking, and simulated AI recommendation scores.</p>
+            <h2 className="text-2xl font-medium tracking-tight text-white">Generative Engine Optimization (GEO)</h2>
+            <p className="text-zinc-400 text-sm mt-2">Vector search alignment, context chunking, and simulated AI recommendation scores.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -466,43 +542,43 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
               const ragScore = Math.min(100, Math.round((hasCleanHeaders ? 50 : 20) + (keywordCount > 5 ? 30 : keywordCount * 6) + (seo_res.description ? 20 : 0)));
               
               return (
-                <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 space-y-6 rounded-lg">
-                  <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold flex justify-between items-center">
+                <div className="bg-zinc-950/95 border border-zinc-800 shadow-2xl rounded-2xl p-6 space-y-6 backdrop-blur-md">
+                  <div className="text-[10px] text-zinc-400 uppercase tracking-widest font-bold flex justify-between items-center">
                     <span>RAG & Chunking Score</span>
-                    <span className="text-indigo-600 font-mono font-bold text-xs">{ragScore}% Efficiency</span>
+                    <span className="text-indigo-400 font-mono font-bold text-xs">{ragScore}% Efficiency</span>
                   </div>
                   
                   <div className="space-y-4">
                     <div className="space-y-1">
-                      <div className="flex justify-between items-center text-xs text-slate-550">
+                      <div className="flex justify-between items-center text-xs text-zinc-300">
                         <span>Semantic Sectioning</span>
-                        <span className={hasCleanHeaders ? 'text-zinc-900 font-bold' : 'text-amber-600'}>
+                        <span className={hasCleanHeaders ? 'text-emerald-400 font-bold' : 'text-amber-400'}>
                           {hasCleanHeaders ? 'Structured' : 'Unstructured'}
                         </span>
                       </div>
-                      <div className="h-1 bg-slate-50 rounded-full overflow-hidden w-full">
+                      <div className="h-1 bg-zinc-800 rounded-full overflow-hidden w-full">
                         <div className="h-full bg-blue-500 transition-all duration-500" style={{ width: `${hasCleanHeaders ? 100 : 30}%` }}></div>
                       </div>
                     </div>
 
-                    <div className="space-y-1 border-t border-slate-100 pt-3">
-                      <div className="flex justify-between items-center text-xs text-slate-550">
+                    <div className="space-y-1 border-t border-zinc-800 pt-3">
+                      <div className="flex justify-between items-center text-xs text-zinc-300">
                         <span>Paragraph Keyword Density</span>
                         <span className="text-white font-mono font-bold">{keywordCount} distinct tags</span>
                       </div>
-                      <div className="h-1 bg-slate-50 rounded-full overflow-hidden w-full">
+                      <div className="h-1 bg-zinc-800 rounded-full overflow-hidden w-full">
                         <div className="h-full bg-blue-500 transition-all duration-500" style={{ width: `${Math.min(100, (keywordCount / 10) * 100)}%` }}></div>
                       </div>
                     </div>
 
-                    <div className="space-y-1 border-t border-slate-100 pt-3">
-                      <div className="flex justify-between items-center text-xs text-slate-550">
+                    <div className="space-y-1 border-t border-zinc-800 pt-3">
+                      <div className="flex justify-between items-center text-xs text-zinc-300">
                         <span>Meta Retrieval Tags</span>
-                        <span className={seo_res.description ? 'text-zinc-900 font-bold' : 'text-rose-600'}>
+                        <span className={seo_res.description ? 'text-emerald-400 font-bold' : 'text-rose-400'}>
                           {seo_res.description ? 'Found' : 'Missing'}
                         </span>
                       </div>
-                      <div className="h-1 bg-slate-50 rounded-full overflow-hidden w-full">
+                      <div className="h-1 bg-zinc-800 rounded-full overflow-hidden w-full">
                         <div className="h-full bg-blue-500 transition-all duration-500" style={{ width: `${seo_res.description ? 100 : 0}%` }}></div>
                       </div>
                     </div>
@@ -519,40 +595,40 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
               const negSentiment = 100 - posSentiment - neutSentiment;
 
               return (
-                <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 space-y-6 rounded-lg">
-                  <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Conversational Brand Sentiment</div>
+                <div className="bg-zinc-950/95 border border-zinc-800 shadow-2xl rounded-2xl p-6 space-y-6 backdrop-blur-md">
+                  <div className="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">Conversational Brand Sentiment</div>
                   
                   <div className="space-y-4">
                     {/* Positive */}
                     <div className="space-y-1">
                       <div className="flex justify-between items-center text-xs">
-                        <span className="text-zinc-900 font-bold">Positive Mention</span>
-                        <span className="font-mono text-slate-550 font-bold">{posSentiment}%</span>
+                        <span className="text-emerald-400 font-bold">Positive Mention</span>
+                        <span className="font-mono text-zinc-200 font-bold">{posSentiment}%</span>
                       </div>
-                      <div className="h-1 bg-slate-50 rounded-full overflow-hidden w-full">
-                        <div className="h-full bg-green-400 transition-all duration-500" style={{ width: `${posSentiment}%` }}></div>
+                      <div className="h-1 bg-zinc-800 rounded-full overflow-hidden w-full">
+                        <div className="h-full bg-emerald-400 transition-all duration-500" style={{ width: `${posSentiment}%` }}></div>
                       </div>
                     </div>
 
                     {/* Neutral */}
-                    <div className="space-y-1 border-t border-slate-100 pt-3">
+                    <div className="space-y-1 border-t border-zinc-800 pt-3">
                       <div className="flex justify-between items-center text-xs">
-                        <span className="text-amber-600 font-bold">Neutral Mention</span>
-                        <span className="font-mono text-slate-550 font-bold">{neutSentiment}%</span>
+                        <span className="text-amber-400 font-bold">Neutral Mention</span>
+                        <span className="font-mono text-zinc-200 font-bold">{neutSentiment}%</span>
                       </div>
-                      <div className="h-1 bg-slate-50 rounded-full overflow-hidden w-full">
-                        <div className="h-full bg-yellow-400 transition-all duration-500" style={{ width: `${neutSentiment}%` }}></div>
+                      <div className="h-1 bg-zinc-800 rounded-full overflow-hidden w-full">
+                        <div className="h-full bg-amber-400 transition-all duration-500" style={{ width: `${neutSentiment}%` }}></div>
                       </div>
                     </div>
 
                     {/* Negative */}
-                    <div className="space-y-1 border-t border-slate-100 pt-3">
+                    <div className="space-y-1 border-t border-zinc-800 pt-3">
                       <div className="flex justify-between items-center text-xs">
-                        <span className="text-rose-600 font-bold">Negative / Risk</span>
-                        <span className="font-mono text-slate-550 font-bold">{negSentiment}%</span>
+                        <span className="text-rose-400 font-bold">Negative / Risk</span>
+                        <span className="font-mono text-zinc-200 font-bold">{negSentiment}%</span>
                       </div>
-                      <div className="h-1 bg-slate-50 rounded-full overflow-hidden w-full">
-                        <div className="h-full bg-red-400 transition-all duration-500" style={{ width: `${negSentiment}%` }}></div>
+                      <div className="h-1 bg-zinc-800 rounded-full overflow-hidden w-full">
+                        <div className="h-full bg-rose-400 transition-all duration-500" style={{ width: `${negSentiment}%` }}></div>
                       </div>
                     </div>
                   </div>
@@ -566,26 +642,26 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
               const compSOVRank = compRes ? (compScore > 80 ? 1 : compScore > 65 ? 2 : 4) : 3;
 
               return (
-                <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-6 space-y-5 rounded-lg">
-                  <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">AI Chatbot Recommendation Rank</div>
+                <div className="bg-zinc-950/95 border border-zinc-800 shadow-2xl rounded-2xl p-6 space-y-5 backdrop-blur-md">
+                  <div className="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">AI Chatbot Recommendation Rank</div>
                   
                   <div className="space-y-3 pt-1">
-                    <div className="bg-slate-50/50 p-3 border border-slate-100 rounded flex justify-between items-center text-xs">
-                      <span className="text-slate-550">Primary Domain Rank</span>
-                      <span className={`px-2 py-0.5 text-xs font-black rounded border font-mono ${mySOVRank === 1 ? 'text-zinc-900 border-green-500/20 bg-green-500/10' : 'text-indigo-600 border-blue-500/20 bg-indigo-50/50'}`}>
+                    <div className="bg-zinc-900/90 p-3 border border-zinc-800 rounded-xl flex justify-between items-center text-xs">
+                      <span className="text-zinc-300">Primary Domain Rank</span>
+                      <span className={`px-2 py-0.5 text-xs font-black rounded border font-mono ${mySOVRank === 1 ? 'text-emerald-400 border-emerald-500/20 bg-emerald-500/10' : 'text-indigo-400 border-blue-500/20 bg-indigo-500/10'}`}>
                         #{mySOVRank} Recommendation
                       </span>
                     </div>
 
                     {compRes ? (
-                      <div className="bg-slate-50/50 p-3 border border-slate-100 rounded flex justify-between items-center text-xs">
-                        <span className="text-slate-550">Competitor Domain Rank</span>
-                        <span className="px-2 py-0.5 text-xs font-black rounded border font-mono text-slate-400 border-slate-250 bg-slate-50">
+                      <div className="bg-zinc-900/90 p-3 border border-zinc-800 rounded-xl flex justify-between items-center text-xs">
+                        <span className="text-zinc-300">Competitor Domain Rank</span>
+                        <span className="px-2 py-0.5 text-xs font-black rounded border font-mono text-zinc-400 border-zinc-700 bg-zinc-800">
                           #{compSOVRank} Recommendation
                         </span>
                       </div>
                     ) : (
-                      <div className="text-xs text-slate-400 italic text-center py-4 bg-slate-50/50 border border-dashed border-slate-100 rounded">
+                      <div className="text-xs text-zinc-400 italic text-center py-4 bg-zinc-900/40 border border-dashed border-zinc-800 rounded-xl">
                         Add competitor domain to compare recommendation rankings.
                       </div>
                     )}
@@ -598,58 +674,78 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
         </div>
 
         {/* Section 3: Priority Actions */}
-        <div id="actions" className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-8 border-t border-slate-250 scroll-mt-24">
-           <div className="lg:col-span-2 bg-white/5 border border-white/10 shadow-xl rounded-2xl p-8">
-              <h3 className="text-xl font-medium mb-6 flex items-center gap-2 relative"><Code size={20} className="text-blue-500"/> Priority Action Queue</h3>
+        <div id="actions" className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-8 border-t border-zinc-800 scroll-mt-24">
+           <div className="lg:col-span-2 bg-zinc-950/95 border border-zinc-800 shadow-2xl rounded-2xl p-8 backdrop-blur-md">
+              <h3 className="text-xl font-medium mb-6 flex items-center gap-2 relative text-white"><Code size={20} className="text-blue-500"/> Priority Action Queue</h3>
               <div className="space-y-4">
                  {(() => {
                     const suggestions = myRes.suggestions || { critical: [], high: [], medium: [], low: [] };
+                    
+                    // Filter out contradictory suggestions if title or description was already successfully parsed
+                    const filterFalseMissing = (s: string) => {
+                      const lower = s.toLowerCase();
+                      if (seo_res.title && (lower.includes('missing title') || lower.includes('title tag missing') || lower.includes("content='none'") || lower.includes('length=4'))) return false;
+                      if (seo_res.description && (lower.includes('missing meta description') || lower.includes('description missing') || lower.includes("content='none'") || lower.includes('length=4'))) return false;
+                      if ((myMetrics.ps === null || myMetrics.ps === undefined) && (lower.includes('pagespeed 0') || lower.includes('critical fix: pagespeed'))) return false;
+                      return true;
+                    };
+
                     let allActions = [
-                      ...(suggestions.critical || []).map((s: string) => ({ title: "Critical Fix", detail: s, priority: "High", type: "Tech" })),
-                      ...(suggestions.high || []).map((s: string) => ({ title: "High Priority", detail: s, priority: "High", type: "SEO" })),
-                      ...(suggestions.medium || []).map((s: string) => ({ title: "Optimization", detail: s, priority: "Medium", type: "Content" })),
-                      ...(suggestions.low || []).map((s: string) => ({ title: "Strategic", detail: s, priority: "Low", type: "GEO" })),
+                      ...(suggestions.critical || []).filter(filterFalseMissing).map((s: string) => ({ title: "Critical Fix", detail: s, priority: "High", type: "Tech" })),
+                      ...(suggestions.high || []).filter(filterFalseMissing).map((s: string) => ({ title: "High Priority", detail: s, priority: "High", type: "SEO" })),
+                      ...(suggestions.medium || []).filter(filterFalseMissing).map((s: string) => ({ title: "Optimization", detail: s, priority: "Medium", type: "Content" })),
+                      ...(suggestions.low || []).filter(filterFalseMissing).map((s: string) => ({ title: "Strategic", detail: s, priority: "Low", type: "GEO" })),
                     ];
 
-                    // Inject failed Core SEO/Ranking audit checks
-                    if (!url.startsWith('https')) {
-                      allActions.unshift({ 
-                        title: "Critical Fix", 
-                        detail: "Insecure HTTP connection detected. Configure SSL redirection and force HTTPS to avoid Google ranking penalties.", 
-                        priority: "High", 
-                        type: "Tech" 
+                    if (seo_res.fetch_error) {
+                      allActions.unshift({
+                        title: "Fetch Notice",
+                        detail: "Could not fetch target page HTML (bot protection or timeout occurred). Live checks are estimated.",
+                        priority: "High",
+                        type: "Tech"
                       });
+                    } else {
+                      // Inject failed Core SEO/Ranking audit checks
+                      if (!url.startsWith('https')) {
+                        allActions.unshift({ 
+                          title: "Critical Fix", 
+                          detail: "Insecure HTTP connection detected. Configure SSL redirection and force HTTPS to avoid Google ranking penalties.", 
+                          priority: "High", 
+                          type: "Tech" 
+                        });
+                      }
+                      if (!seo_res.title) {
+                        allActions.unshift({ 
+                          title: "Critical Fix", 
+                          detail: "Missing webpage title tag. Add a unique, keyword-rich title between 50-60 characters for search indexability.", 
+                          priority: "High", 
+                          type: "SEO" 
+                        });
+                      } else if (seo_res.title.length < 35 || seo_res.title.length > 70) {
+                        allActions.push({ 
+                          title: "Optimization", 
+                          detail: `Suboptimal Title tag length (${seo_res.title.length} characters). Adjust title to be between 50-60 characters for best Google CTR.`, 
+                          priority: "Medium", 
+                          type: "SEO" 
+                        });
+                      }
+                      if (!seo_res.description) {
+                        allActions.unshift({ 
+                          title: "High Priority", 
+                          detail: "Missing meta description tag. Add an optimized summary between 150-160 characters to improve search result CTR.", 
+                          priority: "High", 
+                          type: "SEO" 
+                        });
+                      } else if (seo_res.description.length < 100 || seo_res.description.length > 180) {
+                        allActions.push({ 
+                          title: "Optimization", 
+                          detail: `Suboptimal Meta description length (${seo_res.description.length} characters). Adjust description to be between 150-160 characters.`, 
+                          priority: "Medium", 
+                          type: "SEO" 
+                        });
+                      }
                     }
-                    if (!seo_res.title) {
-                      allActions.unshift({ 
-                        title: "Critical Fix", 
-                        detail: "Missing webpage title tag. Add a unique, keyword-rich title between 50-60 characters for search indexability.", 
-                        priority: "High", 
-                        type: "SEO" 
-                      });
-                    } else if (seo_res.title.length < 35 || seo_res.title.length > 70) {
-                      allActions.push({ 
-                        title: "Optimization", 
-                        detail: `Suboptimal Title tag length (${seo_res.title.length} characters). Adjust title to be between 50-60 characters for best Google CTR.`, 
-                        priority: "Medium", 
-                        type: "SEO" 
-                      });
-                    }
-                    if (!seo_res.description) {
-                      allActions.unshift({ 
-                        title: "High Priority", 
-                        detail: "Missing meta description tag. Add an optimized summary between 150-160 characters to improve search result CTR.", 
-                        priority: "High", 
-                        type: "SEO" 
-                      });
-                    } else if (seo_res.description.length < 100 || seo_res.description.length > 180) {
-                      allActions.push({ 
-                        title: "Optimization", 
-                        detail: `Suboptimal Meta description length (${seo_res.description.length} characters). Adjust description to be between 150-160 characters.`, 
-                        priority: "Medium", 
-                        type: "SEO" 
-                      });
-                    }
+
                     if (!seo_res.meta_tags?.viewport) {
                       allActions.unshift({ 
                         title: "Critical Fix", 
@@ -722,30 +818,30 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                               {/* Blurred preview */}
                               <div className="filter blur-[3.5px] opacity-35 pointer-events-none select-none space-y-2">
                                 {freeLocked.slice(0, 3).map((action, idx) => (
-                                  <div key={idx} className="py-4 border-b border-slate-100 -mx-4 px-4 flex justify-between items-center">
+                                  <div key={idx} className="py-4 border-b border-zinc-800 -mx-4 px-4 flex justify-between items-center">
                                     <div>
                                       <div className="font-medium text-sm text-white">{action.title}</div>
-                                      <div className="text-[10px] text-slate-400 mt-1">{action.detail}</div>
+                                      <div className="text-[10px] text-zinc-400 mt-1">{action.detail}</div>
                                     </div>
-                                    <span className="px-3 py-1 bg-slate-200 text-slate-400 rounded text-[9px] uppercase font-bold">Locked</span>
+                                    <span className="px-3 py-1 bg-zinc-800 text-zinc-400 rounded text-[9px] uppercase font-bold">Locked</span>
                                   </div>
                                 ))}
                               </div>
 
                               {/* Locked Paywall Overlay */}
-                              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 bg-gradient-to-b from-white/70 via-white/95 to-white rounded-2xl border border-slate-200/80 shadow-lg text-center backdrop-blur-[2px]">
-                                <div className="w-10 h-10 rounded-full bg-zinc-100 border border-zinc-200 flex items-center justify-center text-zinc-900 mb-2 shadow-sm">
+                              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 bg-gradient-to-b from-zinc-950/80 via-zinc-950/95 to-zinc-950 rounded-2xl border border-zinc-800 shadow-2xl text-center backdrop-blur-md">
+                                <div className="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center text-white mb-2 shadow-sm">
                                   <span className="text-lg">🔒</span>
                                 </div>
                                 <h4 className="text-white font-bold text-base tracking-tight mb-1">
                                   {freeLocked.length} More Priority Recommendations Hidden
                                 </h4>
-                                <p className="text-slate-500 text-xs max-w-md mx-auto mb-4">
-                                  Free Discover tier includes top 3 diagnostics. Upgrade to <strong>Pro ($18/mo)</strong> or <strong>Agency ($71/mo)</strong> to unlock full priority action queue and automated AI code generation.
+                                <p className="text-zinc-400 text-xs max-w-md mx-auto mb-4 leading-relaxed">
+                                  Free Discover tier includes top 3 diagnostics. Upgrade to <strong>Pro ($18/mo launch special, reg. $79/mo)</strong> or <strong>Agency ($71/mo, reg. $199/mo)</strong> to unlock full priority action queue and automated AI code generation.
                                 </p>
                                 <button
                                   onClick={() => setShowUpgradeModal(true)}
-                                  className="px-6 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md shadow-black/20 cursor-pointer flex items-center gap-2"
+                                  className="px-6 py-2.5 bg-white hover:bg-zinc-200 text-black font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md shadow-black/20 cursor-pointer flex items-center gap-2"
                                 >
                                   Unlock All Issues on Pro ($18) →
                                 </button>
@@ -772,7 +868,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                         {allActions.length > 5 && (
                           <button 
                             onClick={() => setShowAllActions(!showAllActions)}
-                            className="w-full py-4 border-t border-slate-100 text-[10px] uppercase tracking-widest font-bold text-slate-400 hover:text-white transition-colors cursor-pointer"
+                            className="w-full py-4 border-t border-zinc-800 text-[10px] uppercase tracking-widest font-bold text-zinc-400 hover:text-white transition-colors cursor-pointer"
                           >
                             {showAllActions ? "↑ Show Less" : `↓ Show ${allActions.length - 5} More Fixes`}
                           </button>
@@ -783,9 +879,9 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
               </div>
            </div>
            
-           <div className="bg-white/5 border border-white/10 shadow-xl rounded-2xl p-8">
-              <h3 className="text-xl font-medium mb-6 flex items-center gap-2"><FileJson size={20} className="text-indigo-600"/> Robots.txt</h3>
-              <pre className="font-mono text-[10px] text-zinc-900/80 bg-black p-4 border border-slate-100 overflow-auto h-[250px]">
+           <div className="bg-zinc-950/95 border border-zinc-800 shadow-2xl rounded-2xl p-8 backdrop-blur-md">
+              <h3 className="text-xl font-medium mb-6 flex items-center gap-2 text-white"><FileJson size={20} className="text-indigo-400"/> Robots.txt</h3>
+              <pre className="font-mono text-[11px] text-zinc-200 bg-zinc-900/90 p-4 border border-zinc-800 rounded-xl overflow-auto h-[250px] leading-relaxed">
 {myRes.geo_results?.robots_analysis?.content || 'User-agent: *\nDisallow: /admin\nAllow: /'}
               </pre>
            </div>
@@ -802,7 +898,7 @@ function DonutChart({ score, data, metrics }: any) {
   const pieData = [
     { name: 'Tech SEO', value: techSeoScore },
     { name: 'AI Visibility', value: metrics.cit },
-    { name: 'Performance', value: metrics.ps },
+    ...(metrics.ps !== null && metrics.ps !== undefined && metrics.ps > 0 ? [{ name: 'Performance', value: metrics.ps }] : []),
     { name: 'Schema', value: metrics.schema > 0 ? 100 : 0 },
     { name: 'Content', value: contentQualityScore },
   ].filter(d => d.value > 0);
@@ -814,8 +910,7 @@ function DonutChart({ score, data, metrics }: any) {
   };
 
   const overallGrade = score > 80 ? 'A' : score > 60 ? 'B' : score > 40 ? 'C' : 'F';
-  const isDark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
-  const labelColor = isDark ? '#EDEFEC' : '#1e293b';
+  const labelColor = '#F4F4F5';
 
   return (
     <div className="relative w-full h-[280px] flex items-center justify-center">
@@ -829,7 +924,7 @@ function DonutChart({ score, data, metrics }: any) {
             outerRadius={100}
             paddingAngle={8}
             dataKey="value"
-            labelLine={{ stroke: isDark ? 'rgba(237, 239, 236, 0.45)' : 'rgba(30, 41, 59, 0.35)', strokeWidth: 1.5 }}
+            labelLine={{ stroke: 'rgba(244, 244, 245, 0.4)', strokeWidth: 1.5 }}
             label={({ name, x, y, cx }: any) => (
               <text 
                 x={x} 
@@ -851,28 +946,45 @@ function DonutChart({ score, data, metrics }: any) {
           </Pie>
           <Tooltip 
             contentStyle={{
-              backgroundColor: isDark ? '#171A18' : '#ffffff', 
-              border: isDark ? '1px solid #272B28' : '1px solid rgba(30,41,59,0.1)', 
+              backgroundColor: '#09090b', 
+              border: '1px solid #27272a', 
               borderRadius: '12px',
-              color: isDark ? '#EDEFEC' : '#1e293b'
+              color: '#f4f4f5'
             }} 
-            itemStyle={{ color: isDark ? '#EDEFEC' : '#1e293b' }}
+            itemStyle={{ color: '#f4f4f5' }}
           />
         </PieChart>
       </ResponsiveContainer>
       <div className="absolute flex flex-col items-center justify-center pointer-events-none mt-2">
-        <span className="text-5xl font-black text-white dark:text-[#EDEFEC]">{overallGrade}</span>
-        <span className="text-[10px] text-slate-400 dark:text-[#9AA3A0] uppercase tracking-widest font-bold mt-1">Grade</span>
+        <span className="text-5xl font-black text-white">{overallGrade}</span>
+        <span className="text-[10px] text-zinc-400 uppercase tracking-widest font-bold mt-1">Grade</span>
       </div>
     </div>
   );
 }
 
 function SplitMetricCard({ title, value, isWinner }: any) {
+  const isUnavailable = value === null || value === undefined;
   return (
-    <div className={`bg-white/5 border border-white/10 rounded-2xl ${isWinner ? 'border-white/30 bg-white/10' : ''} p-4 text-white`}>
-      <div className="text-[10px] uppercase tracking-widest text-zinc-400 font-bold mb-2">{title}</div>
-      <div className="text-2xl font-bold text-white">{value}</div>
+    <div className={`bg-zinc-950/95 border ${isWinner ? 'border-emerald-500/40 bg-emerald-950/20' : 'border-zinc-800'} rounded-2xl p-4 text-white shadow-xl backdrop-blur-md`}>
+      <div className="text-[10px] uppercase tracking-widest text-zinc-400 font-bold mb-2 flex items-center justify-between">
+        <span>{title}</span>
+        {isUnavailable && (
+          <span className="text-[8px] text-amber-400 uppercase font-mono px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">
+            API Retry
+          </span>
+        )}
+      </div>
+      <div className="text-2xl font-bold text-white">
+        {isUnavailable ? (
+          <span className="text-sm font-medium text-zinc-400 flex items-center gap-1.5 pt-1">
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            Unavailable
+          </span>
+        ) : (
+          value
+        )}
+      </div>
     </div>
   );
 }

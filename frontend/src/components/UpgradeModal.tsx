@@ -38,7 +38,7 @@ export default function UpgradeModal({ isOpen, onClose, featureName }: UpgradeMo
           Unlock {featureName}
         </h3>
         <p className="text-slate-500 text-xs leading-relaxed max-w-sm mx-auto mb-6">
-          This feature is available on Pro ($18/mo) and Agency ($71/mo) plans. Upgrade now to unlock AI code generation, unblurred priority fixes, and competitor duels.
+          This feature is available on <strong>Pro ($18/mo launch rate, reg. $79/mo)</strong> and <strong>Agency ($71/mo, reg. $199/mo)</strong> plans. Upgrade now to unlock automated AI code generation, unblurred priority action queue, and competitor duels.
         </p>
 
         {/* Benefits Checklist */}
