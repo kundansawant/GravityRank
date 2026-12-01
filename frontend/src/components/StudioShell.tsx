@@ -74,8 +74,8 @@ export default function StudioShell({
           --trust-bg:#28282a;
           --trust-border:rgba(255,255,255,0.4);
           --trust-text:#c4c2c3;
-          --font-sans:"Inter","Segoe UI",system-ui,sans-serif;
-          --font-display:"BubbledotICG-FinePos","Geist Pixel Circle",monospace;
+          --font-sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+          --font-display:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
           position:fixed;
           inset:0;
           background:var(--bg);
