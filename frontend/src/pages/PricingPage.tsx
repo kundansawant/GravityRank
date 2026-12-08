@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import StudioShell from "../components/StudioShell";
 import { usePageMeta } from "../lib/usePageMeta";
 import { useUser } from "@clerk/clerk-react";
+import { trackCheckoutStarted } from "../lib/analytics";
 
 export default function PricingPage() {
   const { user, isLoaded } = useUser();
@@ -355,6 +356,7 @@ export default function PricingPage() {
                 <a
                   href={p.href}
                   className="pkg-btn"
+                  onClick={() => trackCheckoutStarted(p.name === "Business" ? "agency" : "pro")}
                 >
                   {p.ctaText}
                 </a>

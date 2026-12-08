@@ -37,18 +37,24 @@ async def create_dodo_checkout_session(
         "Content-Type": "application/json"
     }
 
-    payload = {
-        "product_id": product_id,
-        "customer": {
-            "email": email,
-            "name": name or email.split("@")[0]
-        },
+    payload: Dict[str, Any] = {
+        "product_cart": [
+            {
+                "product_id": product_id,
+                "quantity": 1
+            }
+        ],
         "metadata": {
             "user_id": user_id,
             "plan": plan_clean
         },
         "return_url": return_url
     }
+    if email:
+        payload["customer"] = {
+            "email": email,
+            "name": name or email.split("@")[0]
+        }
 
     try:
         async with httpx.AsyncClient(timeout=12.0) as client:

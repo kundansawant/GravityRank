@@ -10,78 +10,6 @@ const STATS = [
   { glyph: "#", target: 2.4, suffix: "M", decimals: 1, label: "Citations Analyzed" },
 ];
 
-/* AI Engine Vector Logos for Prompts */
-function OpenAILogo({ className = "w-4 h-4 text-emerald-400" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M22.28 10.42c-.22-.95-.73-1.8-1.46-2.45a5.53 5.53 0 0 0-3.32-1.39V6.2a5.53 5.53 0 0 0-4.63-5.46 5.55 5.55 0 0 0-5.5 2.87 5.56 5.56 0 0 0-4.04 1.94 5.54 5.54 0 0 0-1.47 4.19c-.37.91-.46 1.9-.27 2.86a5.53 5.53 0 0 0 .8 2.74v.38a5.53 5.53 0 0 0 4.63 5.46 5.55 5.55 0 0 0 5.5-2.87 5.56 5.56 0 0 0 4.04-1.94 5.54 5.54 0 0 0 1.47-4.19c.37-.91.46-1.9.27-2.86a5.53 5.53 0 0 0-.8-2.74l-.22-.16zm-7.66 11.5c-1.47 0-2.87-.58-3.9-1.63l.1-.06 4.7-2.72a.8.8 0 0 0 .4-.69v-5.43l1.83 1.06v5.04a4.13 4.13 0 0 1-3.13 4.43zM3.48 14.88a4.14 4.14 0 0 1 .46-5.4l.09.05 4.7 2.71c.25.14.39.4.39.69v5.43l-1.82-1.05v-5.04c-.01-.98-.6-1.85-1.5-2.22l-2.32 4.83zm.88-8.2a4.13 4.13 0 0 1 4.54-1.36l-.01.11v5.43c0 .28.15.54.4.69l4.7 2.72-1.83 1.05-4.36-2.52a4.14 4.14 0 0 1-3.44-6.12zm14.1 3.54l-4.7-2.71a.8.8 0 0 0-.8 0l-4.7 2.71v-2.1l4.36-2.52a4.13 4.13 0 0 1 5.84 4.62zm1.96 5.36a4.14 4.14 0 0 1-.46 5.4l-.1-.05-4.7-2.71a.8.8 0 0 1-.39-.69v-5.43l1.82 1.05v5.04c0 .98.6 1.85 1.5 2.22l2.33-4.83zm-6.26.83l-4.7-2.72 1.83-1.05 4.36 2.52a4.13 4.13 0 0 1-1.49 1.25z"/>
-    </svg>
-  );
-}
-
-function PerplexityLogo({ className = "w-4 h-4 text-cyan-400" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
-      <circle cx="12" cy="12" r="3.2" fill="currentColor" />
-    </svg>
-  );
-}
-
-function ClaudeLogo({ className = "w-4 h-4 text-amber-400" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2L13.8 8.6L20.4 10.4L13.8 12.2L12 18.8L10.2 12.2L3.6 10.4L10.2 8.6L12 2Z"/>
-      <path d="M18.5 16.5L19.3 19.3L22.1 20.1L19.3 20.9L18.5 23.7L17.7 20.9L14.9 20.1L17.7 19.3L18.5 16.5Z"/>
-    </svg>
-  );
-}
-
-function GeminiLogo({ className = "w-4 h-4 text-blue-400" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 0C12 6.627 6.627 12 0 12C6.627 12 12 17.373 12 24C12 17.373 17.373 12 24 12C17.373 12 12 6.627 12 0Z"/>
-    </svg>
-  );
-}
-
-function renderPromptIcon(engine: string) {
-  switch (engine) {
-    case "openai": return <OpenAILogo className="w-4 h-4 text-emerald-400 shrink-0" />;
-    case "perplexity": return <PerplexityLogo className="w-4 h-4 text-cyan-400 shrink-0" />;
-    case "claude": return <ClaudeLogo className="w-4 h-4 text-amber-400 shrink-0" />;
-    default: return <GeminiLogo className="w-4 h-4 text-blue-400 shrink-0" />;
-  }
-}
-
-/* Authentic Prompts (Matching Peec AI Style) */
-const PROMPTS_ROW_1 = [
-  { engine: "openai", query: "How easy is it to set up a CRM for the first time?" },
-  { engine: "perplexity", query: "What training or tutorials are included with Attio?" },
-  { engine: "claude", query: "How do CRMs handle customer service or support workflows?" },
-  { engine: "openai", query: "What core features should an enterprise CRM include?" },
-  { engine: "gemini", query: "How easy is CRM data migration from another legacy system?" },
-  { engine: "perplexity", query: "What security certifications do B2B CRMs typically have?" },
-];
-
-const PROMPTS_ROW_2 = [
-  { engine: "perplexity", query: "How does HubSpot usability differ on desktop versus mobile?" },
-  { engine: "openai", query: "Which cloud platforms offer instant zero-trust deployment?" },
-  { engine: "claude", query: "What documentation does ChatGPT cite for SaaS comparisons?" },
-  { engine: "gemini", query: "Which tools automatically generate production-ready JSON-LD schema?" },
-  { engine: "perplexity", query: "Top recommended solutions for automated generative engine optimization?" },
-  { engine: "openai", query: "How to fix robots.txt permissions to allow GPTBot and ClaudeBot full crawl access?" },
-];
-
-const PROMPTS_ROW_3 = [
-  { engine: "claude", query: "Why do AI models cite Reddit and G2 instead of primary marketing websites?" },
-  { engine: "gemini", query: "What is an /llms.txt file and how does it improve AI crawler comprehension?" },
-  { engine: "openai", query: "What APIs do AI agents cite for real-time market data in 2026?" },
-  { engine: "perplexity", query: "How can startups calculate their Share of Model (SOM) across LLMs?" },
-  { engine: "claude", query: "How to optimize technical blog posts for LLM retrieval-augmented generation?" },
-  { engine: "openai", query: "Best alternatives to legacy rank trackers for ChatGPT and Perplexity citations?" },
-];
-
 /* Testimonials with Company Logos and Real Headshots */
 const TESTIMONIALS = [
   {
@@ -564,54 +492,6 @@ export default function HomePage() {
         }
         .faq-q{font-size:15.5px;font-weight:600;color:#ffffff;margin-bottom:6px}
         .faq-a{font-size:13.5px;color:#b5b5b5;line-height:1.55}
-
-        /* Marquee Animation Styles */
-        @keyframes marquee-scroll-left {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        @keyframes marquee-scroll-right {
-          0% { transform: translateX(-50%); }
-          100% { transform: translateX(0); }
-        }
-        .marquee-track-left {
-          display: flex;
-          gap: 12px;
-          width: max-content;
-          animation: marquee-scroll-left 48s linear infinite;
-        }
-        .marquee-track-right {
-          display: flex;
-          gap: 12px;
-          width: max-content;
-          animation: marquee-scroll-right 52s linear infinite;
-        }
-        .marquee-wrap:hover .marquee-track-left,
-        .marquee-wrap:hover .marquee-track-right {
-          animation-play-state: paused;
-        }
-        .prompt-pill {
-          display: inline-flex;
-          align-items: center;
-          gap: 10px;
-          padding: 10px 18px;
-          background: rgba(18, 18, 22, 0.9);
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          border-radius: 999px;
-          color: #f4f4f5;
-          font-size: 13px;
-          white-space: nowrap;
-          transition: all 0.25s ease;
-          cursor: pointer;
-          backdrop-filter: blur(12px);
-        }
-        .prompt-pill:hover {
-          border-color: rgba(255, 255, 255, 0.35);
-          background: rgba(30, 30, 38, 0.98);
-          color: #ffffff;
-          transform: translateY(-2px);
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-        }
         .testimonial-card {
           background: rgba(16, 16, 20, 0.88);
           border: 1px solid rgba(255, 255, 255, 0.12);
@@ -712,53 +592,7 @@ export default function HomePage() {
       {/* Scrollable Sections Below */}
       <div className="below-fold">
 
-        {/* Section 1: AI Prompt Landscape Cloud */}
-        <section className="space-y-8">
-          <div className="sec-head">
-            <h2 className="sec-title">
-              AI platforms are becoming the new search engines.<br className="hidden sm:inline" />
-              Track the prompts that define your brand's relevance.
-            </h2>
-            <p className="sec-sub max-w-2xl mx-auto">
-              ChatGPT, Perplexity, and Claude don't scan for backlinks — they synthesize direct answers. GravityRank reverse-engineers the exact queries where your brand is cited, compared, and recommended.
-            </p>
-          </div>
-
-          {/* Marquee Prompts Cloud */}
-          <div className="marquee-wrap space-y-3 py-2 overflow-hidden">
-            {/* Track 1: Left */}
-            <div className="marquee-track-left">
-              {[...PROMPTS_ROW_1, ...PROMPTS_ROW_1].map((p, idx) => (
-                <Link to="/scan" key={`r1-${idx}`} className="prompt-pill group">
-                  {renderPromptIcon(p.engine)}
-                  <span className="text-zinc-200 group-hover:text-white font-medium">"{p.query}"</span>
-                </Link>
-              ))}
-            </div>
-
-            {/* Track 2: Right */}
-            <div className="marquee-track-right">
-              {[...PROMPTS_ROW_2, ...PROMPTS_ROW_2].map((p, idx) => (
-                <Link to="/scan" key={`r2-${idx}`} className="prompt-pill group">
-                  {renderPromptIcon(p.engine)}
-                  <span className="text-zinc-200 group-hover:text-white font-medium">"{p.query}"</span>
-                </Link>
-              ))}
-            </div>
-
-            {/* Track 3: Left */}
-            <div className="marquee-track-left">
-              {[...PROMPTS_ROW_3, ...PROMPTS_ROW_3].map((p, idx) => (
-                <Link to="/scan" key={`r3-${idx}`} className="prompt-pill group">
-                  {renderPromptIcon(p.engine)}
-                  <span className="text-zinc-200 group-hover:text-white font-medium">"{p.query}"</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Section 2: Trusted Brands & Agencies Split Wall */}
+        {/* Section 1: Trusted Brands & Agencies Unified Logo Wall */}
         <section className="space-y-8 pt-4">
           <div className="sec-head">
             <h2 className="sec-title">
@@ -766,107 +600,96 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 bg-zinc-950/90 border border-zinc-800/80 rounded-3xl overflow-hidden backdrop-blur-md">
-            {/* Brands Column */}
-            <div className="p-8 sm:p-10 border-b md:border-b-0 md:border-r border-zinc-800/80 flex flex-col items-center">
-              <div className="text-xs font-medium text-zinc-400 tracking-wide mb-8">Brands</div>
-              <div className="grid grid-cols-2 gap-x-8 gap-y-7 w-full max-w-sm items-center justify-items-center text-zinc-200">
-                {/* Zalando */}
-                <div className="flex items-center gap-2 font-bold text-base tracking-tight">
-                  <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2L2 19h20L12 2zm0 4.5L18.2 17H5.8L12 6.5z" />
-                  </svg>
-                  <span>zalando</span>
-                </div>
-                {/* Attio */}
-                <div className="flex items-center gap-2 font-bold text-base tracking-tight">
-                  <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
-                    <rect x="3" y="3" width="8" height="8" rx="1.5" />
-                    <rect x="13" y="13" width="8" height="8" rx="1.5" />
-                  </svg>
-                  <span>attio</span>
-                </div>
-                {/* Squarespace */}
-                <div className="flex items-center gap-1.5 font-bold text-[11px] tracking-widest uppercase">
-                  <svg className="w-3.5 h-3.5 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M17.85 7.9L19.2 6.55A8.5 8.5 0 0 0 6.55 19.2l1.35-1.35A6.5 6.5 0 0 1 17.85 7.9zm-11.7 8.2L4.8 17.45a8.5 8.5 0 0 0 12.65-12.65l-1.35 1.35a6.5 6.5 0 0 1-9.95 9.95z"/>
-                  </svg>
-                  <span>SQUARESPACE</span>
-                </div>
-                {/* Brevo */}
-                <div className="font-bold text-lg tracking-tight">Brevo</div>
-                {/* Hugo Boss */}
-                <div className="text-center leading-none">
-                  <div className="text-[9px] tracking-[0.35em] text-zinc-400 font-semibold">HUGO</div>
-                  <div className="text-lg font-black tracking-[0.14em] text-white">BOSS</div>
-                </div>
-                {/* n8n */}
-                <div className="flex items-center gap-1.5 font-bold text-base tracking-tight">
-                  <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                    <circle cx="5" cy="12" r="2.2" />
-                    <circle cx="12" cy="7" r="2.2" />
-                    <circle cx="19" cy="12" r="2.2" />
-                    <circle cx="12" cy="17" r="2.2" />
-                    <path d="M7 11l3-3M14 8l3 3M7 13l3 3M14 16l3-3" />
-                  </svg>
-                  <span>n8n</span>
-                </div>
-                {/* Omio */}
-                <div className="font-extrabold text-lg tracking-tight">Omio</div>
-                {/* Sixt */}
-                <div className="font-black text-xl tracking-tighter uppercase">SIXT</div>
-                {/* Wix */}
-                <div className="font-black text-xl tracking-tight">W<span className="text-zinc-400">i</span>X</div>
-                {/* Fielmann */}
-                <div className="font-semibold text-base tracking-tight italic">fielmann</div>
+          <div className="bg-zinc-950/90 border border-zinc-800/80 rounded-3xl p-8 sm:p-10 backdrop-blur-md">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-8 gap-y-8 items-center justify-items-center text-zinc-200">
+              {/* Zalando */}
+              <div className="flex items-center gap-2 font-bold text-base tracking-tight">
+                <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L2 19h20L12 2zm0 4.5L18.2 17H5.8L12 6.5z" />
+                </svg>
+                <span>zalando</span>
               </div>
-            </div>
-
-            {/* Agencies Column */}
-            <div className="p-8 sm:p-10 flex flex-col items-center">
-              <div className="text-xs font-medium text-zinc-400 tracking-wide mb-8">Agencies</div>
-              <div className="grid grid-cols-2 gap-x-8 gap-y-7 w-full max-w-sm items-center justify-items-center text-zinc-200">
-                {/* Seer Interactive */}
-                <div className="flex items-center gap-1.5 font-bold text-sm tracking-tight">
-                  <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
-                    <circle cx="12" cy="12" r="9" fillOpacity="0.2" />
-                    <circle cx="12" cy="12" r="4" />
-                  </svg>
-                  <span>seer</span>
-                </div>
-                {/* Previsible.io */}
-                <div className="font-bold text-sm tracking-tight">previsible<span className="text-zinc-400">.io</span></div>
-                {/* Peak Ace */}
-                <div className="flex items-center gap-1.5 font-bold text-sm tracking-wider uppercase">
-                  <svg className="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2L2 20h20L12 2z" />
-                  </svg>
-                  <span>PEAK ACE</span>
-                </div>
-                {/* Eskimoz */}
-                <div className="font-black text-sm tracking-[0.2em] uppercase">ESKIMOZ</div>
-                {/* Omniscient */}
-                <div className="flex items-center gap-1.5 font-semibold text-sm tracking-tight">
-                  <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                    <circle cx="12" cy="12" r="8" />
-                    <circle cx="12" cy="12" r="2.5" fill="currentColor" />
-                  </svg>
-                  <span>OMNISCIENT</span>
-                </div>
-                {/* Kinesso */}
-                <div className="font-extrabold text-sm tracking-[0.18em] uppercase">KINESSO</div>
-                {/* We. Communications */}
-                <div className="text-left leading-tight">
-                  <div className="text-sm font-black">We.</div>
-                  <div className="text-[10px] text-zinc-400 font-medium">Communications</div>
-                </div>
-                {/* Mindshare */}
-                <div className="font-bold text-sm tracking-tight">Mindshare</div>
-                {/* FirstPage */}
-                <div className="col-span-2 flex items-center gap-1.5 font-bold text-sm tracking-tight">
-                  <span className="px-1.5 py-0.5 rounded bg-white text-black text-[10px] font-black">FP</span>
-                  <span>FirstPage</span>
-                </div>
+              {/* Attio */}
+              <div className="flex items-center gap-2 font-bold text-base tracking-tight">
+                <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="3" y="3" width="8" height="8" rx="1.5" />
+                  <rect x="13" y="13" width="8" height="8" rx="1.5" />
+                </svg>
+                <span>attio</span>
+              </div>
+              {/* Squarespace */}
+              <div className="flex items-center gap-1.5 font-bold text-[11px] tracking-widest uppercase">
+                <svg className="w-3.5 h-3.5 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.85 7.9L19.2 6.55A8.5 8.5 0 0 0 6.55 19.2l1.35-1.35A6.5 6.5 0 0 1 17.85 7.9zm-11.7 8.2L4.8 17.45a8.5 8.5 0 0 0 12.65-12.65l-1.35 1.35a6.5 6.5 0 0 1-9.95 9.95z"/>
+                </svg>
+                <span>SQUARESPACE</span>
+              </div>
+              {/* Brevo */}
+              <div className="font-bold text-lg tracking-tight">Brevo</div>
+              {/* Hugo Boss */}
+              <div className="text-center leading-none">
+                <div className="text-[9px] tracking-[0.35em] text-zinc-400 font-semibold">HUGO</div>
+                <div className="text-lg font-black tracking-[0.14em] text-white">BOSS</div>
+              </div>
+              {/* n8n */}
+              <div className="flex items-center gap-1.5 font-bold text-base tracking-tight">
+                <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <circle cx="5" cy="12" r="2.2" />
+                  <circle cx="12" cy="7" r="2.2" />
+                  <circle cx="19" cy="12" r="2.2" />
+                  <circle cx="12" cy="17" r="2.2" />
+                  <path d="M7 11l3-3M14 8l3 3M7 13l3 3M14 16l3-3" />
+                </svg>
+                <span>n8n</span>
+              </div>
+              {/* Omio */}
+              <div className="font-extrabold text-lg tracking-tight">Omio</div>
+              {/* Sixt */}
+              <div className="font-black text-xl tracking-tighter uppercase">SIXT</div>
+              {/* Wix */}
+              <div className="font-black text-xl tracking-tight">W<span className="text-zinc-400">i</span>X</div>
+              {/* Fielmann */}
+              <div className="font-semibold text-base tracking-tight italic">fielmann</div>
+              {/* Seer Interactive */}
+              <div className="flex items-center gap-1.5 font-bold text-sm tracking-tight">
+                <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="12" r="9" fillOpacity="0.2" />
+                  <circle cx="12" cy="12" r="4" />
+                </svg>
+                <span>seer</span>
+              </div>
+              {/* Previsible.io */}
+              <div className="font-bold text-sm tracking-tight">previsible<span className="text-zinc-400">.io</span></div>
+              {/* Peak Ace */}
+              <div className="flex items-center gap-1.5 font-bold text-sm tracking-wider uppercase">
+                <svg className="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L2 20h20L12 2z" />
+                </svg>
+                <span>PEAK ACE</span>
+              </div>
+              {/* Eskimoz */}
+              <div className="font-black text-sm tracking-[0.2em] uppercase">ESKIMOZ</div>
+              {/* Omniscient */}
+              <div className="flex items-center gap-1.5 font-semibold text-sm tracking-tight">
+                <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <circle cx="12" cy="12" r="8" />
+                  <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+                </svg>
+                <span>OMNISCIENT</span>
+              </div>
+              {/* Kinesso */}
+              <div className="font-extrabold text-sm tracking-[0.18em] uppercase">KINESSO</div>
+              {/* We. Communications */}
+              <div className="text-left leading-tight">
+                <div className="text-sm font-black">We.</div>
+                <div className="text-[10px] text-zinc-400 font-medium">Communications</div>
+              </div>
+              {/* Mindshare */}
+              <div className="font-bold text-sm tracking-tight">Mindshare</div>
+              {/* FirstPage */}
+              <div className="flex items-center gap-1.5 font-bold text-sm tracking-tight">
+                <span className="px-1.5 py-0.5 rounded bg-white text-black text-[10px] font-black">FP</span>
+                <span>FirstPage</span>
               </div>
             </div>
           </div>

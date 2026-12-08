@@ -9,6 +9,7 @@ import { Link } from 'react-router-dom';
 import LeadCaptureModal from './LeadCaptureModal';
 import { useUser, useAuth } from '@clerk/clerk-react';
 import UpgradeModal from './UpgradeModal';
+import { trackCheckoutStarted } from '../lib/analytics';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
 import ReactMarkdown from 'react-markdown';
 
@@ -264,12 +265,21 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
 
   const handleDownload = async () => {
     if (!unlocked) {
+      if (!user) {
+        window.location.href = '/sign-up?redirect_url=/pricing';
+        return;
+      }
       try {
+        trackCheckoutStarted('pro');
         const API_URL = (import.meta as any).env?.VITE_API_URL || 'https://gravityrank-backend.onrender.com';
-        const res = await fetch(`${API_URL}/api/payments/checkout-url?user_id=123`);
+        const emailParam = user.primaryEmailAddress?.emailAddress
+          ? `&email=${encodeURIComponent(user.primaryEmailAddress.emailAddress)}`
+          : '';
+        const res = await fetch(`${API_URL}/api/payments/dodo/checkout-url?user_id=${user.id}${emailParam}&plan=pro`);
         const data = await res.json();
-        if (data.url) {
-          window.open(data.url, "_blank");
+        const checkoutUrl = data.checkout_url || data.url;
+        if (checkoutUrl) {
+          window.open(checkoutUrl, "_blank");
         }
       } catch (e) {
         console.warn("Could not open checkout URL", e);

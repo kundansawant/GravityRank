@@ -1,6 +1,7 @@
 import os
 import hmac
 import hashlib
+import base64
 from fastapi import APIRouter, Request, HTTPException
 from services.auth import update_user_metadata
 from services.supabase_db import log_payment_event_to_supabase
@@ -71,7 +72,7 @@ def get_checkout_url(user_id: str, plan: str = "pro"):
 
 from pydantic import BaseModel
 from typing import Optional
-from services.dodo import create_dodo_checkout_session
+from services.dodo import create_dodo_checkout_session, DODO_PAYMENTS_WEBHOOK_SECRET
 
 class DodoCheckoutRequest(BaseModel):
     user_id: str
@@ -105,7 +106,39 @@ async def get_dodo_checkout_url(user_id: str, email: str = "", plan: str = "pro"
 
 @router.post("/dodo/webhook")
 async def dodo_webhook(request: Request):
-    """Handle Dodo Payments webhooks (payments, subscriptions)."""
+    """Handle Dodo Payments webhooks (payments, subscriptions) with Standard Webhooks verification."""
+    if not DODO_PAYMENTS_WEBHOOK_SECRET:
+        raise HTTPException(
+            status_code=500,
+            detail="Server configuration error: DODO_PAYMENTS_WEBHOOK_SECRET is not configured."
+        )
+
+    webhook_id = request.headers.get("webhook-id", "")
+    webhook_timestamp = request.headers.get("webhook-timestamp", "")
+    webhook_signature = request.headers.get("webhook-signature", "")
+    if not webhook_id or not webhook_timestamp or not webhook_signature:
+        raise HTTPException(status_code=401, detail="Missing Dodo webhook signature headers")
+
+    raw_body = (await request.body()).decode("utf-8")
+    secret_str = DODO_PAYMENTS_WEBHOOK_SECRET.removeprefix("whsec_")
+    try:
+        secret_bytes = base64.b64decode(secret_str)
+    except Exception:
+        secret_bytes = DODO_PAYMENTS_WEBHOOK_SECRET.encode("utf-8")
+
+    signed_content = f"{webhook_id}.{webhook_timestamp}.{raw_body}".encode("utf-8")
+    expected_sig = base64.b64encode(
+        hmac.new(secret_bytes, signed_content, hashlib.sha256).digest()
+    ).decode("utf-8")
+
+    valid = any(
+        hmac.compare_digest(expected_sig, part.split(",", 1)[1])
+        for part in webhook_signature.split(" ")
+        if part.startswith("v1,") and "," in part
+    )
+    if not valid:
+        raise HTTPException(status_code=401, detail="Invalid Dodo webhook signature")
+
     data = await request.json()
     event_type = data.get("type") or data.get("event") or "payment.succeeded"
     event_data = data.get("data", {})
