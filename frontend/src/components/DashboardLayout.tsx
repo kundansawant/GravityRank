@@ -1,10 +1,12 @@
 import React from 'react';
-import { Outlet, Navigate } from 'react-router-dom';
+import { Outlet, Navigate, useLocation } from 'react-router-dom';
+import { signInHref } from '../lib/authRedirect';
 import { useAuth } from '@clerk/clerk-react';
 import DashboardSidebar from './DashboardSidebar';
 
 export default function DashboardLayout({ children }: { children?: React.ReactNode }) {
   const { isLoaded, isSignedIn } = useAuth();
+  const location = useLocation();
 
   if (!isLoaded) {
     return (
@@ -15,7 +17,8 @@ export default function DashboardLayout({ children }: { children?: React.ReactNo
   }
 
   if (!isSignedIn) {
-    return <Navigate to="/sign-in" replace />;
+    const redirectUrl = `${location.pathname}${location.search}`;
+    return <Navigate to={signInHref(redirectUrl)} replace />;
   }
 
   return (
@@ -40,7 +43,7 @@ export default function DashboardLayout({ children }: { children?: React.ReactNo
 
       <DashboardSidebar />
 
-      <main className="flex-1 md:ml-64 min-h-screen relative z-10 overflow-x-hidden">
+      <main className="flex-1 pt-14 md:pt-0 md:ml-64 min-h-screen relative z-10 overflow-x-hidden">
         <div className="relative z-10 w-full min-h-full">
           {children || <Outlet />}
         </div>

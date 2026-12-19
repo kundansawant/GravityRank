@@ -1,0 +1,48 @@
+{
+  "avatar_generation": {
+    "camera": "static, locked-off, eye-level, fixed position",
+    "character": "mid-20s woman, oversized dark charcoal ribbed knit sweater, small gold hoop earrings, long wavy dark hair, seated waist-up",
+    "environment": "warm wood-slat studio background, matte-black Shure-style boom mic in lower-right foreground",
+    "audio": "no background music, no soundtrack, dry studio voice only",
+    "avatar_talking_only": true,
+    "no_visual_shots": true,
+    "forbidden": ["tripod", "camera equipment", "phone", "movement", "panning", "tilting", "background music", "soundtrack", "b-roll", "visual shot"],
+    "hands": "relaxed near desk",
+    "lighting": "natural studio lighting",
+    "description": "Prompt rules for Google Flow avatar generation: avatar talking only in a static studio frame (no visual shots, no B-roll; headings and subtitles are added in Concat). Strictly never write the word 'tripod'. Always include 'no background music, no soundtrack, dry studio voice only'."
+  },
+  "hook_box": {
+    "period": "0-3.5s",
+    "style": "centered black rounded rectangle",
+    "text": "bold white sans-serif, no arrows, no em-dashes",
+    "content": "Hook sentence(s) from script - 1-2 short sentences in quotes",
+    "description": "Top hook box: big, clean, centered black rounded box with bold white sans-serif text. Active only during first 3.5s of video."
+  },
+  "caption_styling": {
+    "font": "bold sans-serif",
+    "color": "white",
+    "outline": "crisp black shadow",
+    "size": "2-4 words per chunk",
+    "position": "mid-screen",
+    "timing": "faster-whisper word timestamps",
+    "description": "Captions: 2-4 word chunks, exactly one highlighted word, bold white with crisp black outline/shadow, mid-screen position. Burned via faster-whisper."
+  },
+  "scriptwriter": {
+    "system_prompt_file": "prompts/scriptwriter_system_prompt.md",
+    "offer_ends": "none",
+    "competitors": [
+      "Peec AI",
+      "Otterly.ai",
+      "Profound",
+      "Semrush",
+      "Ahrefs"
+    ],
+    "default_target": {
+      "audience": "SaaS founders",
+      "platform": "TikTok/Reels/Shorts",
+      "duration_seconds": 24,
+      "google_flow_clips": 3,
+      "clip_duration_seconds": 8
+    }
+  }
+}

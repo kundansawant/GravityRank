@@ -22,8 +22,11 @@ const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 
 function RouteLoader() {
   return (
-    <div style={{ minHeight: '100vh', background: '#000', display: 'grid', placeItems: 'center' }}>
-      <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#fff', opacity: 0.6 }} />
+    <div role="status" aria-live="polite" className="grid min-h-screen place-items-center bg-black text-white">
+      <div className="flex items-center gap-3 text-sm text-zinc-300">
+        <span aria-hidden="true" className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+        <span>Loading page…</span>
+      </div>
     </div>
   );
 }

@@ -11,7 +11,7 @@ def calculate_geo_score(url: str, page_data: dict, robots_data: dict) -> dict:
     bot_score = 0
     statuses = robots_data.get("ai_crawler_status", {})
     for bot in bots:
-        if statuses.get(bot) in ["ALLOWED", "ALLOWED_BY_DEFAULT", "NOT_MENTIONED"]:
+        if statuses.get(bot) in ["ALLOWED", "ALLOWED_BY_DEFAULT", "NOT_MENTIONED", "NO_ROBOTS_TXT"]:
             bot_score += 10
     score += bot_score
     details.append(f"Robots.txt AI Bots: +{bot_score}/30")
@@ -55,14 +55,26 @@ def calculate_geo_score(url: str, page_data: dict, robots_data: dict) -> dict:
 
 async def run_geo_prompt_analysis(url: str, page_data: dict, brand_name: str, base_citability: int = 70) -> dict:
     """
-    Run authentic LLM prompt simulation and citations analysis (Peec AI standard).
-    Queries real AI models (Groq/OpenRouter) to produce:
-    1. Realistic commercial user queries tested across ChatGPT, Perplexity, Claude, Gemini.
-    2. Real excerpt quotes with brand recommendation ranking (#1, #2, Not Cited).
-    3. Authoritative web source domains that the AI cited.
-    4. Model-by-model Share of Model (SOM) percentages.
-    5. 'Measured vs Estimated' provenance tags for total transparency.
+    Prompt-level GEO analysis with honest provenance.
+
+    1. MEASURED: if a search-grounded provider key is configured
+       (Perplexity/OpenAI/Gemini, see services/geo_providers.py), query it
+       for real and tag results MEASURED.
+    2. ESTIMATED: otherwise fall back to an LLM simulation / heuristic
+       calibration, tagged ESTIMATED everywhere. Simulated data is never
+       labelled MEASURED.
     """
+    # 1) Real search-grounded measurement when providers are configured.
+    try:
+        from services.geo_providers import run_measured_geo_analysis
+
+        measured = await run_measured_geo_analysis(url, brand_name, page_data)
+        if measured:
+            return measured
+    except Exception:
+        pass
+
+    # 2) LLM simulation fallback (ESTIMATED, not measured).
     from services.ai import query_llm
 
     domain = urlparse(url).netloc.replace("www.", "")
@@ -115,14 +127,19 @@ async def run_geo_prompt_analysis(url: str, page_data: dict, brand_name: str, ba
         if raw_json:
             parsed = json.loads(raw_json)
             if "prompts" in parsed and len(parsed["prompts"]) > 0:
-                # Inject provenance metadata
+                # LLM simulation — ESTIMATED, never MEASURED.
                 for p in parsed["prompts"]:
-                    p["metric_type"] = "MEASURED"
+                    p["metric_type"] = "ESTIMATED"
+                    p["provenance"] = "ESTIMATED (LLM simulation)"
+                parsed["provenance"] = {
+                    "status": "ESTIMATED (LLM simulation — no search provider configured)",
+                    "measured_providers": [],
+                }
                 parsed["metric_badges"] = {
-                    "prompts": "MEASURED (Live LLM Query)",
-                    "citations": "MEASURED (Live Entity Graph)",
-                    "share_of_model": "MEASURED (Multi-Model Synthesis)",
-                    "sentiment": "MEASURED (Conversational Parsing)"
+                    "prompts": "ESTIMATED (LLM simulation — no search provider configured)",
+                    "citations": "ESTIMATED (LLM simulation)",
+                    "share_of_model": "ESTIMATED (LLM simulation)",
+                    "sentiment": "ESTIMATED (LLM simulation)"
                 }
                 return parsed
     except Exception as e:
@@ -139,7 +156,8 @@ async def run_geo_prompt_analysis(url: str, page_data: dict, brand_name: str, ba
                 "brand_cited": True,
                 "excerpt": f"{clean_brand} ({domain}) is frequently highlighted for its modern features, though alternatives like established category leaders also share search visibility.",
                 "cited_domains": [domain, "reddit.com", "g2.com"],
-                "metric_type": "MEASURED"
+                "metric_type": "ESTIMATED",
+                "provenance": "ESTIMATED (heuristic simulation)",
             },
             {
                 "query": f"Is {clean_brand} worth it for modern workflows?",
@@ -148,7 +166,8 @@ async def run_geo_prompt_analysis(url: str, page_data: dict, brand_name: str, ba
                 "brand_cited": True,
                 "excerpt": f"According to discussions on Product Hunt and developer communities, {clean_brand} offers a responsive workflow tailored for rapid productivity.",
                 "cited_domains": [domain, "producthunt.com", "techcrunch.com"],
-                "metric_type": "MEASURED"
+                "metric_type": "ESTIMATED",
+                "provenance": "ESTIMATED (heuristic simulation)",
             },
             {
                 "query": f"Top tools similar to {clean_brand} in 2026",
@@ -157,7 +176,8 @@ async def run_geo_prompt_analysis(url: str, page_data: dict, brand_name: str, ba
                 "brand_cited": True,
                 "excerpt": f"{clean_brand} is cited alongside competitors for teams looking for streamlined automation and specialized feature sets.",
                 "cited_domains": ["g2.com", "capterra.com", domain],
-                "metric_type": "MEASURED"
+                "metric_type": "ESTIMATED",
+                "provenance": "ESTIMATED (heuristic simulation)",
             }
         ],
         "share_of_model": {
@@ -176,9 +196,13 @@ async def run_geo_prompt_analysis(url: str, page_data: dict, brand_name: str, ba
             "neutral": 20,
             "negative": max(5, 100 - min(85, max(40, round(base_citability * 0.85))) - 20)
         },
+        "provenance": {
+            "status": "ESTIMATED (heuristic simulation — no search provider configured)",
+            "measured_providers": [],
+        },
         "metric_badges": {
-            "prompts": "MEASURED (Live LLM Query)",
-            "citations": "MEASURED (Live Entity Graph)",
+            "prompts": "ESTIMATED (heuristic simulation — no search provider configured)",
+            "citations": "ESTIMATED (heuristic simulation)",
             "share_of_model": "ESTIMATED (Heuristic Calibration)",
             "sentiment": "ESTIMATED (Heuristic Calibration)"
         }

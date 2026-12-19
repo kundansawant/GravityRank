@@ -54,7 +54,7 @@ export default function PrivacyPage() {
                   <strong className="text-white">Target Audit URLs:</strong> Web addresses entered into our scanning engine. We strictly fetch publicly accessible HTML, robots.txt, and sitemaps. We never request or require administrative CMS access, SSH keys, or private database credentials.
                 </li>
                 <li>
-                  <strong className="text-white">Billing Information:</strong> Payments are processed via Lemon Squeezy (Merchant of Record). We do not collect or store full credit card numbers; we only receive transactional confirmation tokens, plan tier, and renewal timestamps.
+                  <strong className="text-white">Billing Information:</strong> Payments are processed via Dodo Payments (Merchant of Record). We do not collect or store full credit card numbers; we only receive transactional confirmation tokens, plan tier, and renewal timestamps.
                 </li>
               </ul>
             </div>
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
             </p>
             <ul className="list-disc pl-5 space-y-2 text-zinc-300 text-sm">
               <li><strong className="text-white">Clerk Inc.:</strong> User identity, session tokens, and secure sign-in flows.</li>
-              <li><strong className="text-white">Lemon Squeezy:</strong> PCI-DSS compliant checkout and subscription management.</li>
+              <li><strong className="text-white">Dodo Payments:</strong> PCI-DSS compliant checkout and subscription management.</li>
               <li><strong className="text-white">Google PageSpeed API:</strong> Public performance and Core Web Vitals scoring.</li>
               <li><strong className="text-white">Groq & OpenRouter:</strong> Zero-retention AI inferencing for generating technical diagnosis fixes.</li>
               <li><strong className="text-white">Supabase:</strong> Lead management and payment event auditing.</li>

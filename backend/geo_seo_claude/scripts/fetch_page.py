@@ -7,7 +7,9 @@ Extracts HTML, text content, meta tags, headers, and structured data.
 import sys
 import json
 import re
-from urllib.parse import urljoin, urlparse
+from urllib.parse import quote, unquote, urljoin, urlparse
+from urllib.robotparser import RobotFileParser
+from typing import Any
 import httpx
 from bs4 import BeautifulSoup
 
@@ -192,6 +194,77 @@ async def fetch_page(url: str, timeout: int = 30) -> dict:
     return result
 
 
+def _robots_rule_matches(pattern: str, path: str) -> bool:
+    """Match one RFC-style robots path pattern (wildcards and terminal `$`)."""
+    if not pattern:
+        return False
+    terminal = pattern.endswith("$")
+    expression = re.escape(pattern[:-1] if terminal else pattern).replace(r"\*", ".*")
+    return re.match("^" + expression + ("$" if terminal else ""), path) is not None
+
+
+def classify_ai_crawler_access(content: str, crawler: str, audited_url: str) -> str:
+    """Classify access to the exact audited page using robots.txt precedence.
+
+    A restriction on a different path (for example /dashboard/ or /api/) does
+    not mean the audited public page is blocked. The most-specific user-agent
+    group(s) and longest matching path rule win; Allow wins equal-length ties.
+    """
+    parser = RobotFileParser()
+    parser.parse(content.splitlines())
+    entries = list(getattr(parser, "entries", []))
+
+    matching_groups: list[tuple[int, Any]] = []
+    for entry in entries:
+        tokens = [
+            agent.casefold()
+            for agent in getattr(entry, "useragents", [])
+            if agent != "*" and agent.casefold() in crawler.casefold()
+        ]
+        if tokens:
+            matching_groups.append((max(map(len, tokens)), entry))
+
+    if matching_groups:
+        specificity = max(length for length, _ in matching_groups)
+        selected_entries = [entry for length, entry in matching_groups if length == specificity]
+        has_specific_group = True
+        has_wildcard_group = False
+    else:
+        default_entry = getattr(parser, "default_entry", None)
+        if default_entry is None or "*" not in [ua.casefold() for ua in getattr(default_entry, "useragents", [])]:
+            return "NOT_MENTIONED"
+        selected_entries = [default_entry]
+        has_specific_group = False
+        has_wildcard_group = True
+
+    parsed_url = urlparse(audited_url)
+    path = parsed_url.path or "/"
+    if parsed_url.params:
+        path += ";" + parsed_url.params
+    if parsed_url.query:
+        path += "?" + parsed_url.query
+    path = quote(unquote(path), safe="/%:@!$&'()*+,;=?#")
+
+    matched_rules: list[tuple[int, bool]] = []
+    for entry in selected_entries:
+        for rule in getattr(entry, "rulelines", []):
+            pattern = getattr(rule, "path", "")
+            if _robots_rule_matches(pattern, path):
+                normalized = pattern[:-1] if pattern.endswith("$") else pattern
+                strength = len(normalized.replace("*", "").encode("utf-8"))
+                matched_rules.append((strength, bool(rule.allowance)))
+
+    if matched_rules:
+        longest = max(strength for strength, _ in matched_rules)
+        allowed = any(is_allow for strength, is_allow in matched_rules if strength == longest)
+    else:
+        allowed = True
+
+    if allowed:
+        return "ALLOWED" if has_specific_group else "ALLOWED_BY_DEFAULT"
+    return "BLOCKED" if has_specific_group else "BLOCKED_BY_WILDCARD"
+
+
 async def fetch_robots_txt(url: str, timeout: int = 15) -> dict:
     """Fetch and parse robots.txt for AI crawler directives."""
     parsed = urlparse(url)
@@ -243,47 +316,22 @@ async def fetch_robots_txt(url: str, timeout: int = 15) -> dict:
                 result["exists"] = True
                 result["content"] = response.text
 
-                # Parse for each AI crawler
-                lines = response.text.split("\n")
-                current_agent = None
-                agent_rules = {}
-
-                for line in lines:
-                    line = line.strip()
-                    if line.lower().startswith("user-agent:"):
-                        current_agent = line.split(":", 1)[1].strip()
-                        if current_agent not in agent_rules:
-                            agent_rules[current_agent] = []
-                    elif line.lower().startswith("disallow:") and current_agent:
-                        path = line.split(":", 1)[1].strip()
-                        agent_rules[current_agent].append({"directive": "Disallow", "path": path})
-                    elif line.lower().startswith("allow:") and current_agent:
-                        path = line.split(":", 1)[1].strip()
-                        agent_rules[current_agent].append({"directive": "Allow", "path": path})
-                    elif line.lower().startswith("sitemap:"):
+                # Extract sitemap directives, then evaluate the exact URL that
+                # was submitted for audit for every crawler using RFC rule precedence.
+                for line in response.text.splitlines():
+                    line = line.split("#", 1)[0].strip()
+                    if line.lower().startswith("sitemap:"):
                         sitemap_url = line.split(":", 1)[1].strip()
-                        if not sitemap_url.startswith("http"):
-                            sitemap_url = "http" + sitemap_url
+                        if sitemap_url.startswith("/"):
+                            sitemap_url = urljoin(robots_url, sitemap_url)
+                        elif not sitemap_url.lower().startswith(("http://", "https://")):
+                            sitemap_url = urljoin(robots_url, sitemap_url)
                         result["sitemaps"].append(sitemap_url)
 
-                # Determine status for each AI crawler
                 for crawler in ai_crawlers:
-                    if crawler in agent_rules:
-                        rules = agent_rules[crawler]
-                        if any(r["directive"] == "Disallow" and r["path"] == "/" for r in rules):
-                            result["ai_crawler_status"][crawler] = "BLOCKED"
-                        elif any(r["directive"] == "Disallow" and r["path"] for r in rules):
-                            result["ai_crawler_status"][crawler] = "PARTIALLY_BLOCKED"
-                        else:
-                            result["ai_crawler_status"][crawler] = "ALLOWED"
-                    elif "*" in agent_rules:
-                        wildcard_rules = agent_rules["*"]
-                        if any(r["directive"] == "Disallow" and r["path"] == "/" for r in wildcard_rules):
-                            result["ai_crawler_status"][crawler] = "BLOCKED_BY_WILDCARD"
-                        else:
-                            result["ai_crawler_status"][crawler] = "ALLOWED_BY_DEFAULT"
-                    else:
-                        result["ai_crawler_status"][crawler] = "NOT_MENTIONED"
+                    result["ai_crawler_status"][crawler] = classify_ai_crawler_access(
+                        response.text, crawler, url
+                    )
 
             elif response.status_code == 404:
                 result["errors"].append("No robots.txt found (404)")
@@ -358,6 +406,23 @@ async def analyze_page_citability(url: str):
     # Stubbing for async migration logic
     return {"average_citability_score": 85, "label": "Good"}
 
-async def scan_brand_mentions(brand_name: str):
-    # Stubbing for async migration logic
-    return {"mentions": []}
+async def scan_brand_mentions(brand_name: str, domain: str | None = None):
+    """Real third-party brand-mention search (see services/brand_mentions.py).
+
+    Returns status="unavailable" when no search provider key is configured
+    instead of pretending no mentions exist.
+    """
+    try:
+        from services.brand_mentions import scan_brand_mentions as _scan
+    except ImportError:  # standalone script usage
+        try:
+            from backend.services.brand_mentions import scan_brand_mentions as _scan  # type: ignore
+        except ImportError:
+            return {
+                "status": "unavailable",
+                "source": None,
+                "mentions": [],
+                "count": 0,
+                "reason": "brand_mentions service not importable in this context",
+            }
+    return await _scan(brand_name, domain)

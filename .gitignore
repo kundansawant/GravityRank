@@ -84,6 +84,12 @@ desktop.ini
 run-*/
 .kilo/
 
+# Web-agent-testers run output, report, and saved sign-ins (credentials)
+web-agent-testers/runs/
+web-agent-testers/run/
+web-agent-testers/report/
+web-agent-testers/signin/
+
 # Media & Video Renders
 *.mp4
 *.mov

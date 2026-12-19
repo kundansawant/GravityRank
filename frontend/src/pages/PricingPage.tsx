@@ -4,6 +4,7 @@ import StudioShell from "../components/StudioShell";
 import { usePageMeta } from "../lib/usePageMeta";
 import { useUser } from "@clerk/clerk-react";
 import { trackCheckoutStarted } from "../lib/analytics";
+import { PLAN_LIMITS } from "../lib/plans";
 
 export default function PricingPage() {
   const { user, isLoaded } = useUser();
@@ -51,7 +52,7 @@ export default function PricingPage() {
       price: "$0",
       period: "/month",
       features: [
-        "4 domain audits / month",
+        `${PLAN_LIMITS.free.auditsPerMonth} domain audits / month`,
         "Core AI bot permissions check (GPTBot, Perplexity)",
         "Google PageSpeed mobile performance audit",
         "JSON-LD structured entity schema detection",
@@ -68,8 +69,8 @@ export default function PricingPage() {
       price: proPrice,
       period: billingCycle === "annual" ? "/mo (annual)" : "/month",
       features: [
-        "10 domain audits / month",
-        "15 automated AI Fix Generator code solutions",
+        `${PLAN_LIMITS.pro.auditsPerMonth} domain audits / month`,
+        `${PLAN_LIMITS.pro.fixesPerMonth} automated AI Fix Generator code solutions`,
         "Head-to-head competitor duel analysis",
         "LLM citability & extractability scores",
         "Priority audit speed & cloud caching",

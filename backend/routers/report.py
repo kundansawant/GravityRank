@@ -20,7 +20,7 @@ except ImportError as e:
 
 from services.ai import generate_fix_suggestions, generate_individual_fix
 from services.security import validate_target_url
-from services.auth import get_user_metadata, update_user_metadata
+from services import entitlements
 
 router = APIRouter(prefix="/api", tags=["Report & Fixes"])
 
@@ -44,11 +44,14 @@ async def create_pdf_report(request: ReportRequest):
         seo = results.get("seo_results", {})
         geo = results.get("geo_results", {})
         
-        ps_score = seo.get("pagespeed", {}).get("mobile", {}).get("score", 0)
+        ps_mobile = seo.get("pagespeed", {}).get("mobile", {})
+        ps_score = ps_mobile.get("score") if ps_mobile.get("available", True) else None
         citability_score = geo.get("citability", {}).get("average_citability_score", 0)
-        schema_score = 100 if geo.get("structured_data") else 0
-        
-        geo_score = int((ps_score + citability_score + schema_score) / 3) if ps_score else 65
+        schema_present = geo.get("structured_data")
+        schema_score = 100 if schema_present else 0
+
+        measured = [v for v in (ps_score, citability_score, schema_score) if v is not None]
+        geo_score = int(sum(measured) / len(measured)) if measured else 0
 
         suggestions = await generate_fix_suggestions(seo, geo, url=url)
         
@@ -60,20 +63,28 @@ async def create_pdf_report(request: ReportRequest):
             "brand_name": brand_name,
             "date": datetime.now().strftime("%Y-%m-%d"),
             "geo_score": geo_score,
+            # Only measured components are reported. Unmeasured components
+            # are None and rendered as "Not measured" in the PDF — never
+            # invented constants.
             "scores": {
                 "ai_citability": int(citability_score),
-                "brand_authority": 50,
-                "content_eeat": 60,
-                "technical": int(ps_score),
+                "brand_authority": None,
+                "content_eeat": None,
+                "technical": int(ps_score) if ps_score is not None else None,
                 "schema": schema_score,
-                "platform_optimization": 45
+                "platform_optimization": None
             },
             "platforms": {
-                "Google AI Overviews": geo_score,
-                "ChatGPT": int(citability_score),
-                "Perplexity": 70,
-                "Gemini": 60,
-                "Bing Copilot": 50
+                "ChatGPT (citability proxy)": int(citability_score),
+            },
+            "provenance": {
+                "ai_citability": "MEASURED (rule-based GEO score)",
+                "technical": "MEASURED (PageSpeed)" if ps_score is not None else "UNAVAILABLE (PageSpeed)",
+                "schema": "MEASURED (JSON-LD presence)",
+                "brand_authority": "UNAVAILABLE (not measured)",
+                "content_eeat": "UNAVAILABLE (not measured)",
+                "platform_optimization": "UNAVAILABLE (not measured)",
+                "platforms": "ESTIMATED (citability proxy only; per-engine measurement requires a search provider — see services/geo_providers.py)",
             },
             "crawler_access": geo.get("robots_analysis", {}).get("ai_crawler_status", {}),
             "quick_wins": quick_wins,
@@ -125,17 +136,10 @@ async def generate_ai_fix(req: FixRequest, request: Request):
     # Validate target URL against SSRF
     validated_url = validate_target_url(req.url)
 
-    # Quota enforcement for Pro tier (15 fixes per month)
-    if plan == "pro":
-        meta = await get_user_metadata(user_id)
-        current_fixes = meta.get("fix_count", 0)
-        if current_fixes >= 15:
-            raise HTTPException(
-                status_code=403,
-                detail="Monthly AI Fix quota reached (15/15 fixes used). Upgrade to Agency for unlimited AI fixes."
-            )
-        # Increment fix count
-        await update_user_metadata(user_id, {"fix_count": current_fixes + 1})
+    # Quota enforcement via authoritative entitlements (Pro: 15/mo,
+    # Agency: unlimited, Free: blocked above). consume_fix raises 403
+    # with a precise message when the quota is exhausted.
+    await entitlements.consume_fix(user_id)
 
     fix_content = await generate_individual_fix(
         url=validated_url,

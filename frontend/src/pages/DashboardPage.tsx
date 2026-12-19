@@ -10,6 +10,8 @@ import UpgradeModal from '../components/UpgradeModal';
 import { Link } from 'react-router-dom';
 import { saveAuditToDatabase, fetchAuditsFromDatabase } from '../lib/supabaseClient';
 import { detectDomainSuggestion } from '../lib/urlValidator';
+import { auditUsageLabel, limitsFor } from '../lib/plans';
+import { calculateOverallAuditScore } from '../lib/auditScore';
 
 export default function DashboardPage() {
   const [url, setUrl] = useState('');
@@ -29,15 +31,21 @@ export default function DashboardPage() {
   const plan = isLoaded && user ? ((user.publicMetadata as any)?.plan as string || 'free') : 'free';
   const auditCount = isLoaded && user ? ((user.publicMetadata as any)?.audit_count as number || 0) : 0;
 
-  // Filter history based on tier limits
-  const displayHistory = plan === 'free' ? history.slice(0, 3) : history;
+  // Filter history based on tier limits (mirror of backend entitlements)
+  const displayHistory = history.slice(0, limitsFor(plan).historyVisible);
 
   // Load history and name on mount
   useEffect(() => {
     const saved = localStorage.getItem('gravityrank_global_history');
     if (saved) {
       try {
-        setHistory(JSON.parse(saved));
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          setHistory(parsed.map((item) => ({
+            ...item,
+            score: calculateOverallAuditScore(item?.data?.results) ?? item?.score ?? null,
+          })));
+        }
       } catch (e) {
         console.error(e);
       }
@@ -56,95 +64,30 @@ export default function DashboardPage() {
       const loadCloudAudits = async () => {
         const cloudAudits = await fetchAuditsFromDatabase(user.id);
         if (cloudAudits && cloudAudits.length > 0) {
-          setHistory(cloudAudits);
-          localStorage.setItem('gravityrank_global_history', JSON.stringify(cloudAudits));
+          const normalized = cloudAudits.map((item: any) => {
+            const auditResults = item?.data?.results || item?.results || {
+              seo_results: item?.seo_results,
+              geo_results: item?.geo_results,
+            };
+            return {
+              ...item,
+              score: calculateOverallAuditScore(auditResults) ?? item?.score ?? null,
+            };
+          });
+          setHistory(normalized);
+          localStorage.setItem('gravityrank_global_history', JSON.stringify(normalized));
         }
       };
       loadCloudAudits();
     }
   }, [isLoaded, user]);
 
-  const generateMockReport = (targetUrl: string) => {
-    const host = targetUrl.replace('https://', '').replace('http://', '').split('/')[0];
-    const score = Math.floor(Math.random() * 20) + 70; // 70 to 90
-    return {
-      success: true,
-      url: targetUrl,
-      results: {
-        seo_results: {
-          pagespeed: {
-            mobile: {
-              score: score
-            }
-          },
-          broken_links: [],
-          keyword_density: [
-            { word: "analytics", count: 18 },
-            { word: "seo", count: 12 },
-            { word: "performance", count: 9 }
-          ],
-          meta_tags: {
-            viewport: "width=device-width, initial-scale=1",
-            robots: "index, follow"
-          },
-          title: `${host.charAt(0).toUpperCase() + host.slice(1)} | Official Platform`,
-          description: `Experience high fidelity optimizations and SEO auditing for ${host}. Monitor your search engine visibility.`,
-          h1_tags: ["Deploy with Confidence", "Full Spectrum SEO Analytics"],
-          sitemap_count: 2
-        },
-        geo_results: {
-          structured_data: [
-            { "@context": "https://schema.org", "@type": "WebSite", "url": targetUrl }
-          ],
-          robots_analysis: {
-            content: "User-agent: *\nDisallow: /admin\nAllow: /\n\nUser-agent: GPTBot\nAllow: /",
-            ai_crawler_status: {
-              GPTBot: "ALLOWED",
-              ClaudeBot: "NOT_MENTIONED",
-              PerplexityBot: "ALLOWED_BY_DEFAULT",
-              "Google-Extended": "ALLOWED"
-            }
-          },
-          citability: {
-            average_citability_score: Math.floor(Math.random() * 15) + 65
-          },
-          brand_mentions: {
-            count: 142
-          }
-        },
-        suggestions: {
-          critical: [
-            "Explicitly declare ClaudeBot in robots.txt to ensure your content is indexed for Claude 3 search.",
-            "Resolve heading hierarchy: Ensure you have exactly one H1 tag on the homepage."
-          ],
-          high: [
-            "Improve Mobile LCP: Optimize and compress large background graphics to improve performance score.",
-            "Add Product or Article structured schema data to increase LLM cite rates."
-          ],
-          medium: [
-            "Increase keyword density for semantic synonyms: target 'generative search' and 'AI discovery'."
-          ],
-          low: [
-            "Add open graph meta images for social link previews."
-          ]
-        }
-      }
-    };
-  };
 
   const saveToHistory = (auditData: any, targetUrl: string) => {
-    const getScore = (results: any) => {
-      if (!results) return 0;
-      const ps_score = results.seo_results?.pagespeed?.mobile?.score || 0;
-      const citability = results.geo_results?.citability?.average_citability_score || 0;
-      const schemaScore = results.geo_results?.structured_data?.length > 0 ? 100 : 0;
-      return Math.round((ps_score + citability + schemaScore) / 3) || 62;
-    };
-
     const newEntry = {
       id: Date.now().toString(),
       url: targetUrl,
-      score: getScore(auditData.results),
+      score: calculateOverallAuditScore(auditData.results),
       date: new Date().toISOString(),
       data: auditData
     };
@@ -171,14 +114,14 @@ export default function DashboardPage() {
       ? url.trim() 
       : `https://${url.trim()}`;
 
-    // Check plan limits beforehand
-    if (plan === 'free' && auditCount >= 4) {
-      setUpgradeFeature("Free Discover Limit (4/month reached)");
-      setIsUpgradeOpen(true);
-      return;
-    }
-    if (plan === 'pro' && auditCount >= 10) {
-      setUpgradeFeature("Pro Limit (10/month reached)");
+    // Check plan limits beforehand (backend entitlements are authoritative)
+    const limits = limitsFor(plan);
+    if (limits.auditsPerMonth !== null && auditCount >= limits.auditsPerMonth) {
+      setUpgradeFeature(
+        plan === 'pro'
+          ? `Pro Limit (${limits.auditsPerMonth}/month reached)`
+          : `Free Discover Limit (${limits.auditsPerMonth}/month reached)`
+      );
       setIsUpgradeOpen(true);
       return;
     }
@@ -285,9 +228,10 @@ export default function DashboardPage() {
   };
 
   const totalAudits = displayHistory.length;
-  const avgScore = displayHistory.length > 0 
-    ? Math.round(displayHistory.reduce((acc, curr) => acc + curr.score, 0) / displayHistory.length) 
-    : 0;
+  const scoredAudits = displayHistory.filter((item) => typeof item.score === 'number' && Number.isFinite(item.score));
+  const avgScore = scoredAudits.length > 0
+    ? Math.round(scoredAudits.reduce((acc, item) => acc + item.score, 0) / scoredAudits.length)
+    : null;
   const lastScan = displayHistory.length > 0 
     ? new Date(displayHistory[0].date).toLocaleDateString() 
     : 'Never';
@@ -309,11 +253,7 @@ export default function DashboardPage() {
             <p className="text-zinc-400 text-xs sm:text-sm font-normal">Your SEO Command Center is ready for analysis.</p>
             {isLoaded && user && (
               <span className="px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full border border-white/15 bg-white/5 text-zinc-300">
-                {plan === 'agency' 
-                  ? 'Unlimited Audits Active' 
-                  : plan === 'pro' 
-                  ? `${auditCount} of 10 audits used this month` 
-                  : `${auditCount} of 4 audits used this month`}
+                {auditUsageLabel(plan, auditCount)}
               </span>
             )}
           </div>
@@ -332,7 +272,7 @@ export default function DashboardPage() {
       {/* Quick Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <StatCard icon={<BarChart3 size={18} />} label="Total Audits" value={totalAudits} />
-        <StatCard icon={<Zap size={18} />} label="Avg Score" value={`${avgScore}/100`} />
+        <StatCard icon={<Zap size={18} />} label="Avg Overall Score" value={avgScore === null ? '—' : `${avgScore}/100`} />
         <StatCard icon={<ShieldCheck size={18} />} label="Security" value="Active" />
         <StatCard icon={<Clock size={18} />} label="Last Scan" value={lastScan} />
       </div>
@@ -348,22 +288,24 @@ export default function DashboardPage() {
           </h2>
           <form onSubmit={handleAudit} className="flex flex-col sm:flex-row gap-3">
             <div className="flex-1 relative">
-              <input 
-                type="text" 
+              <label htmlFor="dashboard-domain" className="sr-only">Website domain or URL to audit</label>
+              <input
+                id="dashboard-domain"
+                type="text"
                 placeholder="Enter website domain or URL (e.g. dodopayments.com)"
                 value={url}
                 onChange={(e) => {
                   setUrl(e.target.value);
                   if (error) setError('');
                 }}
-                className="w-full bg-white/5 border border-white/15 px-4 py-3 sm:py-3.5 rounded-xl focus:outline-none focus:border-white/50 transition-all text-white placeholder-zinc-500 text-sm font-medium"
+                className="min-h-11 w-full bg-white/5 border border-white/15 px-4 py-3 sm:py-3.5 rounded-xl focus:outline-none focus:border-white/50 transition-all text-white placeholder-zinc-500 text-sm font-medium"
                 required
               />
             </div>
             <button 
               type="submit"
               disabled={loading}
-              className="px-6 py-3 sm:py-3.5 bg-white hover:bg-zinc-200 text-black font-semibold text-xs uppercase tracking-wider rounded-full transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg shadow-black/20 cursor-pointer shrink-0"
+              className="min-h-11 px-6 py-3 sm:py-3.5 bg-white hover:bg-zinc-200 text-black font-semibold text-xs uppercase tracking-wider rounded-full transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg shadow-black/20 cursor-pointer shrink-0"
             >
               {loading ? 'Scanning...' : 'Analyze Nodes'}
               {!loading && <ArrowRight size={14} />}
@@ -383,13 +325,13 @@ export default function DashboardPage() {
                   setUrl(urlSuggestion.suggestedDomain!);
                   if (error) setError('');
                 }}
-                className="px-2.5 py-1 bg-white hover:bg-zinc-200 text-black font-semibold text-[11px] uppercase tracking-wider rounded-full shadow-sm transition-all cursor-pointer"
+                className="min-h-11 px-2.5 py-1 bg-white hover:bg-zinc-200 text-black font-semibold text-[11px] uppercase tracking-wider rounded-full shadow-sm transition-all cursor-pointer"
               >
                 Use {urlSuggestion.suggestedDomain}
               </button>
             </div>
           )}
-          {error && <p className="mt-4 text-rose-400 text-xs font-semibold">{error}</p>}
+          {error && <p className="mt-4 text-rose-400 text-xs font-semibold" role="alert">{error}</p>}
         </div>
       </div>
 
@@ -397,11 +339,31 @@ export default function DashboardPage() {
       <div className="space-y-4 sm:space-y-6">
         <div className="flex justify-between items-center">
           <h2 className="text-lg font-bold text-white">Recent Scans</h2>
-          <Link to="/dashboard/history" className="text-[10px] uppercase tracking-widest font-bold text-zinc-400 hover:text-white transition-colors">View All History</Link>
+          <Link to="/dashboard/history" className="inline-flex min-h-11 items-center px-2 text-[10px] uppercase tracking-widest font-bold text-zinc-400 hover:text-white transition-colors">View All History</Link>
         </div>
 
         {displayHistory.length > 0 ? (
-          <div className="bg-black/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+          <>
+          <div className="space-y-3 sm:hidden">
+            {displayHistory.slice(0, 5).map((item) => (
+              <article key={item.id} className="rounded-2xl border border-white/10 bg-black/50 p-4">
+                <p className="break-all text-sm font-semibold text-zinc-100">{item.url}</p>
+                <div className="mt-3 flex items-center justify-between gap-3 text-xs text-zinc-400">
+                  <span>{new Date(item.date).toLocaleDateString()}</span>
+                  <span>Overall score: {typeof item.score === 'number' ? `${item.score}/100` : 'Not measured'}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveReport(item.data)}
+                  aria-label={`View audit report for ${item.url}`}
+                  className="mt-3 min-h-11 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white"
+                >
+                  View report
+                </button>
+              </article>
+            ))}
+          </div>
+          <div className="hidden sm:block bg-black/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
             <div className="overflow-x-auto">
               <table className="w-full text-left min-w-[500px]">
                 <thead>
@@ -430,10 +392,10 @@ export default function DashboardPage() {
                               ? 'border-white/30 bg-white/10 text-white' 
                               : 'border-zinc-600 bg-white/5 text-zinc-300'
                           }`}>
-                            {item.score}
+                            {typeof item.score === 'number' ? item.score : '—'}
                           </div>
-                          <div className="h-1.5 w-12 bg-white/10 rounded-full overflow-hidden">
-                             <div className="h-full bg-white" style={{ width: `${item.score}%` }}></div>
+                          <div className="h-1.5 w-12 bg-white/10 rounded-full overflow-hidden" aria-hidden="true">
+                             {typeof item.score === 'number' && <div className="h-full bg-white" style={{ width: `${item.score}%` }}></div>}
                           </div>
                         </div>
                       </td>
@@ -441,9 +403,11 @@ export default function DashboardPage() {
                         <span className="text-xs text-zinc-400 font-medium">{new Date(item.date).toLocaleDateString()}</span>
                       </td>
                       <td className="p-4 text-right">
-                        <button 
+                        <button
+                          type="button"
                           onClick={() => setActiveReport(item.data)}
-                          className="p-2 hover:bg-white/10 rounded-lg transition-colors text-zinc-400 hover:text-white cursor-pointer"
+                          aria-label={`View audit report for ${item.url}`}
+                          className="min-h-11 min-w-11 hover:bg-white/10 rounded-lg transition-colors text-zinc-400 hover:text-white cursor-pointer"
                         >
                            <ChevronRight size={18} />
                         </button>
@@ -454,6 +418,7 @@ export default function DashboardPage() {
               </table>
             </div>
           </div>
+          </>
         ) : (
           <div className="bg-black/50 backdrop-blur-xl border border-white/10 p-12 text-center rounded-2xl shadow-sm">
             <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4 text-zinc-400">

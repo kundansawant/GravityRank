@@ -5,8 +5,11 @@ import { useUser, useAuth } from '@clerk/clerk-react';
 import UpgradeModal from '../components/UpgradeModal';
 import { trackAuditStarted } from '../lib/analytics';
 import { detectDomainSuggestion } from '../lib/urlValidator';
+import { limitsFor } from '../lib/plans';
 import { usePageMeta } from '../lib/usePageMeta';
 import StudioShell from '../components/StudioShell';
+import { signUpHref } from '../lib/authRedirect';
+import { calculateOverallAuditScore } from '../lib/auditScore';
 
 export default function ScanPage() {
   const { pathname } = useLocation();
@@ -29,77 +32,10 @@ export default function ScanPage() {
 
   // Clerk Auth Integration
   const { user, isLoaded } = useUser();
-  const { getToken } = useAuth();
+  const { getToken, isSignedIn, isLoaded: isAuthLoaded } = useAuth();
   const plan = isLoaded && user ? ((user.publicMetadata as any)?.plan as string || 'free') : 'free';
   const auditCount = isLoaded && user ? ((user.publicMetadata as any)?.audit_count as number || 0) : 0;
 
-  const generateMockReport = (targetUrl: string) => {
-    const host = targetUrl.replace('https://', '').replace('http://', '').split('/')[0];
-    const score = Math.floor(Math.random() * 20) + 70; // 70 to 90
-    return {
-      success: true,
-      url: targetUrl,
-      results: {
-        seo_results: {
-          pagespeed: {
-            mobile: {
-              score: score
-            }
-          },
-          broken_links: [],
-          keyword_density: [
-            { word: "analytics", count: 18 },
-            { word: "seo", count: 12 },
-            { word: "performance", count: 9 }
-          ],
-          meta_tags: {
-            viewport: "width=device-width, initial-scale=1",
-            robots: "index, follow"
-          },
-          title: `${host.charAt(0).toUpperCase() + host.slice(1)} | Official Platform`,
-          description: `Experience high fidelity optimizations and SEO auditing for ${host}. Monitor your search engine visibility.`,
-          h1_tags: ["Deploy with Confidence", "Full Spectrum SEO Analytics"],
-          sitemap_count: 2
-        },
-        geo_results: {
-          structured_data: [
-            { "@context": "https://schema.org", "@type": "WebSite", "url": targetUrl }
-          ],
-          robots_analysis: {
-            content: "User-agent: *\nDisallow: /admin\nAllow: /\n\nUser-agent: GPTBot\nAllow: /",
-            ai_crawler_status: {
-              GPTBot: "ALLOWED",
-              ClaudeBot: "NOT_MENTIONED",
-              PerplexityBot: "ALLOWED_BY_DEFAULT",
-              "Google-Extended": "ALLOWED"
-            }
-          },
-          citability: {
-            average_citability_score: Math.floor(Math.random() * 15) + 65
-          },
-          brand_mentions: {
-            count: 142
-          }
-        },
-        suggestions: {
-          critical: [
-            "Explicitly declare ClaudeBot in robots.txt to ensure your content is indexed for Claude 3 search.",
-            "Resolve heading hierarchy: Ensure you have exactly one H1 tag on the homepage."
-          ],
-          high: [
-            "Improve Mobile LCP: Optimize and compress large background graphics to improve performance score.",
-            "Add Product or Article structured schema data to increase LLM cite rates."
-          ],
-          medium: [
-            "Increase keyword density for semantic synonyms: target 'generative search' and 'AI discovery'."
-          ],
-          low: [
-            "Add open graph meta images for social link previews."
-          ]
-        }
-      }
-    };
-  };
 
   const handleScan = async (e?: React.FormEvent, passedUrl?: string) => {
     if (e) e.preventDefault();
@@ -117,14 +53,26 @@ export default function ScanPage() {
       ? rawUrl
       : `https://${rawUrl}`;
 
-    // Check plan limits beforehand
-    if (plan === 'free' && auditCount >= 4) {
-      setUpgradeFeature("Free Discover Limit (4/month reached)");
-      setIsUpgradeOpen(true);
+    if (!isAuthLoaded) {
+      setError('Sign-in is still loading. Please try again in a moment.');
       return;
     }
-    if (plan === 'pro' && auditCount >= 10) {
-      setUpgradeFeature("Pro Limit (10/month reached)");
+    if (!isSignedIn) {
+      sessionStorage.setItem('gravityrank_pending_scan_url', targetUrl);
+      setAuthRequired(true);
+      setError('');
+      return;
+    }
+
+    // Check plan limits beforehand (backend entitlements are authoritative;
+    // these constants mirror backend/services/entitlements.py)
+    const limits = limitsFor(plan);
+    if (limits.auditsPerMonth !== null && auditCount >= limits.auditsPerMonth) {
+      setUpgradeFeature(
+        plan === 'pro'
+          ? `Pro Limit (${limits.auditsPerMonth}/month reached)`
+          : `Free Discover Limit (${limits.auditsPerMonth}/month reached)`
+      );
       setIsUpgradeOpen(true);
       return;
     }
@@ -187,18 +135,10 @@ export default function ScanPage() {
         const saved = localStorage.getItem('gravityrank_global_history');
         const history = saved ? JSON.parse(saved) : [];
         
-        const getScore = (results: any) => {
-          if (!results) return 0;
-          const ps_score = results.seo_results?.pagespeed?.mobile?.score || 0;
-          const citability = results.geo_results?.citability?.average_citability_score || 0;
-          const schemaScore = results.geo_results?.structured_data?.length > 0 ? 100 : 0;
-          return Math.round((ps_score + citability + schemaScore) / 3) || 62;
-        };
-
         const newEntry = {
           id: Date.now().toString(),
           url: targetUrl,
-          score: getScore(json.results),
+          score: calculateOverallAuditScore(json.results),
           date: new Date().toISOString(),
           data: json
         };
@@ -241,18 +181,10 @@ export default function ScanPage() {
             const saved = localStorage.getItem('gravityrank_global_history');
             const history = saved ? JSON.parse(saved) : [];
             
-            const getScore = (results: any) => {
-              if (!results) return 0;
-              const ps_score = results.seo_results?.pagespeed?.mobile?.score || 0;
-              const citability = results.geo_results?.citability?.average_citability_score || 0;
-              const schemaScore = results.geo_results?.structured_data?.length > 0 ? 100 : 0;
-              return Math.round((ps_score + citability + schemaScore) / 3) || 62;
-            };
-
             const newEntry = {
               id: Date.now().toString(),
               url: targetUrl,
-              score: getScore(json.results),
+              score: calculateOverallAuditScore(json.results),
               date: new Date().toISOString(),
               data: json
             };
@@ -346,6 +278,7 @@ export default function ScanPage() {
         .scan-input{
           flex:1;
           min-width:0;
+          min-height:44px;
           background:transparent;
           border:0;
           outline:none;
@@ -356,7 +289,7 @@ export default function ScanPage() {
         .scan-input::placeholder{color:#8e8e8e}
         .scan-submit{
           flex-shrink:0;
-          height:42px;
+          height:44px;
           padding:0 22px;
           border-radius:999px;
           background:#ffffff;
@@ -420,20 +353,23 @@ export default function ScanPage() {
           Check AI crawler permissions, JSON-LD schema, and Google PageSpeed in seconds.
         </p>
 
-        <form onSubmit={(e) => handleScan(e)} className="scan-form">
+        <form onSubmit={(e) => handleScan(e)} className="scan-form" aria-busy={loading}>
+          <label htmlFor="scan-domain" className="sr-only">Website domain or URL to audit</label>
           <input
+            id="scan-domain"
             type="text"
             placeholder="Enter domain (e.g. stripe.com)"
             value={url}
             onChange={(e) => {
               setUrl(e.target.value);
+              setAuthRequired(false);
               if (error) setError('');
             }}
             className="scan-input"
             required
           />
-          <button type="submit" disabled={loading} className="scan-submit">
-            {loading ? 'Scanning...' : 'Run Audit'}
+          <button type="submit" disabled={loading || !isAuthLoaded} className="scan-submit">
+            {!isAuthLoaded ? 'Checking sign-in…' : loading ? 'Scanning...' : 'Run Audit'}
           </button>
         </form>
 
@@ -454,7 +390,8 @@ export default function ScanPage() {
 
         {authRequired && (
           <Link
-            to="/sign-up?redirect_url=/scan"
+            to={signUpHref('/scan')}
+            role="status"
             className="scan-err"
             style={{
               background: '#ffffff',
@@ -471,7 +408,7 @@ export default function ScanPage() {
           </Link>
         )}
 
-        {error && <p className="scan-err">{error}</p>}
+        {error && <p className="scan-err" role="alert">{error}</p>}
 
         <div className="scan-meta">
           <span>GPTBot &amp; PerplexityBot</span>

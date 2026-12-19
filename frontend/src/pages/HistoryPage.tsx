@@ -5,6 +5,8 @@ import {
 } from 'lucide-react';
 import AuditReport from '../components/AuditReport';
 import { useUser, useAuth } from '@clerk/clerk-react';
+import { limitsFor } from '../lib/plans';
+import { calculateOverallAuditScore } from '../lib/auditScore';
 
 export default function HistoryPage() {
   const { user, isLoaded } = useUser();
@@ -15,7 +17,7 @@ export default function HistoryPage() {
   const [loading, setLoading] = useState(false);
 
   const plan = isLoaded && user ? ((user.publicMetadata as any)?.plan as string || 'free') : 'free';
-  const displayHistory = plan === 'free' ? history.slice(0, 3) : history;
+  const displayHistory = history.slice(0, limitsFor(plan).historyVisible);
 
   useEffect(() => {
     const loadHistory = async () => {
@@ -24,7 +26,11 @@ export default function HistoryPage() {
       let localItems: any[] = [];
       if (saved) {
         try {
-          localItems = JSON.parse(saved);
+          const parsed = JSON.parse(saved);
+          localItems = Array.isArray(parsed) ? parsed.map((item) => ({
+            ...item,
+            score: calculateOverallAuditScore(item?.data?.results) ?? item?.score ?? null,
+          })) : [];
           setHistory(localItems);
         } catch (e) {
           console.error(e);
@@ -45,20 +51,20 @@ export default function HistoryPage() {
           if (res.ok) {
             const data = await res.json();
             if (data.audits && Array.isArray(data.audits) && data.audits.length > 0) {
-              const remoteItems = data.audits.map((item: any) => ({
-                id: item.id,
-                url: item.url,
-                date: item.created_at || new Date().toISOString(),
-                score: item.score || 75,
-                data: {
+              const remoteItems = data.audits.map((item: any) => {
+                const results = {
+                  seo_results: item.seo_results,
+                  geo_results: item.geo_results,
+                  suggestions: item.suggestions,
+                };
+                return {
+                  id: item.id,
                   url: item.url,
-                  results: {
-                    seo_results: item.seo_results,
-                    geo_results: item.geo_results,
-                    suggestions: item.suggestions
-                  }
-                }
-              }));
+                  date: item.created_at || new Date().toISOString(),
+                  score: calculateOverallAuditScore(results) ?? item.score ?? null,
+                  data: { url: item.url, results },
+                };
+              });
 
               // Merge local + remote unique by ID or URL+date
               const existingIds = new Set(remoteItems.map((r: any) => r.id));
@@ -131,18 +137,20 @@ export default function HistoryPage() {
         <div className="flex gap-4 w-full md:w-auto">
           <div className="relative flex-1 md:w-64">
             <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" size={16} />
-            <input 
-              type="text" 
-              placeholder="Search URLs..." 
+            <label htmlFor="history-search" className="sr-only">Search audit history by URL</label>
+            <input
+              id="history-search"
+              type="search"
+              placeholder="Search URLs..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-white/5 border border-white/15 pl-10 pr-4 py-2 rounded-xl focus:outline-none focus:border-white/50 text-sm text-white placeholder-zinc-500 transition-all font-medium"
+              className="min-h-11 w-full bg-white/5 border border-white/15 pl-10 pr-4 py-2 rounded-xl focus:outline-none focus:border-white/50 text-sm text-white placeholder-zinc-500 transition-all font-medium"
             />
           </div>
           {history.length > 0 && (
             <button 
               onClick={clearHistory}
-              className="px-4 py-2 text-[10px] uppercase font-bold text-rose-400 hover:text-rose-300 transition-colors cursor-pointer"
+              className="min-h-11 px-4 py-2 text-[10px] uppercase font-bold text-rose-400 hover:text-rose-300 transition-colors cursor-pointer"
             >
               Clear All
             </button>
@@ -187,14 +195,16 @@ export default function HistoryPage() {
                 <div className="flex items-center gap-2">
                   <button 
                     onClick={() => setActiveReport(item)}
-                    className="px-4 py-2 border border-white/15 bg-white/5 text-white text-xs font-semibold rounded-full hover:bg-white hover:text-black transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="min-h-11 px-4 py-2 border border-white/15 bg-white/5 text-white text-xs font-semibold rounded-full hover:bg-white hover:text-black transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     View Report <ChevronRight size={14} />
                   </button>
                   
-                  <button 
+                  <button
+                    type="button"
                     onClick={() => deleteItem(item.id)}
-                    className="p-2 text-zinc-400 hover:text-rose-400 transition-colors rounded-lg hover:bg-white/5 cursor-pointer"
+                    className="min-h-11 min-w-11 p-2 text-zinc-400 hover:text-rose-400 transition-colors rounded-lg hover:bg-white/5 cursor-pointer"
+                    aria-label={`Delete audit for ${item.url}`}
                     title="Delete Scan"
                   >
                     <Trash2 size={16} />

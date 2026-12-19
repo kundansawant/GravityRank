@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useUser } from '@clerk/clerk-react';
 import { ThemeToggle } from '../context/ThemeContext';
+import { limitsFor } from '../lib/plans';
 
 export default function BillingPage() {
   const { user, isLoaded } = useUser();
@@ -33,10 +34,11 @@ export default function BillingPage() {
     }
   }, [isLoaded, user]);
 
-  const maxAudits = plan === 'agency' ? 999 : plan === 'pro' ? 10 : 4;
-  const auditPercent = plan === 'agency' ? 100 : Math.min(100, Math.round((auditCount / maxAudits) * 100));
+  const planLimits = limitsFor(plan);
+  const maxAudits = planLimits.auditsPerMonth ?? 999;
+  const auditPercent = planLimits.auditsPerMonth === null ? 100 : Math.min(100, Math.round((auditCount / maxAudits) * 100));
 
-  const maxFixes = plan === 'agency' ? 999 : plan === 'pro' ? 15 : 0;
+  const maxFixes = planLimits.fixesPerMonth ?? 999;
   const fixPercent = maxFixes > 0 ? Math.min(100, Math.round((fixCount / maxFixes) * 100)) : 0;
 
   // Active plan labels

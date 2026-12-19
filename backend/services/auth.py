@@ -34,7 +34,7 @@ CLERK_JWKS_URL = _get_clerk_jwks_url()
 
 clerk_jwks_cache = None
 clerk_jwks_expiry = 0
-user_plan_cache = {}  # user_id -> (plan, audit_count, reset_date, expiry)
+user_plan_cache = {}  # user_id -> (plan, audit_count, reset_date, fix_count, expiry)
 
 async def get_clerk_jwks():
     global clerk_jwks_cache, clerk_jwks_expiry
@@ -54,10 +54,16 @@ async def get_clerk_jwks():
 async def get_user_metadata(user_id: str) -> dict:
     now = time.time()
     if user_id in user_plan_cache:
-        plan, audit_count, reset_date, expiry = user_plan_cache[user_id]
+        cached = user_plan_cache[user_id]
+        # Tolerate both the new 5-tuple and any legacy 4-tuple entries.
+        if len(cached) == 5:
+            plan, audit_count, reset_date, fix_count, expiry = cached
+        else:
+            plan, audit_count, reset_date, expiry = cached
+            fix_count = 0
         if now < expiry:
-            return {"plan": plan, "audit_count": audit_count, "billing_reset_date": reset_date}
-            
+            return {"plan": plan, "audit_count": audit_count, "billing_reset_date": reset_date, "fix_count": fix_count}
+
     async with httpx.AsyncClient() as client:
         headers = {"Authorization": f"Bearer {CLERK_SECRET_KEY}"}
         res = await client.get(f"https://api.clerk.com/v1/users/{user_id}", headers=headers)
@@ -67,12 +73,13 @@ async def get_user_metadata(user_id: str) -> dict:
             plan = metadata.get("plan", "free")
             audit_count = metadata.get("audit_count", 0)
             reset_date = metadata.get("billing_reset_date", "")
-            
+            fix_count = metadata.get("fix_count", 0)
+
             # Cache for 5 minutes
-            user_plan_cache[user_id] = (plan, audit_count, reset_date, now + 300)
-            return {"plan": plan, "audit_count": audit_count, "billing_reset_date": reset_date}
+            user_plan_cache[user_id] = (plan, audit_count, reset_date, fix_count, now + 300)
+            return {"plan": plan, "audit_count": audit_count, "billing_reset_date": reset_date, "fix_count": fix_count}
         else:
-            return {"plan": "free", "audit_count": 0, "billing_reset_date": ""}
+            return {"plan": "free", "audit_count": 0, "billing_reset_date": "", "fix_count": 0}
 
 async def update_user_metadata(user_id: str, public_metadata: dict) -> bool:
     # Invalidate local cache

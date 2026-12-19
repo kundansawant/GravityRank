@@ -2,6 +2,13 @@
 
 This document defines the official 25-prompt benchmark protocol used by **GravityRank Agency** to measure AI search citability across **ChatGPT Search, Perplexity Pro, Google Gemini, and Claude**.
 
+> **Implementation note (2026-12-10):** In-product prompt intelligence
+> (`backend/services/geo_providers.py`, BENCHMARK_VERSION `benchmark-v1`) queries
+> configured search-grounded providers (Perplexity Sonar / OpenAI web search /
+> Gemini grounding) and labels results MEASURED only then; without provider keys
+> it falls back to an explicitly ESTIMATED LLM simulation. This 25-prompt matrix
+> remains the manual/agency benchmark protocol. See repo-root `AGENTS.md`.
+
 ---
 
 ## Benchmark Scoring Methodology

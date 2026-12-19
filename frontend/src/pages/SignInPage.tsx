@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import StudioShell from "../components/StudioShell";
 import { useSignIn, useAuth } from "@clerk/clerk-react";
 import { Eye, EyeOff, User } from "lucide-react";
+import { safeInternalRedirect, signUpHref } from "../lib/authRedirect";
 
 export default function SignInPage() {
   const { isSignedIn, isLoaded: isAuthLoaded } = useAuth();
@@ -21,7 +22,7 @@ export default function SignInPage() {
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
-  const redirectUrl = searchParams.get("redirect_url") || "/dashboard";
+  const redirectUrl = safeInternalRedirect(searchParams.get("redirect_url"));
 
   // Preload saved username if any
   useEffect(() => {
@@ -317,7 +318,7 @@ export default function SignInPage() {
                 {/* Username Input */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <label className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase flex items-center gap-1">
+                    <label htmlFor="signin-username" className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase flex items-center gap-1">
                       <User size={12} className="text-zinc-400" /> USERNAME
                     </label>
                     <span className="text-[10px] text-zinc-400 font-normal">
@@ -325,6 +326,7 @@ export default function SignInPage() {
                     </span>
                   </div>
                   <input
+                    id="signin-username"
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
@@ -337,7 +339,7 @@ export default function SignInPage() {
                 {/* Email Address Input */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <label className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase">
+                    <label htmlFor="signin-email" className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase">
                       EMAIL ADDRESS
                     </label>
                     <span className="bg-white/10 text-zinc-300 rounded-full px-2.5 py-0.5 text-[10px] font-normal">
@@ -345,6 +347,7 @@ export default function SignInPage() {
                     </span>
                   </div>
                   <input
+                    id="signin-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -383,13 +386,13 @@ export default function SignInPage() {
           {stage === "password" && (
             <form onSubmit={handlePasswordSubmit} className="mt-6">
               <div className="flex items-center justify-between mb-2">
-                <label className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase">
+                <label htmlFor="signin-password" className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase">
                   PASSWORD
                 </label>
                 <button
                   type="button"
                   onClick={() => { setStage("email"); setError(""); }}
-                  className="text-[11px] text-zinc-400 hover:text-zinc-300 transition-colors"
+                  className="inline-flex min-h-11 items-center px-2 text-[11px] text-zinc-400 hover:text-zinc-300 transition-colors"
                 >
                   {email} (Change)
                 </button>
@@ -397,6 +400,7 @@ export default function SignInPage() {
 
               <div className="relative">
                 <input
+                  id="signin-password"
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -409,7 +413,8 @@ export default function SignInPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-300 p-1"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 min-h-11 min-w-11 inline-flex items-center justify-center text-zinc-400 hover:text-zinc-300"
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -419,14 +424,14 @@ export default function SignInPage() {
                 <button
                   type="button"
                   onClick={handleForgotPassword}
-                  className="text-xs text-white font-semibold hover:underline hover:underline"
+                  className="inline-flex min-h-11 items-center px-2 text-xs text-white font-semibold hover:underline hover:underline"
                 >
                   Forgot password?
                 </button>
                 <button
                   type="button"
                   onClick={handleSendEmailCode}
-                  className="text-xs text-zinc-300 hover:text-white font-medium"
+                  className="inline-flex min-h-11 items-center px-2 text-xs text-zinc-300 hover:text-white font-medium"
                 >
                   Email me a login code
                 </button>
@@ -460,18 +465,19 @@ export default function SignInPage() {
             <form onSubmit={handleResetPasswordSubmit} className="mt-6 space-y-4">
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase">
+                  <label htmlFor="reset-code" className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase">
                     6-DIGIT CODE
                   </label>
                   <button
                     type="button"
                     onClick={() => { setStage("password"); setError(""); }}
-                    className="text-[11px] text-zinc-400 hover:text-zinc-300 transition-colors"
+                    className="inline-flex min-h-11 items-center px-2 text-[11px] text-zinc-400 hover:text-zinc-300 transition-colors"
                   >
                     Back
                   </button>
                 </div>
                 <input
+                  id="reset-code"
                   type="text"
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
@@ -484,10 +490,11 @@ export default function SignInPage() {
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase mb-2 block">
+                <label htmlFor="reset-new-password" className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase mb-2 block">
                   NEW PASSWORD
                 </label>
                 <input
+                  id="reset-new-password"
                   type="password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
@@ -523,18 +530,19 @@ export default function SignInPage() {
           {stage === "code" && (
             <form onSubmit={handleCodeSubmit} className="mt-6">
               <div className="flex items-center justify-between mb-2">
-                <label className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase">
+                <label htmlFor="signin-code" className="text-[11px] font-semibold tracking-wider text-zinc-300 uppercase">
                   ENTER VERIFICATION CODE
                 </label>
                 <button
                   type="button"
                   onClick={() => { setStage("password"); setError(""); }}
-                  className="text-[11px] text-zinc-900 font-medium hover:underline"
+                  className="inline-flex min-h-11 items-center px-2 text-[11px] text-zinc-900 font-medium hover:underline"
                 >
                   Use password instead
                 </button>
               </div>
               <input
+                id="signin-code"
                 type="text"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
@@ -568,8 +576,8 @@ export default function SignInPage() {
           <p className="text-center text-sm text-zinc-300 mt-7">
             Don&apos;t have an account?{" "}
             <Link
-              to="/sign-up"
-              className="text-white font-semibold hover:underline transition-colors"
+              to={signUpHref(redirectUrl)}
+              className="inline-flex min-h-11 items-center px-2 text-white font-semibold hover:underline transition-colors"
             >
               Sign up
             </Link>

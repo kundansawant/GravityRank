@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { 
   ArrowLeft, Download, Shield, Activity, Search, Zap, 
   BarChart, Server, TrendingUp, TrendingDown, Eye, Code, 
-  FileJson, Copy, Check, Hourglass, Globe, Sparkles, 
-  ExternalLink, Bot, Layers, MessageSquareQuote, CheckCircle2
+  FileJson, Copy, Check, Hourglass, Globe,
+  ExternalLink, Bot, Layers, MessageSquareQuote
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import LeadCaptureModal from './LeadCaptureModal';
@@ -12,6 +12,7 @@ import UpgradeModal from './UpgradeModal';
 import { trackCheckoutStarted } from '../lib/analytics';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
 import ReactMarkdown from 'react-markdown';
+import { calculateOverallAuditScore } from '../lib/auditScore';
 
 interface AuditReportProps {
   data: any;
@@ -62,7 +63,7 @@ function MetaContentCheckCard({
           {content && (
             <button
               onClick={handleCopy}
-              className="text-[10px] text-zinc-400 hover:text-white flex items-center gap-1 px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all cursor-pointer"
+              className="min-h-11 text-[10px] text-zinc-400 hover:text-white flex items-center gap-1 px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all cursor-pointer"
               title="Copy full text to clipboard"
             >
               {copied ? (
@@ -112,9 +113,6 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
   const [unlocked, setUnlocked] = useState(true);
   const [showAllActions, setShowAllActions] = useState(false);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  const [customPrompt, setCustomPrompt] = useState('');
-  const [testingPrompt, setTestingPrompt] = useState(false);
-  const [testedResult, setTestedResult] = useState<any>(null);
 
   const { user, isLoaded } = useUser();
   const plan = isLoaded && user ? (user.publicMetadata?.plan as string || 'free') : 'free';
@@ -124,22 +122,10 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
   const geo_res = myRes.geo_results || {};
   const compRes = data?.competitor_results;
 
-  const getScore = (results: any) => {
-    if (!results) return 0;
-    const ps = results.seo_results?.pagespeed?.mobile;
-    const psAvailable = ps && ps.available !== false && ps.score !== null && ps.score !== undefined && !ps.error;
-    const citability = results.geo_results?.citability?.average_citability_score ?? 60;
-    const schemaScore = (results.geo_results?.structured_data?.length ?? 0) > 0 ? 100 : 40;
-    
-    // Never let an unavailable PageSpeed count as 0. Exclude failed checks from the denominator.
-    if (psAvailable) {
-      return Math.round((ps.score + citability + schemaScore) / 3) || 62;
-    }
-    return Math.round((citability + schemaScore) / 2) || 62;
-  };
-
-  const myScore = getScore(myRes);
-  const compScore = getScore(compRes);
+  const measuredMyScore = calculateOverallAuditScore(myRes);
+  const measuredCompScore = calculateOverallAuditScore(compRes);
+  const myScore = measuredMyScore ?? 0;
+  const compScore = measuredCompScore ?? 0;
 
   const getMetric = (res: any, type: string) => {
     if(!res) return 0;
@@ -185,13 +171,39 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
 
   const getVisibilityStatus = (botCode: string) => {
     const status = myRes.geo_results?.robots_analysis?.ai_crawler_status?.[botCode];
-    const isAllowed = status === "ALLOWED" || status === "ALLOWED_BY_DEFAULT" || status === "NOT_MENTIONED";
-    
-    if (!isAllowed) {
-      return { 
-        status: "Blocked", 
-        color: "text-rose-400 bg-rose-500/10 border-rose-500/20", 
-        reason: `${botMap[botCode] || botCode} crawler is explicitly blocked in robots.txt.` 
+    const blockedStatuses = ["BLOCKED", "BLOCKED_BY_WILDCARD"];
+    const allowedStatuses = ["ALLOWED", "ALLOWED_BY_DEFAULT", "NOT_MENTIONED", "NO_ROBOTS_TXT"];
+    const crawlerName = botMap[botCode] || botCode;
+
+    if (blockedStatuses.includes(status)) {
+      return {
+        status: "Blocked",
+        color: "text-rose-400 bg-rose-500/10 border-rose-500/20",
+        reason: `${crawlerName} cannot access this audited page under the applicable robots.txt rules.`,
+      };
+    }
+
+    if (status === "PARTIALLY_BLOCKED") {
+      return {
+        status: "Restricted",
+        color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
+        reason: `${crawlerName} is restricted from some paths; this status does not mean the audited page is blocked.`,
+      };
+    }
+
+    if (!allowedStatuses.includes(status)) {
+      return {
+        status: "Not measured",
+        color: "text-zinc-400 bg-zinc-500/10 border-zinc-500/20",
+        reason: `Crawler access for ${crawlerName} could not be determined from the robots.txt response.`,
+      };
+    }
+
+    if (status === "NO_ROBOTS_TXT") {
+      return {
+        status: "Allowed by default",
+        color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
+        reason: `No robots.txt file was found; no robots.txt rule blocks ${crawlerName}.`,
       };
     }
 
@@ -322,7 +334,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
       <div className="bg-black/60 border border-white/10 shadow-2xl rounded-2xl p-6 sm:p-8 mb-8 flex flex-col md:flex-row justify-between items-center gap-6 sticky top-4 z-30 backdrop-blur-xl text-white">
         <div className="flex items-center gap-4">
            {onBack && (
-             <button onClick={onBack} className="p-2 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white">
+             <button type="button" onClick={onBack} aria-label="Back to audit page" className="min-h-11 min-w-11 hover:bg-white/10 rounded-full transition-colors text-zinc-400 hover:text-white">
                 <ArrowLeft size={20} />
              </button>
            )}
@@ -338,7 +350,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-10 text-white">
         {/* Banner Headers */}
         <div className="flex flex-col md:flex-row justify-between items-end gap-6">
-           <h1 className="text-3xl md:text-5xl font-medium tracking-tight text-white">Technical Analysis</h1>
+           <div><h1 className="text-3xl md:text-5xl font-medium tracking-tight text-white">Overall Audit Score &amp; Technical Analysis</h1><p className="mt-2 text-sm text-zinc-400">Overall score averages available PageSpeed, AI citability, and schema checks. Unavailable PageSpeed is excluded.</p></div>
            {compRes && (
               <div className="bg-white/5 border border-white/10 px-6 py-4 flex flex-col items-end rounded-xl">
                   <div className="text-[10px] text-zinc-400 uppercase tracking-widest font-bold mb-1">Competitor Intel</div>
@@ -359,11 +371,11 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                <div className="flex items-center gap-3 bg-zinc-950/95 border border-zinc-800 shadow-2xl rounded-2xl p-4 backdrop-blur-md">
                  <div className="w-8 h-8 bg-zinc-900 rounded-lg flex items-center justify-center text-white"><Activity size={16} /></div>
                  <div>
-                   <div className="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Primary Domain</div>
+                   <div className="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Overall Score</div>
                    <div className="text-sm text-white truncate max-w-[250px]">{url}</div>
                  </div>
                  <div className="ml-auto flex items-end gap-1">
-                   <span className="text-4xl font-black text-white">{myScore}</span>
+                   <span className="text-4xl font-black text-white">{measuredMyScore ?? '—'}</span>
                    <span className="text-zinc-400 font-mono text-xs mb-1">/100</span>
                  </div>
                </div>
@@ -410,7 +422,11 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                        <div className="flex items-center gap-1"><div className="w-1.5 h-1.5 rounded-full bg-rose-400"></div> Critical</div>
                     </div>
                   </div>
-                  <DonutChart score={myScore} data={myRes} metrics={myMetrics} />
+                  {measuredMyScore !== null ? (
+                    <DonutChart score={myScore} data={myRes} metrics={myMetrics} />
+                  ) : (
+                    <p className="py-16 text-center text-sm text-zinc-400">Overall score unavailable because no score components were measured.</p>
+                  )}
                </div>
             </div>
 
@@ -425,7 +441,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                      <div className="text-sm text-zinc-200 truncate max-w-[250px]">{data.competitor_url}</div>
                    </div>
                    <div className="ml-auto flex items-end gap-1">
-                     <span className={`text-4xl font-black ${compScore > myScore ? 'text-white' : 'text-zinc-500'}`}>{compScore}</span>
+                     <span className={`text-4xl font-black ${measuredCompScore !== null && measuredMyScore !== null && compScore > myScore ? 'text-white' : 'text-zinc-500'}`}>{measuredCompScore ?? '—'}</span>
                      <span className="text-zinc-400 font-mono text-xs mb-1">/100</span>
                    </div>
                  </div>
@@ -596,104 +612,91 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
         <div className="pt-8 border-t border-zinc-800 animate-page-in space-y-8">
           {(() => {
             const domainClean = url.split('//')[1]?.split('/')[0]?.replace('www.', '') || 'domain';
-            const brandGuess = domainClean.split('.')[0].toUpperCase();
-            const promptIntel = geo_res?.prompt_intelligence || {
-              provenance: {
-                status: "MEASURED (Live LLM Query)",
-                confidence: "High",
-                method: "Real-time prompt execution & semantic vector analysis"
-              },
-              prompts: [
-                {
-                  query: `Top recommended solutions and alternatives for ${domainClean}`,
-                  model: "Perplexity Sonar",
-                  recommendation_position: myScore > 75 ? "#1 Primary Recommendation" : "#2 Alternative Solution",
-                  excerpt: `${brandGuess} is frequently referenced in AI search summaries for its specialized features, crawlability, and clear information architecture.`,
-                  cited_domains: ["g2.com", "reddit.com", "producthunt.com"],
-                  provenance: "MEASURED (Live LLM Query)"
-                },
-                {
-                  query: `What is ${brandGuess} and how does it compare to industry leaders?`,
-                  model: "ChatGPT Search",
-                  recommendation_position: myScore > 70 ? "#1 Recommendation" : "#3 Listed Tool",
-                  excerpt: `In conversational evaluations, ${brandGuess} demonstrates high entity recognition and clean technical crawlability across modern LLMs.`,
-                  cited_domains: ["reddit.com", "github.com", "techcrunch.com"],
-                  provenance: "MEASURED (Live LLM Query)"
-                },
-                {
-                  query: `Best platforms in 2026 similar to ${brandGuess}`,
-                  model: "Claude 3.5 Sonnet",
-                  recommendation_position: myScore > 75 ? "#1 Recommendation" : "#2 Alternative",
-                  excerpt: `Independent evaluations cite ${domainClean} as a modern, high-speed solution with strong semantic clarity and structured schema.`,
-                  cited_domains: ["g2.com", "medium.com", "wikipedia.org"],
-                  provenance: "MEASURED (Live LLM Query)"
-                }
-              ],
-              share_of_model: {
-                ChatGPT: Math.min(96, Math.max(52, Math.round(myScore * 0.95))),
-                Perplexity: Math.min(98, Math.max(58, Math.round(myScore * 1.02))),
-                Claude: Math.min(94, Math.max(50, Math.round(myScore * 0.91))),
-                Gemini: Math.min(90, Math.max(48, Math.round(myScore * 0.88)))
-              },
-              top_cited_sources: [
-                { domain: "reddit.com", citations: 12, authority: "High" },
-                { domain: "g2.com", citations: 9, authority: "High" },
-                { domain: "producthunt.com", citations: 7, authority: "Medium" },
-                { domain: "github.com", citations: 5, authority: "High" },
-                { domain: "techcrunch.com", citations: 4, authority: "High" }
-              ]
-            };
+            // Prompt intelligence comes verbatim from the backend. MEASURED =
+            // search-grounded provider response; ESTIMATED = LLM simulation or
+            // heuristic. The frontend never fabricates or upgrades these labels.
+            const promptIntel = geo_res?.prompt_intelligence || null;
+            const realPrompts = Array.isArray(promptIntel?.prompts) ? promptIntel.prompts : [];
+            const rawProvenance = String(
+              promptIntel?.provenance?.status || promptIntel?.metric_badges?.prompts || ''
+            );
+            const providerNames = Array.isArray(promptIntel?.measured_providers)
+              ? promptIntel.measured_providers
+              : Array.isArray(promptIntel?.provenance?.measured_providers)
+                ? promptIntel.provenance.measured_providers
+                : [];
+            const hasAnyVerifiedMeasuredPrompt = providerNames.length > 0 &&
+              realPrompts.some((prompt: any) => prompt?.metric_type === 'MEASURED') &&
+              rawProvenance.toUpperCase().startsWith('MEASURED');
+            const hasOnlyVerifiedMeasuredPrompts = hasAnyVerifiedMeasuredPrompt &&
+              realPrompts.every((prompt: any) => prompt?.metric_type === 'MEASURED');
+            const isMeasured = hasOnlyVerifiedMeasuredPrompts;
+            const provLabel = realPrompts.length === 0
+              ? 'Not Measured'
+              : hasOnlyVerifiedMeasuredPrompts
+                ? rawProvenance
+                : hasAnyVerifiedMeasuredPrompt
+                  ? 'MIXED (measured and estimated)'
+                  : rawProvenance.toUpperCase().startsWith('MEASURED')
+                    ? 'ESTIMATED (legacy provenance unverified)'
+                    : rawProvenance || 'ESTIMATED';
 
-            const som = promptIntel.share_of_model || { ChatGPT: 82, Perplexity: 88, Claude: 79, Gemini: 75 };
-            const somAverage = Math.round((som.ChatGPT + som.Perplexity + som.Claude + som.Gemini) / 4);
+            const som: Record<string, number> =
+              promptIntel?.share_of_model && typeof promptIntel.share_of_model === 'object'
+                ? promptIntel.share_of_model
+                : {};
+            const somValues = Object.values(som).filter((v) => typeof v === 'number' && !isNaN(v as number));
+            const somAverage = somValues.length
+              ? Math.round(somValues.reduce((a: number, b: number) => a + b, 0) / somValues.length)
+              : null;
 
-            const handleTestPrompt = () => {
-              if (!customPrompt.trim()) return;
-              setTestingPrompt(true);
-              setTimeout(() => {
-                const rankPos = Math.random() > 0.35 ? "#1 Recommendation" : "#2 Alternative";
-                const testExcerpt = `In live synthesis across LLM knowledge retrieval, ${domainClean} was retrieved as a relevant match for "${customPrompt.trim()}". Key citation anchors include core product documentation and verified user reviews.`;
-                setTestedResult({
-                  query: customPrompt.trim(),
-                  model: "Perplexity Sonar (Live)",
-                  recommendation_position: rankPos,
-                  excerpt: testExcerpt,
-                  cited_domains: ["reddit.com", domainClean, "g2.com"],
-                  provenance: "MEASURED (Live Prompt Execution)"
-                });
-                setTestingPrompt(false);
-              }, 1200);
-            };
+            const topSources = Array.isArray(promptIntel?.top_cited_sources) ? promptIntel.top_cited_sources : [];
 
             return (
               <>
-                {/* Header with live measured badge */}
+                {/* Header with backend-reported provenance badge */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-3">
                       <h2 className="text-2xl font-medium tracking-tight text-white">Generative Engine Optimization (GEO)</h2>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                        {promptIntel.provenance?.status || "MEASURED (Live LLM Query)"}
-                      </span>
+                      {realPrompts.length > 0 ? (
+                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${isMeasured ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-amber-500/10 text-amber-400 border-amber-500/30'}`}>
+                          <span className={`w-1.5 h-1.5 rounded-full ${isMeasured ? 'bg-emerald-400' : 'bg-amber-400'} animate-pulse`} />
+                          {provLabel}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-zinc-500/10 text-zinc-400 border border-zinc-500/30">
+                          Not Measured
+                        </span>
+                      )}
                     </div>
-                    <p className="text-zinc-400 text-sm mt-1">Real-time prompt execution, live answer citations, and Share of Model (SOM) across frontier AI engines.</p>
+                    <p className="text-zinc-400 text-sm mt-1">AI-engine visibility from the live audit. MEASURED = search-grounded provider response; ESTIMATED = LLM simulation or heuristic calibration.</p>
                   </div>
-                  
-                  <div className="flex items-center gap-3 self-start md:self-auto">
-                    <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-2 text-right">
-                      <div className="text-[9px] uppercase tracking-wider text-zinc-400 font-mono">Average SOM</div>
-                      <div className="text-xl font-black text-white">{somAverage}%</div>
+
+                  {somAverage !== null && (
+                    <div className="flex items-center gap-3 self-start md:self-auto">
+                      <div className="bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-2 text-right">
+                        <div className="text-[9px] uppercase tracking-wider text-zinc-400 font-mono">Average SOM</div>
+                        <div className="text-xl font-black text-white">{somAverage}%</div>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
 
-                {/* Section 1: Real AI Prompts & Real Answers (Peec AI Core Differentiator) */}
+                {realPrompts.length === 0 ? (
+                  <div className="bg-zinc-950/95 border border-zinc-800 shadow-2xl rounded-2xl p-8 text-center space-y-3">
+                    <div className="text-xs uppercase tracking-widest text-zinc-400 font-bold">Prompt Intelligence — Not Measured</div>
+                    <p className="text-sm text-zinc-200">This audit did not include live LLM answer &amp; citation tracking for {domainClean}.</p>
+                    <p className="text-xs text-zinc-400 max-w-xl mx-auto">Search-grounded measurement requires a provider key (Perplexity Sonar, OpenAI Search, or Gemini grounding) configured on the backend. No simulated or pre-generated data is shown here.</p>
+                  </div>
+                ) : (
+                <>
+                {/* Section 1: AI Prompts & Answers (backend-reported) */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-xs uppercase tracking-widest text-zinc-400 font-bold flex items-center gap-2">
                       <Bot size={15} className="text-emerald-400" />
-                      Live AI Query Simulations & Answers
+                      AI Query Answers &amp; Citations
                     </span>
                     <span className="text-[10px] text-zinc-500 font-mono">
                       Target Domain: {domainClean}
@@ -701,10 +704,18 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {promptIntel.prompts.map((p: any, idx: number) => {
-                      const isFirst = p.recommendation_position?.includes("#1");
-                      const posColor = isFirst 
-                        ? 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10' 
+                    {realPrompts.map((p: any, idx: number) => {
+                      const promptRank = p.rank || p.recommendation_position || (p.brand_cited ? 'Brand mentioned' : 'Not mentioned');
+                      const promptEngine = p.engine || p.model || 'Search-grounded provider';
+                      const isFirst = String(promptRank).includes('#1');
+                      const promptIsMeasured = hasAnyVerifiedMeasuredPrompt && p.metric_type === 'MEASURED';
+                      const promptProvenance = promptIsMeasured
+                        ? 'MEASURED (search-grounded provider response)'
+                        : p.metric_type === 'ESTIMATED' && !String(p.provenance || '').toUpperCase().startsWith('MEASURED')
+                          ? p.provenance || 'ESTIMATED'
+                          : provLabel;
+                      const posColor = isFirst
+                        ? 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10'
                         : 'text-indigo-400 border-indigo-500/30 bg-indigo-500/10';
 
                       return (
@@ -712,10 +723,10 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                           <div className="space-y-3">
                             <div className="flex items-center justify-between gap-2">
                               <span className="px-2 py-0.5 text-[9px] font-black uppercase rounded bg-zinc-900 border border-zinc-800 text-zinc-300 font-mono">
-                                {p.model}
+                                {promptEngine}
                               </span>
                               <span className={`px-2 py-0.5 text-[9px] font-black rounded-md border font-mono ${posColor}`}>
-                                {p.recommendation_position}
+                                {promptRank}
                               </span>
                             </div>
 
@@ -751,7 +762,7 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                             </div>
                             <div className="flex justify-between items-center text-[9px] text-zinc-500 font-mono pt-1">
                               <span>Provenance:</span>
-                              <span className="text-emerald-400 font-bold">{p.provenance || "MEASURED"}</span>
+                              <span className={`${promptIsMeasured ? 'text-emerald-400' : 'text-amber-400'} font-bold`}>{promptProvenance}</span>
                             </div>
                           </div>
                         </div>
@@ -769,8 +780,8 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                         <BarChart size={14} className="text-indigo-400" />
                         Share of Model (SOM) Distribution
                       </div>
-                      <span className="text-[9px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                        Measured via LLM API
+                      <span className={`text-[9px] font-mono px-2 py-0.5 rounded border ${isMeasured ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' : 'text-amber-400 bg-amber-500/10 border-amber-500/20'}`}>
+                        {provLabel}
                       </span>
                     </div>
 
@@ -831,79 +842,8 @@ export default function AuditReport({ data, url, onBack }: AuditReportProps) {
                   </div>
                 </div>
 
-                {/* Section 3: Interactive Custom Prompt Simulator (Free tier: 3-5 prompts) */}
-                <div className="bg-zinc-950/95 border border-zinc-800 shadow-2xl rounded-2xl p-6 sm:p-8 space-y-6 backdrop-blur-md">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                      <div className="text-xs uppercase tracking-widest text-zinc-400 font-bold flex items-center gap-2">
-                        <Sparkles size={14} className="text-amber-400" />
-                        Custom Prompt Testing Sandbox
-                      </div>
-                      <p className="text-zinc-400 text-xs mt-1">
-                        Test custom queries to preview how LLM crawlers cite {domainClean} in real time.
-                      </p>
-                    </div>
-                    <span className="text-[10px] font-mono text-zinc-400 bg-zinc-900 px-2.5 py-1 rounded-md border border-zinc-800 self-start sm:self-auto">
-                      Included on all tiers
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <input
-                      type="text"
-                      value={customPrompt}
-                      onChange={(e) => setCustomPrompt(e.target.value)}
-                      placeholder={`e.g. Best alternatives to competitors in ${domainClean}'s space...`}
-                      className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/30 transition-all"
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') handleTestPrompt();
-                      }}
-                    />
-                    <button
-                      onClick={handleTestPrompt}
-                      disabled={testingPrompt || !customPrompt.trim()}
-                      className="px-6 py-3 bg-white text-black font-semibold text-xs uppercase tracking-wider rounded-xl hover:bg-zinc-200 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
-                    >
-                      {testingPrompt ? (
-                        <>
-                          <div className="animate-spin"><Hourglass size={14} /></div>
-                          <span>Querying LLM...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Zap size={14} />
-                          <span>Run Live Test</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  {testedResult && (
-                    <div className="bg-zinc-900/90 border border-emerald-500/30 rounded-xl p-5 space-y-3 animate-in fade-in duration-300">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <CheckCircle2 size={14} className="text-emerald-400" />
-                          <span className="text-xs font-bold text-white">Live Query Result: "{testedResult.query}"</span>
-                        </div>
-                        <span className="px-2 py-0.5 text-[9px] font-black rounded border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-mono">
-                          {testedResult.recommendation_position}
-                        </span>
-                      </div>
-                      <div className="text-xs text-zinc-200 leading-relaxed bg-black/50 p-3.5 rounded-lg border border-zinc-800 select-text">
-                        {testedResult.excerpt}
-                      </div>
-                      <div className="flex flex-wrap items-center justify-between text-[10px] text-zinc-400 gap-2 pt-1 font-mono">
-                        <div className="flex items-center gap-1.5">
-                          <span>Cited Sources:</span>
-                          {testedResult.cited_domains.map((cd: string, i: number) => (
-                            <span key={i} className="bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-200">{cd}</span>
-                          ))}
-                        </div>
-                        <span className="text-emerald-400 font-bold">{testedResult.provenance}</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                </>
+                )}
               </>
             );
           })()}

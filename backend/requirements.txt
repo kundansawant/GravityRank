@@ -12,3 +12,4 @@ pyjwt[crypto]==2.10.1
 cryptography==42.0.5
 starlette==0.52.1
 lxml==6.0.2
+redis==5.2.1

@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import StudioShell from "../components/StudioShell";
 import { useSignUp, useAuth } from "@clerk/clerk-react";
 import { User } from "lucide-react";
+import { safeInternalRedirect, signInHref } from "../lib/authRedirect";
 
 export default function SignUpPage() {
   const { isSignedIn, isLoaded: isAuthLoaded } = useAuth();
@@ -18,7 +19,7 @@ export default function SignUpPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const redirectUrl = searchParams.get("redirect_url") || "/dashboard";
+  const redirectUrl = safeInternalRedirect(searchParams.get("redirect_url"));
 
   useEffect(() => {
     if (isAuthLoaded && isSignedIn) {
@@ -145,7 +146,7 @@ export default function SignUpPage() {
                 {/* Username Input */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-[10px] font-semibold tracking-wider text-zinc-300 uppercase flex items-center gap-1">
+                    <label htmlFor="signup-username" className="text-[10px] font-semibold tracking-wider text-zinc-300 uppercase flex items-center gap-1">
                       <User size={11} className="text-zinc-400" /> USERNAME
                     </label>
                     <span className="text-[10px] text-zinc-400 font-normal">
@@ -153,42 +154,45 @@ export default function SignUpPage() {
                     </span>
                   </div>
                   <input
+                    id="signup-username"
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="Enter your display name (e.g. Alex)"
                     disabled={loading}
-                    className="w-full border border-white/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-zinc-400 bg-white/10 focus:outline-none focus:border-white/50 transition-all"
+                    className="min-h-11 w-full border border-white/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-zinc-400 bg-white/10 focus:outline-none focus:border-white/50 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-semibold tracking-wider text-zinc-300 uppercase mb-1 block">
+                  <label htmlFor="signup-email" className="text-[10px] font-semibold tracking-wider text-zinc-300 uppercase mb-1 block">
                     EMAIL ADDRESS
                   </label>
                   <input
+                    id="signup-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"
                     required
                     disabled={loading}
-                    className="w-full border border-white/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-zinc-400 bg-white/10 focus:outline-none focus:border-white/50 transition-all"
+                    className="min-h-11 w-full border border-white/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-zinc-400 bg-white/10 focus:outline-none focus:border-white/50 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[10px] font-semibold tracking-wider text-zinc-300 uppercase mb-1 block">
+                  <label htmlFor="signup-password" className="text-[10px] font-semibold tracking-wider text-zinc-300 uppercase mb-1 block">
                     PASSWORD
                   </label>
                   <input
+                    id="signup-password"
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Create a strong password (min 8 chars)"
                     required
                     disabled={loading}
-                    className="w-full border border-white/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-zinc-400 bg-white/10 focus:outline-none focus:border-white/50 transition-all"
+                    className="min-h-11 w-full border border-white/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-zinc-400 bg-white/10 focus:outline-none focus:border-white/50 transition-all"
                   />
                 </div>
 
@@ -199,7 +203,7 @@ export default function SignUpPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="mt-2 w-full flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-200 active:scale-[0.99] transition-all text-black font-semibold rounded-full py-2.5 text-xs sm:text-sm disabled:opacity-50"
+                  className="mt-2 min-h-11 w-full flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-200 active:scale-[0.99] transition-all text-black font-semibold rounded-full py-2.5 text-xs sm:text-sm disabled:opacity-50"
                 >
                   {loading ? (
                     <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -215,13 +219,13 @@ export default function SignUpPage() {
           ) : (
             <form onSubmit={handleVerifyCode} className="mt-4 space-y-3">
               <div className="flex items-center justify-between mb-1">
-                <label className="text-[10px] font-semibold tracking-wider text-zinc-300 uppercase">
+                <label htmlFor="signup-code" className="text-[10px] font-semibold tracking-wider text-zinc-300 uppercase">
                   ENTER VERIFICATION CODE
                 </label>
                 <button
                   type="button"
                   onClick={() => { setPendingVerification(false); setError(""); }}
-                  className="text-[10px] text-zinc-400 hover:text-white transition-colors"
+                  className="inline-flex min-h-11 items-center px-2 text-[10px] text-zinc-400 hover:text-white transition-colors"
                 >
                   Edit email
                 </button>
@@ -230,6 +234,7 @@ export default function SignUpPage() {
                 We sent a 6-digit confirmation code to <span className="font-semibold text-white">{email}</span>.
               </p>
               <input
+                id="signup-code"
                 type="text"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
@@ -237,7 +242,7 @@ export default function SignUpPage() {
                 required
                 autoFocus
                 disabled={loading}
-                className="w-full border border-white/15 rounded-xl px-4 py-2.5 text-center text-sm font-mono tracking-widest text-white placeholder:text-zinc-500 bg-white/10 focus:outline-none focus:border-white/50 transition-all shadow-none"
+                className="min-h-11 w-full border border-white/15 rounded-xl px-4 py-2.5 text-center text-sm font-mono tracking-widest text-white placeholder:text-zinc-500 bg-white/10 focus:outline-none focus:border-white/50 transition-all shadow-none"
               />
               {error && (
                 <p className="mt-1 text-rose-400 text-xs font-medium">{error}</p>
@@ -245,7 +250,7 @@ export default function SignUpPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-3 w-full flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-200 active:scale-[0.99] transition-all text-black font-semibold rounded-full py-2.5 text-xs sm:text-sm disabled:opacity-50"
+                className="mt-3 min-h-11 w-full flex items-center justify-center gap-1.5 bg-white hover:bg-zinc-200 active:scale-[0.99] transition-all text-black font-semibold rounded-full py-2.5 text-xs sm:text-sm disabled:opacity-50"
               >
                 {loading ? (
                   <div className="w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin" />
@@ -263,8 +268,8 @@ export default function SignUpPage() {
           <p className="text-center text-xs text-zinc-300 mt-4">
             Already have an account?{" "}
             <Link
-              to="/sign-in"
-              className="text-white font-semibold hover:underline transition-colors"
+              to={signInHref(redirectUrl)}
+              className="inline-flex min-h-11 items-center px-2 text-white font-semibold hover:underline transition-colors"
             >
               Log in
             </Link>

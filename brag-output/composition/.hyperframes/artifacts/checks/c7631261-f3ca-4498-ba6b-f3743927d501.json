@@ -1,0 +1,865 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 14,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<audio data-start=\"0\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<audio data-start=\"1.1\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<audio data-start=\"8.0\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<audio data-start=\"13.1\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<audio data-start=\"16.2\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "media_missing_id",
+        "severity": "error",
+        "message": "<audio> has data-start but no id attribute. The renderer requires id to discover media elements, so this audio will be SILENT in renders.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a unique id attribute: <audio id=\"my-audio\" ...>"
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-1\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-2\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-3\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-3",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-4\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-4",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: sfmono-regular. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-1\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-2\"> is a timeline element that contains nested <div id=\"s2-shell\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-3\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-3",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-4\"> is a timeline element that contains nested <div id=\"s4-fix\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-4",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\admin\\Documents\\Timepass\\GravityRank\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"hf-audio-1\" is 0.19s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.19s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "19",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"hf-audio-2\" is 0.01s but its slot (data-duration) is 0.20s — the slot is shortened to the media length when rendered. Set data-duration to ~0.01s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "19",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"hf-audio-3\" is 0.19s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.19s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "19",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"hf-audio-4\" is 0.13s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.13s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "19",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 19,
+    "samples": [
+      1.056,
+      3.167,
+      5.278,
+      7.389,
+      9.5,
+      11.611,
+      13.722,
+      15.833,
+      17.944
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.056,
+      5.278,
+      9.5,
+      13.722,
+      17.944
+    ],
+    "checked": 38,
+    "passed": 38
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Traditional SEO checks blue links. AI engines check citat...\" (9 words) is on screen 1.37 s (±0.01 s), under its 2.40 s floor: hold it about 0.5 s + 0.3 s a word (3.20 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Traditional SEO checks blue links. AI engines check citations.",
+        "selector": "#s1-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 497.55,
+          "y": 689.48,
+          "width": 924.8700000000001,
+          "height": 39
+        },
+        "time": 1.703,
+        "words": 9,
+        "seconds": 1.367,
+        "floorSeconds": 2.4,
+        "measured": [
+          {
+            "time": 1.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.75,
+            "opacity": 0.7,
+            "heightPx": 39
+          },
+          {
+            "time": 1.875,
+            "opacity": 0.96,
+            "heightPx": 39
+          },
+          {
+            "time": 2,
+            "opacity": 1,
+            "heightPx": 39
+          },
+          {
+            "time": 2.125,
+            "opacity": 1,
+            "heightPx": 39
+          },
+          {
+            "time": 2.625,
+            "opacity": 1,
+            "heightPx": 39
+          },
+          {
+            "time": 2.75,
+            "opacity": 1,
+            "heightPx": 39
+          },
+          {
+            "time": 2.875,
+            "opacity": 0.99,
+            "heightPx": 39
+          },
+          {
+            "time": 3,
+            "opacity": 0.7,
+            "heightPx": 39
+          },
+          {
+            "time": 3.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.375,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 25 text elements stay under it for 0.5 s or more, the smallest \"Audit Speed\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Audit Speed",
+        "selector": "div.ui-stats > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 365.86,
+          "y": 924.76,
+          "width": 90.77,
+          "height": 19.65
+        },
+        "time": 3.125,
+        "times": [
+          0.25,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          7.25,
+          8.5,
+          8.5,
+          8.75,
+          8.75,
+          9.125,
+          9.125,
+          9.375,
+          9.375,
+          13.25,
+          13.25,
+          16.25
+        ],
+        "fontPx": 15.71,
+        "floorPx": 28,
+        "seconds": 4,
+        "elements": [
+          {
+            "selector": "div.ui-stats > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Audit Speed",
+            "fontPx": 15.71,
+            "time": 3.125,
+            "seconds": 4
+          },
+          {
+            "selector": "div.ui-stats > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Crawler Accuracy",
+            "fontPx": 15.71,
+            "time": 3.125,
+            "seconds": 4
+          },
+          {
+            "selector": "div.ui-stats > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "AI Monitoring",
+            "fontPx": 15.71,
+            "time": 3.125,
+            "seconds": 4
+          },
+          {
+            "selector": "div.ui-stats > div:nth-of-type(4) > div:nth-of-type(2)",
+            "text": "Citations Analyzed",
+            "fontPx": 15.71,
+            "time": 3.125,
+            "seconds": 4
+          },
+          {
+            "selector": "div.dash-pill",
+            "text": "Dashboard",
+            "fontPx": 16.7,
+            "time": 3.125,
+            "seconds": 4
+          },
+          {
+            "selector": "span.active",
+            "text": "Home",
+            "fontPx": 17.68,
+            "time": 3.125,
+            "seconds": 4
+          },
+          {
+            "selector": "div.nav-pill > span:nth-of-type(2)",
+            "text": "Product",
+            "fontPx": 17.68,
+            "time": 3.125,
+            "seconds": 4
+          },
+          {
+            "selector": "div.nav-pill > span:nth-of-type(3)",
+            "text": "Pricing",
+            "fontPx": 17.68,
+            "time": 3.125,
+            "seconds": 4
+          },
+          {
+            "selector": "div.nav-pill > span:nth-of-type(4)",
+            "text": "Blogs",
+            "fontPx": 17.68,
+            "time": 3.125,
+            "seconds": 4
+          },
+          {
+            "selector": "div.trust-pill",
+            "text": "Trusted by 2000+ Audits",
+            "fontPx": 17.68,
+            "time": 3.125,
+            "seconds": 4
+          },
+          {
+            "selector": "div.fix-pill",
+            "text": "Ready to Paste",
+            "fontPx": 18,
+            "time": 13.25,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#eng-1 > div:nth-of-type(2)",
+            "text": "ALLOWED",
+            "fontPx": 19,
+            "time": 8.5,
+            "seconds": 4.625
+          },
+          {
+            "selector": "#eng-2 > div:nth-of-type(2)",
+            "text": "ALLOWED",
+            "fontPx": 19,
+            "time": 8.75,
+            "seconds": 4.375
+          },
+          {
+            "selector": "div.eng-badge.badge-warn",
+            "text": "BLOCKED",
+            "fontPx": 19,
+            "time": 9.125,
+            "seconds": 4
+          },
+          {
+            "selector": "#eng-4 > div:nth-of-type(2)",
+            "text": "ALLOWED",
+            "fontPx": 19,
+            "time": 9.375,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#s3-btn",
+            "text": "Run Free Audit",
+            "fontPx": 19.03,
+            "time": 7.25,
+            "seconds": 5.875
+          },
+          {
+            "selector": "#s2-cta",
+            "text": "Get Started",
+            "fontPx": 19.64,
+            "time": 3.125,
+            "seconds": 4
+          },
+          {
+            "selector": "#s1-kicker",
+            "text": "AI Search Visibility",
+            "fontPx": 20,
+            "time": 0.25,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#eng-1 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "GPTBot · Citability 84/100",
+            "fontPx": 20,
+            "time": 8.5,
+            "seconds": 4.625
+          },
+          {
+            "selector": "#eng-2 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "PerplexityBot · Citability 79/100",
+            "fontPx": 20,
+            "time": 8.75,
+            "seconds": 4.375
+          },
+          {
+            "selector": "#eng-3 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "ClaudeBot · Blocked in robots.txt",
+            "fontPx": 20,
+            "time": 9.125,
+            "seconds": 4
+          },
+          {
+            "selector": "#eng-4 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Google-Extended · Citability 88/100",
+            "fontPx": 20,
+            "time": 9.375,
+            "seconds": 3.75
+          },
+          {
+            "selector": "div.outro-url",
+            "text": "gravityrank.runs-on.dev",
+            "fontPx": 25.37,
+            "time": 16.25,
+            "seconds": 2.75
+          },
+          {
+            "selector": "p.ui-sub",
+            "text": "Rank on Google and get recommended by ChatGPT, Perplexity, and Claude.",
+            "fontPx": 25.53,
+            "time": 3.125,
+            "seconds": 4
+          },
+          {
+            "selector": "pre.code-block",
+            "text": "User-agent: GPTBot Allow: / User-agent: ClaudeBot Allow: / User-agent: PerplexityBot Allow: /",
+            "fontPx": 26,
+            "time": 13.25,
+            "seconds": 2.875
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"User-agent: GPTBot Allow: / User-agent: ClaudeBot Allow: ...\" (12 words) is on screen 2.96 s (±0.01 s), under its 3.07 s floor: hold it about 0.5 s + 0.3 s a word (4.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "User-agent: GPTBot Allow: / User-agent: ClaudeBot Allow: / User-agent: PerplexityBot Allow: /",
+        "selector": "pre.code-block",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 368,
+          "y": 415.49,
+          "width": 390,
+          "height": 326.15
+        },
+        "time": 13.141,
+        "words": 12,
+        "seconds": 2.961,
+        "floorSeconds": 3.075,
+        "measured": [
+          {
+            "time": 12.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.125,
+            "opacity": 0.34,
+            "heightPx": 326
+          },
+          {
+            "time": 13.25,
+            "opacity": 0.84,
+            "heightPx": 326
+          },
+          {
+            "time": 13.375,
+            "opacity": 0.98,
+            "heightPx": 326
+          },
+          {
+            "time": 13.5,
+            "opacity": 1,
+            "heightPx": 326
+          },
+          {
+            "time": 13.625,
+            "opacity": 1,
+            "heightPx": 326
+          },
+          {
+            "time": 15.625,
+            "opacity": 1,
+            "heightPx": 326
+          },
+          {
+            "time": 15.75,
+            "opacity": 1,
+            "heightPx": 326
+          },
+          {
+            "time": 15.875,
+            "opacity": 0.99,
+            "heightPx": 326
+          },
+          {
+            "time": 16,
+            "opacity": 0.81,
+            "heightPx": 326
+          },
+          {
+            "time": 16.125,
+            "opacity": 0.37,
+            "heightPx": 326
+          },
+          {
+            "time": 16.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 16.375,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 152
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

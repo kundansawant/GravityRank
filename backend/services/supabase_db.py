@@ -45,27 +45,202 @@ async def insert_lead_to_supabase(lead_data: Dict[str, Any]) -> bool:
         logger.warning(f"Failed to insert lead to Supabase (falling back to local file): {e}")
         return False
 
-async def log_payment_event_to_supabase(user_id: str, event_name: str, email: str, plan: str, order_id: str, payload: Dict[str, Any]) -> bool:
-    """Log Lemon Squeezy payment webhook events into the Supabase 'payment_events' table."""
+def supabase_configured() -> bool:
+    """True when the backend can reach Supabase with a service-role key."""
+    return bool(SUPABASE_URL and (SUPABASE_SERVICE_ROLE_KEY or SUPABASE_ANON_KEY))
+
+
+async def log_payment_event_to_supabase(user_id: str, event_name: str, email: str, plan: str, order_id: str, payload: Dict[str, Any], provider: str = "dodo", event_id: str = "") -> bool:
+    """Log a payment webhook event into 'payment_events'.
+
+    ``provider``/``event_id`` columns exist after the 2026-12-10 migration;
+    if the insert fails (pre-migration database) retry without them.
+    """
     headers = get_supabase_headers(use_service_role=True)
     if not headers or not SUPABASE_URL:
         return False
 
     url = f"{SUPABASE_URL.rstrip('/')}/rest/v1/payment_events"
+    base = {
+        "user_id": user_id or None,
+        "event_name": event_name,
+        "customer_email": email,
+        "plan": plan,
+        "order_id": order_id,
+        "payload": payload,
+    }
     try:
         async with httpx.AsyncClient(timeout=8.0) as client:
-            resp = await client.post(url, headers=headers, json={
-                "user_id": user_id,
-                "event_name": event_name,
-                "customer_email": email,
-                "plan": plan,
-                "order_id": order_id,
-                "payload": payload
-            })
+            resp = await client.post(url, headers=headers, json={**base, "provider": provider, "event_id": event_id or None})
+            if resp.status_code in [200, 201]:
+                return True
+            resp = await client.post(url, headers=headers, json=base)
             return resp.status_code in [200, 201]
     except Exception as e:
         logger.warning(f"Failed to log payment event to Supabase: {e}")
         return False
+
+
+async def payment_event_seen(provider: str, event_id: str) -> bool:
+    """Idempotency check: has this provider webhook event been processed?"""
+    if not event_id or not supabase_configured():
+        return False
+    headers = get_supabase_headers(use_service_role=True)
+    url = f"{SUPABASE_URL.rstrip('/')}/rest/v1/payment_events?provider=eq.{provider}&event_id=eq.{event_id}&select=id&limit=1"
+    try:
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            resp = await client.get(url, headers=headers)
+            if resp.status_code == 200:
+                return len(resp.json()) > 0
+    except Exception as e:
+        logger.warning(f"payment_event_seen check failed: {e}")
+    return False
+
+
+# ---------------------------------------------------------------------------
+# Entitlements (authoritative plan/quota state)
+# ---------------------------------------------------------------------------
+
+async def get_entitlement_row(user_id: str) -> Optional[Dict[str, Any]]:
+    headers = get_supabase_headers(use_service_role=True)
+    if not headers or not user_id:
+        return None
+    url = f"{SUPABASE_URL.rstrip('/')}/rest/v1/user_entitlements?user_id=eq.{user_id}&select=*&limit=1"
+    try:
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            resp = await client.get(url, headers=headers)
+            if resp.status_code == 200:
+                rows = resp.json()
+                return rows[0] if rows else None
+    except Exception as e:
+        logger.warning(f"Failed to fetch entitlement row: {e}")
+    return None
+
+
+async def upsert_entitlement(user_id: str, data: Dict[str, Any]) -> bool:
+    headers = get_supabase_headers(use_service_role=True)
+    if not headers or not user_id:
+        return False
+    url = f"{SUPABASE_URL.rstrip('/')}/rest/v1/user_entitlements"
+    upsert_headers = {**headers, "Prefer": "resolution=merge-duplicates,return=representation"}
+    payload = {
+        "user_id": user_id,
+        "plan": data.get("plan", "free"),
+        "audit_count": int(data.get("audit_count") or 0),
+        "fix_count": int(data.get("fix_count") or 0),
+        "billing_reset_date": data.get("billing_reset_date") or None,
+    }
+    try:
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            resp = await client.post(url, headers=upsert_headers, json=payload)
+            return resp.status_code in [200, 201]
+    except Exception as e:
+        logger.warning(f"Failed to upsert entitlement: {e}")
+        return False
+
+
+async def rpc_consume_usage(user_id: str, kind: str) -> Optional[Dict[str, Any]]:
+    """Call the transactional consume_usage() RPC (defined in the schema)."""
+    headers = get_supabase_headers(use_service_role=True)
+    if not headers or not user_id:
+        return None
+    url = f"{SUPABASE_URL.rstrip('/')}/rest/v1/rpc/consume_usage"
+    try:
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            resp = await client.post(url, headers=headers, json={"p_user_id": user_id, "p_kind": kind})
+            if resp.status_code == 200:
+                data = resp.json()
+                if isinstance(data, list):
+                    return data[0] if data else None
+                return data
+            logger.warning(f"consume_usage RPC returned {resp.status_code}: {resp.text[:300]}")
+    except Exception as e:
+        logger.warning(f"consume_usage RPC failed: {e}")
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Durable audit jobs (audit_jobs table)
+# ---------------------------------------------------------------------------
+
+async def create_audit_job(row: Dict[str, Any]) -> bool:
+    headers = get_supabase_headers(use_service_role=True)
+    if not headers:
+        return False
+    url = f"{SUPABASE_URL.rstrip('/')}/rest/v1/audit_jobs"
+    try:
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            resp = await client.post(url, headers=headers, json=row)
+            return resp.status_code in [200, 201]
+    except Exception as e:
+        logger.warning(f"Failed to create audit job row: {e}")
+        return False
+
+
+async def get_audit_job(job_id: str) -> Optional[Dict[str, Any]]:
+    headers = get_supabase_headers(use_service_role=True)
+    if not headers or not job_id:
+        return None
+    url = f"{SUPABASE_URL.rstrip('/')}/rest/v1/audit_jobs?id=eq.{job_id}&select=*&limit=1"
+    try:
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            resp = await client.get(url, headers=headers)
+            if resp.status_code == 200:
+                rows = resp.json()
+                return rows[0] if rows else None
+    except Exception as e:
+        logger.warning(f"Failed to fetch audit job: {e}")
+    return None
+
+
+async def update_audit_job(job_id: str, fields: Dict[str, Any]) -> bool:
+    headers = get_supabase_headers(use_service_role=True)
+    if not headers or not job_id:
+        return False
+    url = f"{SUPABASE_URL.rstrip('/')}/rest/v1/audit_jobs?id=eq.{job_id}"
+    try:
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            resp = await client.patch(url, headers=headers, json=fields)
+            return resp.status_code in [200, 204]
+    except Exception as e:
+        logger.warning(f"Failed to update audit job {job_id}: {e}")
+        return False
+
+
+async def list_pending_audit_jobs(limit: int = 5) -> list:
+    headers = get_supabase_headers(use_service_role=True)
+    if not headers:
+        return []
+    url = f"{SUPABASE_URL.rstrip('/')}/rest/v1/audit_jobs?status=eq.pending&order=created_at.asc&limit={limit}&select=*"
+    try:
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            resp = await client.get(url, headers=headers)
+            if resp.status_code == 200:
+                return resp.json()
+    except Exception as e:
+        logger.warning(f"Failed to list pending audit jobs: {e}")
+    return []
+
+
+async def find_recent_completed_job(url: str, competitor_url: Optional[str], since_iso: str) -> Optional[Dict[str, Any]]:
+    """Cache lookup: most recent completed job for the same target(s)."""
+    headers = get_supabase_headers(use_service_role=True)
+    if not headers or not url:
+        return None
+    comp = f"&competitor_url=eq.{competitor_url}" if competitor_url else "&competitor_url=is.null"
+    q = (
+        f"{SUPABASE_URL.rstrip('/')}/rest/v1/audit_jobs?status=eq.completed"
+        f"&url=eq.{url}{comp}&created_at=gte.{since_iso}&order=created_at.desc&limit=1&select=*"
+    )
+    try:
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            resp = await client.get(q, headers=headers)
+            if resp.status_code == 200:
+                rows = resp.json()
+                return rows[0] if rows else None
+    except Exception as e:
+        logger.warning(f"Cache lookup failed: {e}")
+    return None
 
 async def save_audit_to_supabase(
     audit_id: str,

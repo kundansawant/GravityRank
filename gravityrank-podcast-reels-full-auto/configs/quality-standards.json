@@ -1,0 +1,46 @@
+{
+  "voice_consistency": {
+    "tolerance": "zero-variance-across-sections",
+    "check_method": "audio-fingerprint-comparison",
+    "max_variations": 1,
+    "description": "Same voice must be used throughout entire video. Google Flow Clip 1 voice reference workflow ensures this."
+  },
+  "framing": {
+    "headroom_percent": 20,
+    "bottom_crop_percent": 9,
+    "avatar_position": "centered waist-up, symmetric 1.00x/1.07x punch-in every 2s",
+    "no_broll_or_popups": true,
+    "description": "20% clean headroom at top; symmetric centered punch-ins; crop bottom 9% Gemini sparkle watermark; no MacBook B-roll or pop-up images."
+  },
+  "hook_box": {
+    "active_duration": "0-3.5s",
+    "background": "#000000",
+    "text": "bold white sans-serif",
+    "no_arrows": true,
+    "no_em_dashes": true,
+    "centered": true,
+    "description": "Big, clean, centered black rounded box with bold white sans-serif text. No '->' arrows, no em-dashes. Only active during first 3.5s (hook period)."
+  },
+  "captions": {
+    "engine": "faster-whisper",
+    "chunk_size": "2-3 words",
+    "font": "bold white with yellow active-word highlight",
+    "outline": "crisp black shadow",
+    "position": "mid-screen",
+    "end_cta": "Comment 'AUDIT' to test your site (12.5-15s)",
+    "description": "2-3 word bold white captions with yellow active-word highlight and crisp black outline, mid-screen position, plus interactive end CTA."
+  },
+  "video_technical": {
+    "format": "mp4",
+    "fps": 30,
+    "resolution": "1080x1920",
+    "aspect": "9:16",
+    "target_duration_sec": 24,
+    "max_clips": 3,
+    "clip_duration_sec": 8,
+    "generation_mode": "avatar_talking_only",
+    "post_production": "concat",
+    "audio_rule": "no background music, no soundtrack, dry studio voice only",
+    "description": "24s 3-clip (8s each) Google Flow avatar-talking-only Reel, edited with headings and subtitles in Concat: 1080x1920, 30fps, MP4, dry studio voice only."
+  }
+}

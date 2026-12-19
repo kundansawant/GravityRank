@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Logo from './Logo';
 import {
@@ -8,6 +8,8 @@ import {
   Zap,
   User,
   CreditCard,
+  Menu,
+  X,
 } from 'lucide-react';
 import { useUser } from '@clerk/clerk-react';
 
@@ -15,6 +17,8 @@ export default function DashboardSidebar() {
   const location = useLocation();
   const pathname = location.pathname;
   const { user, isLoaded } = useUser();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [userName, setUserName] = useState('Explorer');
   const [userAvatar, setUserAvatar] = useState('https://api.dicebear.com/7.x/bottts/svg?seed=astronaut');
   const [userRole, setUserRole] = useState('SEO Specialist');
@@ -33,6 +37,22 @@ export default function DashboardSidebar() {
     window.addEventListener('profile-updated', loadProfile);
     return () => window.removeEventListener('profile-updated', loadProfile);
   }, []);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
 
   const displayName = isLoaded && user
     ? (user.firstName || user.fullName || 'User')
@@ -56,6 +76,7 @@ export default function DashboardSidebar() {
   ];
 
   return (
+    <>
     <aside className="hidden md:flex fixed left-0 top-0 h-screen w-64 bg-black/60 backdrop-blur-xl border-r border-white/15 flex-col z-50 text-white">
       {/* Logo Section */}
       <div className="p-6 border-b border-white/15">
@@ -72,7 +93,8 @@ export default function DashboardSidebar() {
             <Link
               key={item.href}
               to={item.href}
-              className={`flex items-center gap-3 px-4 py-2.5 rounded-full transition-all group ${
+              aria-current={isActive ? 'page' : undefined}
+              className={`min-h-11 flex items-center gap-3 px-4 py-2.5 rounded-full transition-all group ${
                 isActive
                   ? 'bg-white text-black font-semibold shadow-lg'
                   : 'text-zinc-400 hover:bg-white/10 hover:text-white'
@@ -114,12 +136,71 @@ export default function DashboardSidebar() {
           </div>
           <Link
             to="/dashboard/profile"
-            className="text-[9.5px] uppercase tracking-wider font-bold text-white hover:text-zinc-300 transition-colors cursor-pointer shrink-0 ml-2"
+            className="min-h-11 min-w-11 inline-flex items-center justify-center text-[9.5px] uppercase tracking-wider font-bold text-white hover:text-zinc-300 transition-colors cursor-pointer shrink-0 ml-2"
           >
             Edit
           </Link>
         </div>
       </div>
     </aside>
+
+    <div className="md:hidden">
+      <header className="fixed inset-x-0 top-0 z-[70] flex h-14 items-center justify-between border-b border-white/10 bg-black/95 px-4 text-white backdrop-blur-xl">
+        <Link to="/dashboard" aria-label="GravityRank dashboard home" className="inline-flex min-h-11 items-center">
+          <Logo size={21} />
+        </Link>
+        <button
+          ref={menuButtonRef}
+          type="button"
+          aria-label={menuOpen ? 'Close dashboard navigation' : 'Open dashboard navigation'}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-dashboard-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-white/10 text-white"
+        >
+          {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+        </button>
+      </header>
+      {menuOpen && (
+        <>
+          <button
+            type="button"
+            aria-label="Close dashboard navigation"
+            onClick={() => setMenuOpen(false)}
+            className="fixed inset-0 z-[60] bg-black/70"
+          />
+          <nav
+            id="mobile-dashboard-navigation"
+            aria-label="Dashboard navigation"
+            className="fixed bottom-0 left-0 top-14 z-[65] w-[min(20rem,85vw)] overflow-y-auto border-r border-white/15 bg-zinc-950 p-4 text-white shadow-2xl"
+          >
+            <div className="mb-4 border-b border-white/10 px-2 pb-4">
+              <div className="font-semibold">{displayName}</div>
+              <div className="break-all text-xs text-zinc-400">{displayEmail}</div>
+            </div>
+            <div className="space-y-1.5">
+              {navItems.map((item) => {
+                const isActive = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    to={item.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    className={`flex min-h-12 items-center gap-3 rounded-xl px-4 text-sm font-semibold transition-colors ${
+                      isActive ? 'bg-white text-black' : 'text-zinc-300 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    {item.icon}
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+        </>
+      )}
+    </div>
+    </>
   );
 }

@@ -17,7 +17,7 @@ const PRESET_MATCHUPS = [
   { name: 'Linear vs Jira', url1: 'https://linear.app', url2: 'https://jira.atlassian.com' },
   { name: 'Vercel vs Netlify', url1: 'https://vercel.com', url2: 'https://netlify.com' },
   { name: 'Supabase vs Firebase', url1: 'https://supabase.com', url2: 'https://firebase.google.com' },
-  { name: 'Stripe vs LemonSqueezy', url1: 'https://stripe.com', url2: 'https://lemonsqueezy.com' },
+  { name: 'Stripe vs Dodo Payments', url1: 'https://stripe.com', url2: 'https://dodopayments.com' },
 ];
 
 export default function ComparePage() {

@@ -187,6 +187,11 @@ def create_platform_chart(platforms, width=450, height=180):
                     fillColor=LIGHT_BG, strokeColor=None))
 
         # Score bar
+        if score is None:
+            d.add(String(bar_x + bar_max_width + 10, y + 6, "Not measured",
+                         fontSize=9, fontName='Helvetica-Bold',
+                         fillColor=TEXT_PRIMARY, textAnchor='start'))
+            continue
         bar_width = (score / 100) * bar_max_width
         color = get_score_color(score)
         d.add(Rect(bar_x, y, bar_width, bar_height,
@@ -494,14 +499,20 @@ def generate_report(data, output_path="GEO-REPORT.pdf"):
     elements.append(Paragraph("GEO Score Breakdown", styles['SectionHeader']))
     elements.append(HRFlowable(width="100%", thickness=1, color=ACCENT, spaceAfter=12))
 
+    def _fmt(v):
+        return "Not measured" if v is None else f"{v}/100"
+
+    def _weighted(v, w):
+        return "—" if v is None else f"{round(v * w, 1)}"
+
     score_data = [
         ["Component", "Score", "Weight", "Weighted"],
-        ["AI Citability & Visibility", f"{ai_citability}/100", "25%", f"{round(ai_citability * 0.25, 1)}"],
-        ["Brand Authority Signals", f"{brand_authority}/100", "20%", f"{round(brand_authority * 0.20, 1)}"],
-        ["Content Quality & E-E-A-T", f"{content_eeat}/100", "20%", f"{round(content_eeat * 0.20, 1)}"],
-        ["Technical Foundations", f"{technical}/100", "15%", f"{round(technical * 0.15, 1)}"],
-        ["Structured Data", f"{schema_score}/100", "10%", f"{round(schema_score * 0.10, 1)}"],
-        ["Platform Optimization", f"{platform_optimization}/100", "10%", f"{round(platform_optimization * 0.10, 1)}"],
+        ["AI Citability & Visibility", _fmt(ai_citability), "25%", _weighted(ai_citability, 0.25)],
+        ["Brand Authority Signals", _fmt(brand_authority), "20%", _weighted(brand_authority, 0.20)],
+        ["Content Quality & E-E-A-T", _fmt(content_eeat), "20%", _weighted(content_eeat, 0.20)],
+        ["Technical Foundations", _fmt(technical), "15%", _weighted(technical, 0.15)],
+        ["Structured Data", _fmt(schema_score), "10%", _weighted(schema_score, 0.10)],
+        ["Platform Optimization", _fmt(platform_optimization), "10%", _weighted(platform_optimization, 0.10)],
         ["OVERALL", f"{geo_score}/100", "100%", f"{geo_score}"],
     ]
 
@@ -514,6 +525,8 @@ def generate_report(data, output_path="GEO-REPORT.pdf"):
 
     # Color-code score cells
     for i in range(1, len(score_data) - 1):
+        if score_data[i][1] == "Not measured":
+            continue
         score_val = int(score_data[i][1].split("/")[0])
         color = get_score_color(score_val)
         style.add('TEXTCOLOR', (1, i), (1, i), color)
@@ -523,9 +536,15 @@ def generate_report(data, output_path="GEO-REPORT.pdf"):
 
     elements.append(Spacer(1, 16))
 
-    # Score bar chart
-    chart_scores = [ai_citability, brand_authority, content_eeat, technical, schema_score, platform_optimization]
-    chart_labels = ["Citability", "Brand", "Content", "Technical", "Schema", "Platform"]
+    # Score bar chart (only measured components; unmeasured shown as 0 height
+    # but labelled "Not measured" in the table above)
+    _chart_pairs = [
+        (ai_citability, "Citability"), (brand_authority, "Brand"),
+        (content_eeat, "Content"), (technical, "Technical"),
+        (schema_score, "Schema"), (platform_optimization, "Platform"),
+    ]
+    chart_scores = [v if v is not None else 0 for v, _ in _chart_pairs]
+    chart_labels = [label for _, label in _chart_pairs]
     elements.append(create_bar_chart(chart_scores, chart_labels))
 
     elements.append(PageBreak())
@@ -552,12 +571,17 @@ def generate_report(data, output_path="GEO-REPORT.pdf"):
     # Platform table
     platform_table_data = [["AI Platform", "Score", "Status"]]
     for name, score in platforms.items():
-        status = get_score_label(score)
-        platform_table_data.append([name, f"{score}/100", status])
+        if score is None:
+            platform_table_data.append([name, "Not measured", "Not measured"])
+        else:
+            status = get_score_label(score)
+            platform_table_data.append([name, f"{score}/100", status])
 
     pt = Table(platform_table_data, colWidths=[180, 80, 150])
     pt_style = make_table_style()
     for i in range(1, len(platform_table_data)):
+        if platform_table_data[i][1] == "Not measured":
+            continue
         score_val = int(platform_table_data[i][1].split("/")[0])
         color = get_score_color(score_val)
         pt_style.add('TEXTCOLOR', (1, i), (1, i), color)

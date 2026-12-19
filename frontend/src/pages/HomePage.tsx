@@ -522,7 +522,8 @@ export default function HomePage() {
           font-size:13px;
           color:#8e8e8e;
         }
-        .mini-links{display:flex;flex-wrap:wrap;gap:20px}
+        .mini-links{display:flex;flex-wrap:wrap;gap:12px 20px}
+        .mini-links a{display:inline-flex;min-height:44px;align-items:center}
         .mini-links a:hover{color:#ffffff}
 
         @media (max-width:720px){

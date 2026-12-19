@@ -26,7 +26,9 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
 from routers import audit, leads, payments, report
-from services.auth import get_user_metadata, CLERK_JWKS_URL, CLERK_SECRET_KEY
+from services.auth import CLERK_JWKS_URL, CLERK_SECRET_KEY
+from services import entitlements as entitlements_svc
+from services import job_store
 
 # Limiter setup
 def clerk_user_id_key(request: Request) -> str:
@@ -69,7 +71,9 @@ async def clerk_auth_middleware(request: Request, call_next):
     request.state.user_id = None
     request.state.plan = "free"
     request.state.audit_count = 0
+    request.state.fix_count = 0
     request.state.billing_reset_date = ""
+    request.state.entitlement = None
     
     auth_header = request.headers.get("Authorization")
     if auth_header and auth_header.startswith("Bearer "):
@@ -87,12 +91,21 @@ async def clerk_auth_middleware(request: Request, call_next):
                 user_id = payload.get("sub")
                 if user_id:
                     request.state.user_id = user_id
-                    
-                    # Fetch metadata
-                    meta = await get_user_metadata(user_id)
-                    request.state.plan = meta.get("plan", "free")
-                    request.state.audit_count = meta.get("audit_count", 0)
-                    request.state.billing_reset_date = meta.get("billing_reset_date", "")
+
+                    # Authoritative entitlements (Supabase when configured,
+                    # Clerk metadata mirror otherwise).
+                    try:
+                        ent = await entitlements_svc.get_entitlement(user_id)
+                        request.state.plan = ent.plan
+                        request.state.audit_count = ent.audit_count
+                        request.state.fix_count = ent.fix_count
+                        request.state.billing_reset_date = ent.billing_reset_date
+                        request.state.entitlement = ent.to_dict()
+                    except Exception:
+                        request.state.plan = "free"
+                        request.state.audit_count = 0
+                        request.state.fix_count = 0
+                        request.state.billing_reset_date = ""
             except Exception as e:
                 import logging
                 logging.getLogger("uvicorn.error").warning(f"Clerk JWT auth failed: {e}")
@@ -128,6 +141,21 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.on_event("startup")
+async def _start_audit_worker():
+    """Recover stale jobs and start the durable audit worker loop."""
+    import asyncio as _asyncio
+
+    try:
+        recovered = await job_store.recover_stale_jobs()
+        if recovered:
+            print(f"[worker] recovered {recovered} stale audit job(s)")
+    except Exception as e:
+        print(f"[worker] stale-job recovery failed: {e}")
+    if os.environ.get("DISABLE_JOB_WORKER", "") not in ("1", "true", "True"):
+        app.state.worker_task = _asyncio.create_task(job_store.worker_loop())
+
 
 # Include API routers
 app.include_router(audit.router)
