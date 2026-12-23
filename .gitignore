@@ -127,3 +127,11 @@ AGENTS.md
 .agents/
 .cursorrules
 .agent-lock
+frontend/test-openrouter.js
+frontend/middleware.ts
+frontend/next.config.mjs
+frontend/proxy.ts
+frontend/public/showcase_landscape.png
+frontend/public/twitter-pfp.png
+backend/geo_seo_claude/agents/
+backend/geo_seo_claude/skills/
