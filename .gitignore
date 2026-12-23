@@ -118,3 +118,12 @@ backups-styling/
 project-brain/
 setup_brain.py
 brain_runner.py
+demo.py
+*.mp3
+brag-output*/
+web-agent-testers/
+gravityrank-podcast-reels-full-auto/
+AGENTS.md
+.agents/
+.cursorrules
+.agent-lock

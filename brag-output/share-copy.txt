@@ -1,3 +1,0 @@
-Introducing GravityRank: rank on Google and get recommended by ChatGPT, Perplexity, and Claude.
-Audit AI crawler access, JSON-LD schema, and citability in seconds—then paste the generated fixes.
-https://gravityrank.runs-on.dev/

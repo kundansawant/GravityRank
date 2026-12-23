@@ -1,1 +1,0 @@
-Ranking #1 on Google isn't enough if ChatGPT and Perplexity never mention you. Built GravityRank to audit AI crawler access, JSON-LD schema, and citability — then generate the exact code fixes in seconds.

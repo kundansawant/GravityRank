@@ -1,7 +1,0 @@
-HOOK_START
-"AI search is changing how founders find customers"
-HOOK_END
-BODY_START
-"The technology analyzes ranking factors automatically"
-"This saves weeks of manual research for founders"
-BODY_END

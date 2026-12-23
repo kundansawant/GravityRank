@@ -1,14 +1,10 @@
 <p align="center">
-  <img src="frontend/public/showcase_landscape.png" alt="GravityRank" width="100%" />
+  <img src="frontend/public/og-card.png" alt="GravityRank" width="100%" />
 </p>
 
 # GravityRank
 
 Generative Engine Optimization (GEO) & AI search citability platform.
-
-> **AI agents:** read [`AGENTS.md`](AGENTS.md) first — it is the canonical
-> architecture/quota/security context for this repo. Gap-by-gap fix log:
-> [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md).
 
 [Live Demo](https://gravityrank.pages.dev) · [Architecture](#architecture) · [Features](#features) · [Tech Stack](#tech-stack) · [Quickstart](#quickstart)
 
@@ -73,6 +69,7 @@ flowchart LR
 | **Backend** | Python 3.10+, FastAPI, Uvicorn, HTTPX, Pydantic, BeautifulSoup4 |
 | **AI Inference** | Groq (Llama 3 / Mixtral), OpenRouter |
 | **Database & Auth** | Supabase (PostgreSQL with RLS), Clerk |
+| **Payments** | Dodo Payments (Checkout Sessions + Standard Webhooks) |
 | **Deployment** | Cloudflare Pages (Frontend), Render / Docker (Backend API) |
 
 ## Repository Layout
@@ -82,7 +79,8 @@ GravityRank/
 ├── backend/
 │   ├── geo_seo_claude/       # Core GEO analysis modules & schema validators
 │   ├── routers/              # API endpoints (audit, leads, payments, report)
-│   ├── services/             # Core services (AI, SEO, Supabase, security)
+│   ├── services/             # Core services (AI, SEO, Dodo, Supabase, security)
+│   ├── tests/                # Backend unit & regression tests
 │   ├── Dockerfile            # Container deployment specification
 │   ├── main.py               # FastAPI application entrypoint
 │   ├── requirements.txt      # Python dependencies
@@ -91,13 +89,16 @@ GravityRank/
 │   ├── public/               # Static assets & social card preview
 │   ├── src/
 │   │   ├── components/       # Reusable UI components
-│   │   ├── pages/            # Application views (Dashboard, Scan, History, Pricing)
+│   │   ├── pages/            # Application views (Dashboard, Scan, History, Pricing, Blog)
 │   │   ├── App.tsx           # Route setup
 │   │   └── main.tsx          # Application root
 │   ├── package.json          # Node dependencies
 │   └── vite.config.ts        # Vite build configuration
+├── supabase/migrations/      # Ordered PostgreSQL migrations
 ├── supabase_schema.sql       # PostgreSQL database schema & RLS policies
-└── .env.example              # Frontend environment template
+├── docs/IMPLEMENTATION_STATUS.md   # Gap-by-gap fix log
+├── .env.example              # Environment variable template
+└── .gitignore                # Git ignore rules
 ```
 
 ## Quickstart
@@ -159,8 +160,7 @@ The frontend will run at `http://localhost:5173` and proxy API calls to the back
 
 ## Production checklist
 
-1. Apply `supabase/migrations/20261210_security_and_durable_jobs.sql` in the
-   Supabase SQL editor (RLS lock-down, `user_entitlements`, `audit_jobs`, RPC).
+1. Apply `supabase/migrations/20261210_security_and_durable_jobs.sql` in the Supabase SQL editor (RLS lock-down, `user_entitlements`, `audit_jobs`, RPC).
 2. Backfill `user_entitlements` from Clerk metadata for existing users.
 3. Set the Render env vars above (provider keys enable MEASURED prompt data).
 

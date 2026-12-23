@@ -1,7 +1,0 @@
-{
-  "gravityrank": {
-    "email": { "env": "GRAVITYRANK_QA_EMAIL" },
-    "password": { "env": "GRAVITYRANK_QA_PASSWORD" },
-    "code": { "env": "GRAVITYRANK_QA_CODE_COMMAND", "command": true }
-  }
-}
